@@ -238,7 +238,7 @@ type ApiDeleteConnectorRequest struct {
 	connectorId int64
 }
 
-func (r ApiDeleteConnectorRequest) Execute() (*DeleteResponse, *http.Response, error) {
+func (r ApiDeleteConnectorRequest) Execute() (*DeleteAsyncResponse, *http.Response, error) {
 	return r.ApiService.DeleteConnectorExecute(r)
 }
 
@@ -260,13 +260,13 @@ func (a *ConnectorsAPIService) DeleteConnector(ctx context.Context, connectorId 
 }
 
 // Execute executes the request
-//  @return DeleteResponse
-func (a *ConnectorsAPIService) DeleteConnectorExecute(r ApiDeleteConnectorRequest) (*DeleteResponse, *http.Response, error) {
+//  @return DeleteAsyncResponse
+func (a *ConnectorsAPIService) DeleteConnectorExecute(r ApiDeleteConnectorRequest) (*DeleteAsyncResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeleteResponse
+		localVarReturnValue  *DeleteAsyncResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ConnectorsAPIService.DeleteConnector")

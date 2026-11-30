@@ -275,6 +275,7 @@ docs/DefaultDeploymentStrategyAttrs.md
 docs/DefaultDeploymentStrategyAttrsRequest.md
 docs/DefaultDeploymentStrategyRequest.md
 docs/DelegationSigner.md
+docs/DeleteAsyncResponse.md
 docs/DeleteResponse.md
 docs/DeploymentStrategyDefaultDeploymentStrategy.md
 docs/DeploymentStrategyDefaultDeploymentStrategyRequest.md
@@ -1030,6 +1031,7 @@ model_default_deployment_strategy_attrs.go
 model_default_deployment_strategy_attrs_request.go
 model_default_deployment_strategy_request.go
 model_delegation_signer.go
+model_delete_async_response.go
 model_delete_response.go
 model_deployment_strategy_default_deployment_strategy.go
 model_deployment_strategy_default_deployment_strategy_request.go

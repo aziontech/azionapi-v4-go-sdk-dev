@@ -246,7 +246,7 @@ type ApiDeleteApplicationResponseRuleRequest struct {
 	responseRuleId int64
 }
 
-func (r ApiDeleteApplicationResponseRuleRequest) Execute() (*DeleteResponse, *http.Response, error) {
+func (r ApiDeleteApplicationResponseRuleRequest) Execute() (*DeleteAsyncResponse, *http.Response, error) {
 	return r.ApiService.DeleteApplicationResponseRuleExecute(r)
 }
 
@@ -270,13 +270,13 @@ func (a *ApplicationsResponseRulesAPIService) DeleteApplicationResponseRule(ctx 
 }
 
 // Execute executes the request
-//  @return DeleteResponse
-func (a *ApplicationsResponseRulesAPIService) DeleteApplicationResponseRuleExecute(r ApiDeleteApplicationResponseRuleRequest) (*DeleteResponse, *http.Response, error) {
+//  @return DeleteAsyncResponse
+func (a *ApplicationsResponseRulesAPIService) DeleteApplicationResponseRuleExecute(r ApiDeleteApplicationResponseRuleRequest) (*DeleteAsyncResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeleteResponse
+		localVarReturnValue  *DeleteAsyncResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationsResponseRulesAPIService.DeleteApplicationResponseRule")

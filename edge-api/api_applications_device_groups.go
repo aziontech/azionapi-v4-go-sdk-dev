@@ -245,7 +245,7 @@ type ApiDeleteDeviceGroupRequest struct {
 	deviceGroupId int64
 }
 
-func (r ApiDeleteDeviceGroupRequest) Execute() (*DeleteResponse, *http.Response, error) {
+func (r ApiDeleteDeviceGroupRequest) Execute() (*DeleteAsyncResponse, *http.Response, error) {
 	return r.ApiService.DeleteDeviceGroupExecute(r)
 }
 
@@ -269,13 +269,13 @@ func (a *ApplicationsDeviceGroupsAPIService) DeleteDeviceGroup(ctx context.Conte
 }
 
 // Execute executes the request
-//  @return DeleteResponse
-func (a *ApplicationsDeviceGroupsAPIService) DeleteDeviceGroupExecute(r ApiDeleteDeviceGroupRequest) (*DeleteResponse, *http.Response, error) {
+//  @return DeleteAsyncResponse
+func (a *ApplicationsDeviceGroupsAPIService) DeleteDeviceGroupExecute(r ApiDeleteDeviceGroupRequest) (*DeleteAsyncResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeleteResponse
+		localVarReturnValue  *DeleteAsyncResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationsDeviceGroupsAPIService.DeleteDeviceGroup")

@@ -247,7 +247,7 @@ type ApiDeleteFirewallRuleRequest struct {
 	requestRuleId int64
 }
 
-func (r ApiDeleteFirewallRuleRequest) Execute() (*DeleteResponse, *http.Response, error) {
+func (r ApiDeleteFirewallRuleRequest) Execute() (*DeleteAsyncResponse, *http.Response, error) {
 	return r.ApiService.DeleteFirewallRuleExecute(r)
 }
 
@@ -271,13 +271,13 @@ func (a *FirewallsRulesEngineAPIService) DeleteFirewallRule(ctx context.Context,
 }
 
 // Execute executes the request
-//  @return DeleteResponse
-func (a *FirewallsRulesEngineAPIService) DeleteFirewallRuleExecute(r ApiDeleteFirewallRuleRequest) (*DeleteResponse, *http.Response, error) {
+//  @return DeleteAsyncResponse
+func (a *FirewallsRulesEngineAPIService) DeleteFirewallRuleExecute(r ApiDeleteFirewallRuleRequest) (*DeleteAsyncResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeleteResponse
+		localVarReturnValue  *DeleteAsyncResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FirewallsRulesEngineAPIService.DeleteFirewallRule")

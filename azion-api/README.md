@@ -609,6 +609,7 @@ Class | Method | HTTP request | Description
  - [DefaultDeploymentStrategyAttrsRequest](docs/DefaultDeploymentStrategyAttrsRequest.md)
  - [DefaultDeploymentStrategyRequest](docs/DefaultDeploymentStrategyRequest.md)
  - [DelegationSigner](docs/DelegationSigner.md)
+ - [DeleteAsyncResponse](docs/DeleteAsyncResponse.md)
  - [DeleteResponse](docs/DeleteResponse.md)
  - [DeploymentStrategyDefaultDeploymentStrategy](docs/DeploymentStrategyDefaultDeploymentStrategy.md)
  - [DeploymentStrategyDefaultDeploymentStrategyRequest](docs/DeploymentStrategyDefaultDeploymentStrategyRequest.md)
