@@ -87,7 +87,7 @@ Name | Type | Description  | Notes
 
 ## DeleteDeviceGroup
 
-> DeleteResponse DeleteDeviceGroup(ctx, applicationId, deviceGroupId).Execute()
+> DeleteAsyncResponse DeleteDeviceGroup(ctx, applicationId, deviceGroupId).Execute()
 
 Delete an Applications Device Group
 
@@ -116,7 +116,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationsDeviceGroupsAPI.DeleteDeviceGroup``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteDeviceGroup`: DeleteResponse
+	// response from `DeleteDeviceGroup`: DeleteAsyncResponse
 	fmt.Fprintf(os.Stdout, "Response from `ApplicationsDeviceGroupsAPI.DeleteDeviceGroup`: %v\n", resp)
 }
 ```
@@ -142,7 +142,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**DeleteResponse**](DeleteResponse.md)
+[**DeleteAsyncResponse**](DeleteAsyncResponse.md)
 
 ### Authorization
 

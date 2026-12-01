@@ -242,7 +242,7 @@ type ApiDeleteFunctionRequest struct {
 	functionId int64
 }
 
-func (r ApiDeleteFunctionRequest) Execute() (*DeleteResponse, *http.Response, error) {
+func (r ApiDeleteFunctionRequest) Execute() (*DeleteAsyncResponse, *http.Response, error) {
 	return r.ApiService.DeleteFunctionExecute(r)
 }
 
@@ -264,13 +264,13 @@ func (a *FunctionsAPIService) DeleteFunction(ctx context.Context, functionId int
 }
 
 // Execute executes the request
-//  @return DeleteResponse
-func (a *FunctionsAPIService) DeleteFunctionExecute(r ApiDeleteFunctionRequest) (*DeleteResponse, *http.Response, error) {
+//  @return DeleteAsyncResponse
+func (a *FunctionsAPIService) DeleteFunctionExecute(r ApiDeleteFunctionRequest) (*DeleteAsyncResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeleteResponse
+		localVarReturnValue  *DeleteAsyncResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FunctionsAPIService.DeleteFunction")

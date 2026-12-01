@@ -456,7 +456,7 @@ type ApiDeleteWafRequest struct {
 	wafId int64
 }
 
-func (r ApiDeleteWafRequest) Execute() (*DeleteResponse, *http.Response, error) {
+func (r ApiDeleteWafRequest) Execute() (*DeleteAsyncResponse, *http.Response, error) {
 	return r.ApiService.DeleteWafExecute(r)
 }
 
@@ -478,13 +478,13 @@ func (a *WAFsAPIService) DeleteWaf(ctx context.Context, wafId int64) ApiDeleteWa
 }
 
 // Execute executes the request
-//  @return DeleteResponse
-func (a *WAFsAPIService) DeleteWafExecute(r ApiDeleteWafRequest) (*DeleteResponse, *http.Response, error) {
+//  @return DeleteAsyncResponse
+func (a *WAFsAPIService) DeleteWafExecute(r ApiDeleteWafRequest) (*DeleteAsyncResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeleteResponse
+		localVarReturnValue  *DeleteAsyncResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WAFsAPIService.DeleteWaf")
