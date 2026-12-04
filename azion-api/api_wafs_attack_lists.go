@@ -44,7 +44,7 @@ func (r ApiRetrieveWafAttackListsRequest) Execute() (*WAFAttackListsResponse, *h
 /*
 RetrieveWafAttackLists Retrieve the attack lists of a Web Application Firewall (WAF)
 
-Retrieve which signature lists are turned on in a specific WAF in your account.
+Retrieve which signature lists are turned on in a specific WAF in your account, and which of them are in learning mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param wafId A unique integer value identifying the WAF.
@@ -257,7 +257,7 @@ func (r ApiUpdateWafAttackListsRequest) Execute() (*WAFAttackListsResponse, *htt
 /*
 UpdateWafAttackLists Update the attack lists of a Web Application Firewall (WAF)
 
-Turn signature lists on or off in a specific WAF. The lists sent replace the lists turned on, so a list left out is turned off.
+Turn signature lists on or off in a specific WAF, in learning or blocking mode. The lists sent replace the lists turned on, so a list left out is turned off, and an active list left out of learning blocks.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param wafId A unique integer value identifying the WAF.
