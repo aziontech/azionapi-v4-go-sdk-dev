@@ -21,8 +21,10 @@ var _ MappedNullable = &WAFAttackListsRequest{}
 
 // WAFAttackListsRequest struct for WAFAttackListsRequest
 type WAFAttackListsRequest struct {
-	// Signature lists turned on in the WAF. A list blocks matching requests only while the WAF mode is blocking and the Identified Attack threat is enabled. Available lists: `php2shell`: PHP2Shell session poisoning through upload progress (CVE-2026-109618, CVE-2026-109619).
+	// Signature lists turned on in the WAF. A list blocks matching requests only while it is not in `learning`, the WAF mode is blocking and the Identified Attack threat is enabled. Available lists: `php2shell`: PHP2Shell session poisoning through upload progress (CVE-2026-109618, CVE-2026-109619).
 	Active []string `json:"active"`
+	// Lists of `active` in learning mode: a match never blocks. A list in `active` and left out of `learning` blocks. Defaults to an empty list. While learning mode is not enabled in the environment, a list that is not in learning yet answers `FEATURE_NOT_AVAILABLE`. Once it is, a new WAF starts with every list in learning.
+	Learning []string `json:"learning,omitempty"`
 }
 
 type _WAFAttackListsRequest WAFAttackListsRequest
@@ -69,6 +71,38 @@ func (o *WAFAttackListsRequest) SetActive(v []string) {
 	o.Active = v
 }
 
+// GetLearning returns the Learning field value if set, zero value otherwise.
+func (o *WAFAttackListsRequest) GetLearning() []string {
+	if o == nil || IsNil(o.Learning) {
+		var ret []string
+		return ret
+	}
+	return o.Learning
+}
+
+// GetLearningOk returns a tuple with the Learning field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WAFAttackListsRequest) GetLearningOk() ([]string, bool) {
+	if o == nil || IsNil(o.Learning) {
+		return nil, false
+	}
+	return o.Learning, true
+}
+
+// HasLearning returns a boolean if a field has been set.
+func (o *WAFAttackListsRequest) HasLearning() bool {
+	if o != nil && !IsNil(o.Learning) {
+		return true
+	}
+
+	return false
+}
+
+// SetLearning gets a reference to the given []string and assigns it to the Learning field.
+func (o *WAFAttackListsRequest) SetLearning(v []string) {
+	o.Learning = v
+}
+
 func (o WAFAttackListsRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -80,6 +114,9 @@ func (o WAFAttackListsRequest) MarshalJSON() ([]byte, error) {
 func (o WAFAttackListsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["active"] = o.Active
+	if !IsNil(o.Learning) {
+		toSerialize["learning"] = o.Learning
+	}
 	return toSerialize, nil
 }
 
