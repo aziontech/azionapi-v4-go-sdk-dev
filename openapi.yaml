@@ -174,6 +174,8 @@ tags:
   description: Operations related to Variables - Scope Groups.
 - name: WAFs
   description: Manage Web Application Firewalls.
+- name: WAFs - Attack Lists
+  description: Operations related to WAFs - Attack Lists.
 - name: WAFs - Exceptions
   description: Manage WAF exceptions and allowed rules.
 - name: Workload Deployments
@@ -220,6 +222,7 @@ x-tagGroups:
   - Firewalls - Rules Engine
   - Network Lists
   - WAFs
+  - WAFs - Attack Lists
   - WAFs - Exceptions
 - name: Functions
   tags:
@@ -18029,6 +18032,96 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /workspace/wafs/{waf_id}/attacks:
+    get:
+      operationId: retrieve_waf_attack_lists
+      description: Retrieve which signature lists are turned on in a specific WAF
+        in your account.
+      summary: Retrieve the attack lists of a Web Application Firewall (WAF)
+      parameters:
+      - $ref: '#/components/parameters/FieldsParam'
+      - in: path
+        name: waf_id
+        schema:
+          type: integer
+          format: int64
+        description: A unique integer value identifying the WAF.
+        required: true
+      tags:
+      - WAFs - Attack Lists
+      security:
+      - TokenAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WAFAttackListsResponse'
+          description: WAF attack lists retrieved successfully.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '406':
+          $ref: '#/components/responses/NotAcceptable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      operationId: update_waf_attack_lists
+      description: Turn signature lists on or off in a specific WAF. The lists sent
+        replace the lists turned on, so a list left out is turned off.
+      summary: Update the attack lists of a Web Application Firewall (WAF)
+      parameters:
+      - in: path
+        name: waf_id
+        schema:
+          type: integer
+          format: int64
+        description: A unique integer value identifying the WAF.
+        required: true
+      tags:
+      - WAFs - Attack Lists
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WAFAttackListsRequest'
+        required: true
+      security:
+      - TokenAuth: []
+      - BearerAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WAFAttackListsResponse'
+          description: WAF attack lists update accepted and processing asynchronously.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '406':
+          $ref: '#/components/responses/NotAcceptable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
   /workspace/wafs/{waf_id}/exceptions:
     get:
       operationId: list_waf_exceptions
@@ -31297,6 +31390,46 @@ components:
       - name
       title: WAF
       additionalProperties: false
+    WAFAttackListEnum:
+      enum:
+      - php2shell
+      type: string
+      description: '* `php2shell` - php2shell'
+      title: WAFAttackListEnum
+      x-extensible-enum:
+      - php2shell
+    WAFAttackLists:
+      type: object
+      properties:
+        active:
+          type: array
+          items:
+            $ref: '#/components/schemas/WAFAttackListEnum'
+          description: 'Signature lists turned on in the WAF. A list blocks matching
+            requests only while the WAF mode is blocking and the Identified Attack
+            threat is enabled. Available lists: `php2shell`: PHP2Shell session poisoning
+            through upload progress (CVE-2026-109618, CVE-2026-109619).'
+          maxItems: 1
+      required:
+      - active
+      title: WAFAttackLists
+      additionalProperties: false
+    WAFAttackListsRequest:
+      type: object
+      properties:
+        active:
+          type: array
+          items:
+            $ref: '#/components/schemas/WAFAttackListEnum'
+          description: 'Signature lists turned on in the WAF. A list blocks matching
+            requests only while the WAF mode is blocking and the Identified Attack
+            threat is enabled. Available lists: `php2shell`: PHP2Shell session poisoning
+            through upload progress (CVE-2026-109618, CVE-2026-109619).'
+          maxItems: 1
+      required:
+      - active
+      title: WAFAttackListsRequest
+      additionalProperties: false
     WAFEngineSettingsAttributesField:
       type: object
       properties:
@@ -32327,6 +32460,21 @@ components:
       required:
       - data
       title: WAFResponse
+      additionalProperties: false
+    WAFAttackListsResponse:
+      type: object
+      properties:
+        state:
+          type: string
+          default: pending
+          pattern: .*
+          minLength: 1
+          maxLength: 8
+        data:
+          $ref: '#/components/schemas/WAFAttackLists'
+      required:
+      - data
+      title: WAFAttackListsResponse
       additionalProperties: false
     WAFRuleResponse:
       type: object
