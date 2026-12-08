@@ -23,20 +23,20 @@ var _ MappedNullable = &ContinuousDeployment{}
 
 // ContinuousDeployment struct for ContinuousDeployment
 type ContinuousDeployment struct {
-	Id int64 `json:"id"`
+	Id *int64 `json:"id,omitempty"`
 	Name string `json:"name"`
 	Repository string `json:"repository"`
 	Branch string `json:"branch"`
 	BuildContext []BuildContextField `json:"build_context"`
 	DeployContext map[string]interface{} `json:"deploy_context,omitempty"`
-	Integration Integration `json:"integration"`
-	ExecutionScript ExecutionScript `json:"execution_script"`
+	Integration *Integration `json:"integration,omitempty"`
+	ExecutionScript *ExecutionScript `json:"execution_script,omitempty"`
 	// Created date of the continuous deployment.
-	Created NullableTime `json:"created"`
+	Created NullableTime `json:"created,omitempty"`
 	// Last editor of the continuous deployment.
-	LastEditor NullableString `json:"last_editor"`
+	LastEditor NullableString `json:"last_editor,omitempty"`
 	// Last modified date of the continuous deployment.
-	LastModified NullableTime `json:"last_modified"`
+	LastModified NullableTime `json:"last_modified,omitempty"`
 }
 
 type _ContinuousDeployment ContinuousDeployment
@@ -45,18 +45,12 @@ type _ContinuousDeployment ContinuousDeployment
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewContinuousDeployment(id int64, name string, repository string, branch string, buildContext []BuildContextField, integration Integration, executionScript ExecutionScript, created NullableTime, lastEditor NullableString, lastModified NullableTime) *ContinuousDeployment {
+func NewContinuousDeployment(name string, repository string, branch string, buildContext []BuildContextField) *ContinuousDeployment {
 	this := ContinuousDeployment{}
-	this.Id = id
 	this.Name = name
 	this.Repository = repository
 	this.Branch = branch
 	this.BuildContext = buildContext
-	this.Integration = integration
-	this.ExecutionScript = executionScript
-	this.Created = created
-	this.LastEditor = lastEditor
-	this.LastModified = lastModified
 	return &this
 }
 
@@ -68,28 +62,36 @@ func NewContinuousDeploymentWithDefaults() *ContinuousDeployment {
 	return &this
 }
 
-// GetId returns the Id field value
+// GetId returns the Id field value if set, zero value otherwise.
 func (o *ContinuousDeployment) GetId() int64 {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		var ret int64
 		return ret
 	}
-
-	return o.Id
+	return *o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ContinuousDeployment) GetIdOk() (*int64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return &o.Id, true
+	return o.Id, true
 }
 
-// SetId sets field value
+// HasId returns a boolean if a field has been set.
+func (o *ContinuousDeployment) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int64 and assigns it to the Id field.
 func (o *ContinuousDeployment) SetId(v int64) {
-	o.Id = v
+	o.Id = &v
 }
 
 // GetName returns the Name field value
@@ -220,66 +222,80 @@ func (o *ContinuousDeployment) SetDeployContext(v map[string]interface{}) {
 	o.DeployContext = v
 }
 
-// GetIntegration returns the Integration field value
+// GetIntegration returns the Integration field value if set, zero value otherwise.
 func (o *ContinuousDeployment) GetIntegration() Integration {
-	if o == nil {
+	if o == nil || IsNil(o.Integration) {
 		var ret Integration
 		return ret
 	}
-
-	return o.Integration
+	return *o.Integration
 }
 
-// GetIntegrationOk returns a tuple with the Integration field value
+// GetIntegrationOk returns a tuple with the Integration field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ContinuousDeployment) GetIntegrationOk() (*Integration, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Integration) {
 		return nil, false
 	}
-	return &o.Integration, true
+	return o.Integration, true
 }
 
-// SetIntegration sets field value
+// HasIntegration returns a boolean if a field has been set.
+func (o *ContinuousDeployment) HasIntegration() bool {
+	if o != nil && !IsNil(o.Integration) {
+		return true
+	}
+
+	return false
+}
+
+// SetIntegration gets a reference to the given Integration and assigns it to the Integration field.
 func (o *ContinuousDeployment) SetIntegration(v Integration) {
-	o.Integration = v
+	o.Integration = &v
 }
 
-// GetExecutionScript returns the ExecutionScript field value
+// GetExecutionScript returns the ExecutionScript field value if set, zero value otherwise.
 func (o *ContinuousDeployment) GetExecutionScript() ExecutionScript {
-	if o == nil {
+	if o == nil || IsNil(o.ExecutionScript) {
 		var ret ExecutionScript
 		return ret
 	}
-
-	return o.ExecutionScript
+	return *o.ExecutionScript
 }
 
-// GetExecutionScriptOk returns a tuple with the ExecutionScript field value
+// GetExecutionScriptOk returns a tuple with the ExecutionScript field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ContinuousDeployment) GetExecutionScriptOk() (*ExecutionScript, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ExecutionScript) {
 		return nil, false
 	}
-	return &o.ExecutionScript, true
+	return o.ExecutionScript, true
 }
 
-// SetExecutionScript sets field value
+// HasExecutionScript returns a boolean if a field has been set.
+func (o *ContinuousDeployment) HasExecutionScript() bool {
+	if o != nil && !IsNil(o.ExecutionScript) {
+		return true
+	}
+
+	return false
+}
+
+// SetExecutionScript gets a reference to the given ExecutionScript and assigns it to the ExecutionScript field.
 func (o *ContinuousDeployment) SetExecutionScript(v ExecutionScript) {
-	o.ExecutionScript = v
+	o.ExecutionScript = &v
 }
 
-// GetCreated returns the Created field value
-// If the value is explicit nil, the zero value for time.Time will be returned
+// GetCreated returns the Created field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ContinuousDeployment) GetCreated() time.Time {
-	if o == nil || o.Created.Get() == nil {
+	if o == nil || IsNil(o.Created.Get()) {
 		var ret time.Time
 		return ret
 	}
-
 	return *o.Created.Get()
 }
 
-// GetCreatedOk returns a tuple with the Created field value
+// GetCreatedOk returns a tuple with the Created field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContinuousDeployment) GetCreatedOk() (*time.Time, bool) {
@@ -289,23 +305,39 @@ func (o *ContinuousDeployment) GetCreatedOk() (*time.Time, bool) {
 	return o.Created.Get(), o.Created.IsSet()
 }
 
-// SetCreated sets field value
+// HasCreated returns a boolean if a field has been set.
+func (o *ContinuousDeployment) HasCreated() bool {
+	if o != nil && o.Created.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCreated gets a reference to the given NullableTime and assigns it to the Created field.
 func (o *ContinuousDeployment) SetCreated(v time.Time) {
 	o.Created.Set(&v)
 }
+// SetCreatedNil sets the value for Created to be an explicit nil
+func (o *ContinuousDeployment) SetCreatedNil() {
+	o.Created.Set(nil)
+}
 
-// GetLastEditor returns the LastEditor field value
-// If the value is explicit nil, the zero value for string will be returned
+// UnsetCreated ensures that no value is present for Created, not even an explicit nil
+func (o *ContinuousDeployment) UnsetCreated() {
+	o.Created.Unset()
+}
+
+// GetLastEditor returns the LastEditor field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ContinuousDeployment) GetLastEditor() string {
-	if o == nil || o.LastEditor.Get() == nil {
+	if o == nil || IsNil(o.LastEditor.Get()) {
 		var ret string
 		return ret
 	}
-
 	return *o.LastEditor.Get()
 }
 
-// GetLastEditorOk returns a tuple with the LastEditor field value
+// GetLastEditorOk returns a tuple with the LastEditor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContinuousDeployment) GetLastEditorOk() (*string, bool) {
@@ -315,23 +347,39 @@ func (o *ContinuousDeployment) GetLastEditorOk() (*string, bool) {
 	return o.LastEditor.Get(), o.LastEditor.IsSet()
 }
 
-// SetLastEditor sets field value
+// HasLastEditor returns a boolean if a field has been set.
+func (o *ContinuousDeployment) HasLastEditor() bool {
+	if o != nil && o.LastEditor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastEditor gets a reference to the given NullableString and assigns it to the LastEditor field.
 func (o *ContinuousDeployment) SetLastEditor(v string) {
 	o.LastEditor.Set(&v)
 }
+// SetLastEditorNil sets the value for LastEditor to be an explicit nil
+func (o *ContinuousDeployment) SetLastEditorNil() {
+	o.LastEditor.Set(nil)
+}
 
-// GetLastModified returns the LastModified field value
-// If the value is explicit nil, the zero value for time.Time will be returned
+// UnsetLastEditor ensures that no value is present for LastEditor, not even an explicit nil
+func (o *ContinuousDeployment) UnsetLastEditor() {
+	o.LastEditor.Unset()
+}
+
+// GetLastModified returns the LastModified field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ContinuousDeployment) GetLastModified() time.Time {
-	if o == nil || o.LastModified.Get() == nil {
+	if o == nil || IsNil(o.LastModified.Get()) {
 		var ret time.Time
 		return ret
 	}
-
 	return *o.LastModified.Get()
 }
 
-// GetLastModifiedOk returns a tuple with the LastModified field value
+// GetLastModifiedOk returns a tuple with the LastModified field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContinuousDeployment) GetLastModifiedOk() (*time.Time, bool) {
@@ -341,9 +389,27 @@ func (o *ContinuousDeployment) GetLastModifiedOk() (*time.Time, bool) {
 	return o.LastModified.Get(), o.LastModified.IsSet()
 }
 
-// SetLastModified sets field value
+// HasLastModified returns a boolean if a field has been set.
+func (o *ContinuousDeployment) HasLastModified() bool {
+	if o != nil && o.LastModified.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastModified gets a reference to the given NullableTime and assigns it to the LastModified field.
 func (o *ContinuousDeployment) SetLastModified(v time.Time) {
 	o.LastModified.Set(&v)
+}
+// SetLastModifiedNil sets the value for LastModified to be an explicit nil
+func (o *ContinuousDeployment) SetLastModifiedNil() {
+	o.LastModified.Set(nil)
+}
+
+// UnsetLastModified ensures that no value is present for LastModified, not even an explicit nil
+func (o *ContinuousDeployment) UnsetLastModified() {
+	o.LastModified.Unset()
 }
 
 func (o ContinuousDeployment) MarshalJSON() ([]byte, error) {
@@ -356,7 +422,9 @@ func (o ContinuousDeployment) MarshalJSON() ([]byte, error) {
 
 func (o ContinuousDeployment) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["id"] = o.Id
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	toSerialize["name"] = o.Name
 	toSerialize["repository"] = o.Repository
 	toSerialize["branch"] = o.Branch
@@ -364,11 +432,21 @@ func (o ContinuousDeployment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DeployContext) {
 		toSerialize["deploy_context"] = o.DeployContext
 	}
-	toSerialize["integration"] = o.Integration
-	toSerialize["execution_script"] = o.ExecutionScript
-	toSerialize["created"] = o.Created.Get()
-	toSerialize["last_editor"] = o.LastEditor.Get()
-	toSerialize["last_modified"] = o.LastModified.Get()
+	if !IsNil(o.Integration) {
+		toSerialize["integration"] = o.Integration
+	}
+	if !IsNil(o.ExecutionScript) {
+		toSerialize["execution_script"] = o.ExecutionScript
+	}
+	if o.Created.IsSet() {
+		toSerialize["created"] = o.Created.Get()
+	}
+	if o.LastEditor.IsSet() {
+		toSerialize["last_editor"] = o.LastEditor.Get()
+	}
+	if o.LastModified.IsSet() {
+		toSerialize["last_modified"] = o.LastModified.Get()
+	}
 	return toSerialize, nil
 }
 
@@ -377,16 +455,10 @@ func (o *ContinuousDeployment) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"id",
 		"name",
 		"repository",
 		"branch",
 		"build_context",
-		"integration",
-		"execution_script",
-		"created",
-		"last_editor",
-		"last_modified",
 	}
 
 	allProperties := make(map[string]interface{})

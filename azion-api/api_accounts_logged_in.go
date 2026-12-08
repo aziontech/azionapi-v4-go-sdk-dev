@@ -34,7 +34,7 @@ func (r ApiPartialUpdateLoggedAccountRequest) PatchedAccountRequest(patchedAccou
 	return r
 }
 
-func (r ApiPartialUpdateLoggedAccountRequest) Execute() (*ResponseAccount, *http.Response, error) {
+func (r ApiPartialUpdateLoggedAccountRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.PartialUpdateLoggedAccountExecute(r)
 }
 
@@ -54,13 +54,13 @@ func (a *AccountsLoggedInAPIService) PartialUpdateLoggedAccount(ctx context.Cont
 }
 
 // Execute executes the request
-//  @return ResponseAccount
-func (a *AccountsLoggedInAPIService) PartialUpdateLoggedAccountExecute(r ApiPartialUpdateLoggedAccountRequest) (*ResponseAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsLoggedInAPIService) PartialUpdateLoggedAccountExecute(r ApiPartialUpdateLoggedAccountRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsLoggedInAPIService.PartialUpdateLoggedAccount")
@@ -243,7 +243,7 @@ func (r ApiRetrieveLoggedAccountDetailsRequest) Fields(fields string) ApiRetriev
 	return r
 }
 
-func (r ApiRetrieveLoggedAccountDetailsRequest) Execute() (*ResponseRetrieveAccount, *http.Response, error) {
+func (r ApiRetrieveLoggedAccountDetailsRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.RetrieveLoggedAccountDetailsExecute(r)
 }
 
@@ -263,13 +263,13 @@ func (a *AccountsLoggedInAPIService) RetrieveLoggedAccountDetails(ctx context.Co
 }
 
 // Execute executes the request
-//  @return ResponseRetrieveAccount
-func (a *AccountsLoggedInAPIService) RetrieveLoggedAccountDetailsExecute(r ApiRetrieveLoggedAccountDetailsRequest) (*ResponseRetrieveAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsLoggedInAPIService) RetrieveLoggedAccountDetailsExecute(r ApiRetrieveLoggedAccountDetailsRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseRetrieveAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsLoggedInAPIService.RetrieveLoggedAccountDetails")
@@ -452,7 +452,7 @@ func (r ApiUpdateLoggedAccountRequest) AccountRequest(accountRequest AccountRequ
 	return r
 }
 
-func (r ApiUpdateLoggedAccountRequest) Execute() (*ResponseAccount, *http.Response, error) {
+func (r ApiUpdateLoggedAccountRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.UpdateLoggedAccountExecute(r)
 }
 
@@ -472,13 +472,13 @@ func (a *AccountsLoggedInAPIService) UpdateLoggedAccount(ctx context.Context) Ap
 }
 
 // Execute executes the request
-//  @return ResponseAccount
-func (a *AccountsLoggedInAPIService) UpdateLoggedAccountExecute(r ApiUpdateLoggedAccountRequest) (*ResponseAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsLoggedInAPIService) UpdateLoggedAccountExecute(r ApiUpdateLoggedAccountRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsLoggedInAPIService.UpdateLoggedAccount")

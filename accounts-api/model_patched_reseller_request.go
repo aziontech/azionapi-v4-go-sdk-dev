@@ -12,6 +12,8 @@ package accountsapi
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PatchedResellerRequest type satisfies the MappedNullable interface at compile time
@@ -24,15 +26,18 @@ type PatchedResellerRequest struct {
 	CurrencyIsoCode *string `json:"currency_iso_code,omitempty"`
 	TermsOfServiceUrl *string `json:"terms_of_service_url,omitempty"`
 	// * `Brand` - Brand * `Reseller` - Reseller * `Organization` - Organization * `Workspace` - Workspace
-	Type *string `json:"type,omitempty"`
+	Type string `json:"type"`
 }
+
+type _PatchedResellerRequest PatchedResellerRequest
 
 // NewPatchedResellerRequest instantiates a new PatchedResellerRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPatchedResellerRequest() *PatchedResellerRequest {
+func NewPatchedResellerRequest(type_ string) *PatchedResellerRequest {
 	this := PatchedResellerRequest{}
+	this.Type = type_
 	return &this
 }
 
@@ -140,36 +145,28 @@ func (o *PatchedResellerRequest) SetTermsOfServiceUrl(v string) {
 	o.TermsOfServiceUrl = &v
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value
 func (o *PatchedResellerRequest) GetType() string {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Type
+
+	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
 func (o *PatchedResellerRequest) GetTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return &o.Type, true
 }
 
-// HasType returns a boolean if a field has been set.
-func (o *PatchedResellerRequest) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
-		return true
-	}
-
-	return false
-}
-
-// SetType gets a reference to the given string and assigns it to the Type field.
+// SetType sets field value
 func (o *PatchedResellerRequest) SetType(v string) {
-	o.Type = &v
+	o.Type = v
 }
 
 func (o PatchedResellerRequest) MarshalJSON() ([]byte, error) {
@@ -191,10 +188,45 @@ func (o PatchedResellerRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TermsOfServiceUrl) {
 		toSerialize["terms_of_service_url"] = o.TermsOfServiceUrl
 	}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
-	}
+	toSerialize["type"] = o.Type
 	return toSerialize, nil
+}
+
+func (o *PatchedResellerRequest) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"type",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPatchedResellerRequest := _PatchedResellerRequest{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPatchedResellerRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PatchedResellerRequest(varPatchedResellerRequest)
+
+	return err
 }
 
 type NullablePatchedResellerRequest struct {

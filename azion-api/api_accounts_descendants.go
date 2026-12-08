@@ -36,7 +36,7 @@ func (r ApiCreateDescendantAccountRequest) CreateAccountRequest(createAccountReq
 	return r
 }
 
-func (r ApiCreateDescendantAccountRequest) Execute() (*ResponseAccount, *http.Response, error) {
+func (r ApiCreateDescendantAccountRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.CreateDescendantAccountExecute(r)
 }
 
@@ -56,13 +56,13 @@ func (a *AccountsDescendantsAPIService) CreateDescendantAccount(ctx context.Cont
 }
 
 // Execute executes the request
-//  @return ResponseAccount
-func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCreateDescendantAccountRequest) (*ResponseAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCreateDescendantAccountRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsDescendantsAPIService.CreateDescendantAccount")
@@ -350,7 +350,7 @@ func (r ApiListDescendantsAccountsRequest) Search(search string) ApiListDescenda
 	return r
 }
 
-func (r ApiListDescendantsAccountsRequest) Execute() (*PaginatedAccountList, *http.Response, error) {
+func (r ApiListDescendantsAccountsRequest) Execute() (*PaginatedAccountListResponseList, *http.Response, error) {
 	return r.ApiService.ListDescendantsAccountsExecute(r)
 }
 
@@ -370,13 +370,13 @@ func (a *AccountsDescendantsAPIService) ListDescendantsAccounts(ctx context.Cont
 }
 
 // Execute executes the request
-//  @return PaginatedAccountList
-func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiListDescendantsAccountsRequest) (*PaginatedAccountList, *http.Response, error) {
+//  @return PaginatedAccountListResponseList
+func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiListDescendantsAccountsRequest) (*PaginatedAccountListResponseList, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *PaginatedAccountList
+		localVarReturnValue  *PaginatedAccountListResponseList
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsDescendantsAPIService.ListDescendantsAccounts")
@@ -605,7 +605,7 @@ func (r ApiPartialUpdateDescendantAccountRequest) PatchedAccountRequest(patchedA
 	return r
 }
 
-func (r ApiPartialUpdateDescendantAccountRequest) Execute() (*ResponseAccount, *http.Response, error) {
+func (r ApiPartialUpdateDescendantAccountRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.PartialUpdateDescendantAccountExecute(r)
 }
 
@@ -627,13 +627,13 @@ func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccount(ctx conte
 }
 
 // Execute executes the request
-//  @return ResponseAccount
-func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r ApiPartialUpdateDescendantAccountRequest) (*ResponseAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r ApiPartialUpdateDescendantAccountRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsDescendantsAPIService.PartialUpdateDescendantAccount")
@@ -818,7 +818,7 @@ func (r ApiRetrieveDescendantAccountRequest) Fields(fields string) ApiRetrieveDe
 	return r
 }
 
-func (r ApiRetrieveDescendantAccountRequest) Execute() (*ResponseRetrieveAccount, *http.Response, error) {
+func (r ApiRetrieveDescendantAccountRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.RetrieveDescendantAccountExecute(r)
 }
 
@@ -840,13 +840,13 @@ func (a *AccountsDescendantsAPIService) RetrieveDescendantAccount(ctx context.Co
 }
 
 // Execute executes the request
-//  @return ResponseRetrieveAccount
-func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRetrieveDescendantAccountRequest) (*ResponseRetrieveAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRetrieveDescendantAccountRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseRetrieveAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsDescendantsAPIService.RetrieveDescendantAccount")
@@ -1031,7 +1031,7 @@ func (r ApiUpdateDescendantAccountRequest) AccountRequest(accountRequest Account
 	return r
 }
 
-func (r ApiUpdateDescendantAccountRequest) Execute() (*ResponseAccount, *http.Response, error) {
+func (r ApiUpdateDescendantAccountRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.UpdateDescendantAccountExecute(r)
 }
 
@@ -1053,13 +1053,13 @@ func (a *AccountsDescendantsAPIService) UpdateDescendantAccount(ctx context.Cont
 }
 
 // Execute executes the request
-//  @return ResponseAccount
-func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpdateDescendantAccountRequest) (*ResponseAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpdateDescendantAccountRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsDescendantsAPIService.UpdateDescendantAccount")

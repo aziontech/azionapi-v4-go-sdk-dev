@@ -35,7 +35,7 @@ func (r ApiCreateDescendantAccountRequest) CreateAccountRequest(createAccountReq
 	return r
 }
 
-func (r ApiCreateDescendantAccountRequest) Execute() (*ResponseAccount, *http.Response, error) {
+func (r ApiCreateDescendantAccountRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.CreateDescendantAccountExecute(r)
 }
 
@@ -55,13 +55,13 @@ func (a *AccountsDescendantsAPIService) CreateDescendantAccount(ctx context.Cont
 }
 
 // Execute executes the request
-//  @return ResponseAccount
-func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCreateDescendantAccountRequest) (*ResponseAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCreateDescendantAccountRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsDescendantsAPIService.CreateDescendantAccount")
@@ -131,7 +131,7 @@ func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCrea
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -142,7 +142,7 @@ func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCrea
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -153,7 +153,7 @@ func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCrea
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -164,7 +164,7 @@ func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCrea
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -175,7 +175,7 @@ func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCrea
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -186,7 +186,7 @@ func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCrea
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -197,7 +197,7 @@ func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCrea
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -206,6 +206,16 @@ func (a *AccountsDescendantsAPIService) CreateDescendantAccountExecute(r ApiCrea
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -339,7 +349,7 @@ func (r ApiListDescendantsAccountsRequest) Search(search string) ApiListDescenda
 	return r
 }
 
-func (r ApiListDescendantsAccountsRequest) Execute() (*PaginatedResponseListAccountList, *http.Response, error) {
+func (r ApiListDescendantsAccountsRequest) Execute() (*PaginatedAccountListResponseList, *http.Response, error) {
 	return r.ApiService.ListDescendantsAccountsExecute(r)
 }
 
@@ -359,13 +369,13 @@ func (a *AccountsDescendantsAPIService) ListDescendantsAccounts(ctx context.Cont
 }
 
 // Execute executes the request
-//  @return PaginatedResponseListAccountList
-func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiListDescendantsAccountsRequest) (*PaginatedResponseListAccountList, *http.Response, error) {
+//  @return PaginatedAccountListResponseList
+func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiListDescendantsAccountsRequest) (*PaginatedAccountListResponseList, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *PaginatedResponseListAccountList
+		localVarReturnValue  *PaginatedAccountListResponseList
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsDescendantsAPIService.ListDescendantsAccounts")
@@ -481,7 +491,7 @@ func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiList
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -492,7 +502,7 @@ func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiList
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -503,7 +513,7 @@ func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiList
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -514,7 +524,7 @@ func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiList
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -525,7 +535,7 @@ func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiList
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -536,7 +546,7 @@ func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiList
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -547,7 +557,18 @@ func (a *AccountsDescendantsAPIService) ListDescendantsAccountsExecute(r ApiList
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -583,7 +604,7 @@ func (r ApiPartialUpdateDescendantAccountRequest) PatchedAccountRequest(patchedA
 	return r
 }
 
-func (r ApiPartialUpdateDescendantAccountRequest) Execute() (*ResponseAccount, *http.Response, error) {
+func (r ApiPartialUpdateDescendantAccountRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.PartialUpdateDescendantAccountExecute(r)
 }
 
@@ -605,13 +626,13 @@ func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccount(ctx conte
 }
 
 // Execute executes the request
-//  @return ResponseAccount
-func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r ApiPartialUpdateDescendantAccountRequest) (*ResponseAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r ApiPartialUpdateDescendantAccountRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsDescendantsAPIService.PartialUpdateDescendantAccount")
@@ -682,7 +703,7 @@ func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r 
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -693,7 +714,7 @@ func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -704,7 +725,7 @@ func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -715,7 +736,7 @@ func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -726,7 +747,7 @@ func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -737,7 +758,7 @@ func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -748,7 +769,7 @@ func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -757,6 +778,16 @@ func (a *AccountsDescendantsAPIService) PartialUpdateDescendantAccountExecute(r 
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -786,7 +817,7 @@ func (r ApiRetrieveDescendantAccountRequest) Fields(fields string) ApiRetrieveDe
 	return r
 }
 
-func (r ApiRetrieveDescendantAccountRequest) Execute() (*ResponseRetrieveAccount, *http.Response, error) {
+func (r ApiRetrieveDescendantAccountRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.RetrieveDescendantAccountExecute(r)
 }
 
@@ -808,13 +839,13 @@ func (a *AccountsDescendantsAPIService) RetrieveDescendantAccount(ctx context.Co
 }
 
 // Execute executes the request
-//  @return ResponseRetrieveAccount
-func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRetrieveDescendantAccountRequest) (*ResponseRetrieveAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRetrieveDescendantAccountRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseRetrieveAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsDescendantsAPIService.RetrieveDescendantAccount")
@@ -886,7 +917,7 @@ func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRe
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -897,7 +928,7 @@ func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -908,7 +939,7 @@ func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -919,7 +950,7 @@ func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -930,7 +961,7 @@ func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -941,7 +972,7 @@ func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -952,7 +983,18 @@ func (a *AccountsDescendantsAPIService) RetrieveDescendantAccountExecute(r ApiRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -988,7 +1030,7 @@ func (r ApiUpdateDescendantAccountRequest) AccountRequest(accountRequest Account
 	return r
 }
 
-func (r ApiUpdateDescendantAccountRequest) Execute() (*ResponseAccount, *http.Response, error) {
+func (r ApiUpdateDescendantAccountRequest) Execute() (*AccountResponse, *http.Response, error) {
 	return r.ApiService.UpdateDescendantAccountExecute(r)
 }
 
@@ -1010,13 +1052,13 @@ func (a *AccountsDescendantsAPIService) UpdateDescendantAccount(ctx context.Cont
 }
 
 // Execute executes the request
-//  @return ResponseAccount
-func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpdateDescendantAccountRequest) (*ResponseAccount, *http.Response, error) {
+//  @return AccountResponse
+func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpdateDescendantAccountRequest) (*AccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseAccount
+		localVarReturnValue  *AccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsDescendantsAPIService.UpdateDescendantAccount")
@@ -1087,7 +1129,7 @@ func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpda
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1098,7 +1140,7 @@ func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpda
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1109,7 +1151,7 @@ func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpda
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1120,7 +1162,7 @@ func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpda
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1131,7 +1173,7 @@ func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpda
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1142,7 +1184,7 @@ func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpda
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1153,7 +1195,7 @@ func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpda
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v JSONAPIErrorResponse
+			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1162,6 +1204,16 @@ func (a *AccountsDescendantsAPIService) UpdateDescendantAccountExecute(r ApiUpda
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

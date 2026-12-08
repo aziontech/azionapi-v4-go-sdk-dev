@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int64** |  | 
-**Scope** | **string** |  | 
-**ScopeType** | **string** |  | 
+**Id** | Pointer to **int64** |  | [optional] 
+**Scope** | Pointer to **string** |  | [optional] 
+**ScopeType** | Pointer to **string** |  | [optional] 
 **Provider** | [**Platform**](Platform.md) |  | 
-**CreatedAt** | **NullableTime** | Created date of the integration. | 
+**CreatedAt** | Pointer to **NullableTime** | Created date of the integration. | [optional] 
 
 ## Methods
 
 ### NewIntegration
 
-`func NewIntegration(id int64, scope string, scopeType string, provider Platform, createdAt NullableTime, ) *Integration`
+`func NewIntegration(provider Platform, ) *Integration`
 
 NewIntegration instantiates a new Integration object
 This constructor will assign default values to properties that have it defined,
@@ -48,6 +48,11 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+### HasId
+
+`func (o *Integration) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetScope
 
@@ -68,6 +73,11 @@ and a boolean to check if the value has been set.
 
 SetScope sets Scope field to given value.
 
+### HasScope
+
+`func (o *Integration) HasScope() bool`
+
+HasScope returns a boolean if a field has been set.
 
 ### GetScopeType
 
@@ -88,6 +98,11 @@ and a boolean to check if the value has been set.
 
 SetScopeType sets ScopeType field to given value.
 
+### HasScopeType
+
+`func (o *Integration) HasScopeType() bool`
+
+HasScopeType returns a boolean if a field has been set.
 
 ### GetProvider
 
@@ -128,6 +143,11 @@ and a boolean to check if the value has been set.
 
 SetCreatedAt sets CreatedAt field to given value.
 
+### HasCreatedAt
+
+`func (o *Integration) HasCreatedAt() bool`
+
+HasCreatedAt returns a boolean if a field has been set.
 
 ### SetCreatedAtNil
 

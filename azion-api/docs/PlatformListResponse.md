@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** |  | 
-**Name** | **string** |  | 
-**InstallationUrl** | **string** |  | 
-**CallbackUrl** | **string** |  | 
+**Id** | Pointer to **string** |  | [optional] 
+**Name** | Pointer to **string** |  | [optional] 
+**InstallationUrl** | Pointer to **string** |  | [optional] 
+**CallbackUrl** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
 ### NewPlatformListResponse
 
-`func NewPlatformListResponse(id string, name string, installationUrl string, callbackUrl string, ) *PlatformListResponse`
+`func NewPlatformListResponse() *PlatformListResponse`
 
 NewPlatformListResponse instantiates a new PlatformListResponse object
 This constructor will assign default values to properties that have it defined,
@@ -47,6 +47,11 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+### HasId
+
+`func (o *PlatformListResponse) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetName
 
@@ -67,6 +72,11 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+### HasName
+
+`func (o *PlatformListResponse) HasName() bool`
+
+HasName returns a boolean if a field has been set.
 
 ### GetInstallationUrl
 
@@ -87,6 +97,11 @@ and a boolean to check if the value has been set.
 
 SetInstallationUrl sets InstallationUrl field to given value.
 
+### HasInstallationUrl
+
+`func (o *PlatformListResponse) HasInstallationUrl() bool`
+
+HasInstallationUrl returns a boolean if a field has been set.
 
 ### GetCallbackUrl
 
@@ -107,6 +122,11 @@ and a boolean to check if the value has been set.
 
 SetCallbackUrl sets CallbackUrl field to given value.
 
+### HasCallbackUrl
+
+`func (o *PlatformListResponse) HasCallbackUrl() bool`
+
+HasCallbackUrl returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

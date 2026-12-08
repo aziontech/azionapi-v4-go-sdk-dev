@@ -23,12 +23,12 @@ var _ MappedNullable = &Integration{}
 
 // Integration struct for Integration
 type Integration struct {
-	Id int64 `json:"id"`
-	Scope string `json:"scope"`
-	ScopeType string `json:"scope_type"`
+	Id *int64 `json:"id,omitempty"`
+	Scope *string `json:"scope,omitempty"`
+	ScopeType *string `json:"scope_type,omitempty"`
 	Provider Platform `json:"provider"`
 	// Created date of the integration.
-	CreatedAt NullableTime `json:"created_at"`
+	CreatedAt NullableTime `json:"created_at,omitempty"`
 }
 
 type _Integration Integration
@@ -37,13 +37,9 @@ type _Integration Integration
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIntegration(id int64, scope string, scopeType string, provider Platform, createdAt NullableTime) *Integration {
+func NewIntegration(provider Platform) *Integration {
 	this := Integration{}
-	this.Id = id
-	this.Scope = scope
-	this.ScopeType = scopeType
 	this.Provider = provider
-	this.CreatedAt = createdAt
 	return &this
 }
 
@@ -55,76 +51,100 @@ func NewIntegrationWithDefaults() *Integration {
 	return &this
 }
 
-// GetId returns the Id field value
+// GetId returns the Id field value if set, zero value otherwise.
 func (o *Integration) GetId() int64 {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		var ret int64
 		return ret
 	}
-
-	return o.Id
+	return *o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Integration) GetIdOk() (*int64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return &o.Id, true
+	return o.Id, true
 }
 
-// SetId sets field value
+// HasId returns a boolean if a field has been set.
+func (o *Integration) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int64 and assigns it to the Id field.
 func (o *Integration) SetId(v int64) {
-	o.Id = v
+	o.Id = &v
 }
 
-// GetScope returns the Scope field value
+// GetScope returns the Scope field value if set, zero value otherwise.
 func (o *Integration) GetScope() string {
-	if o == nil {
+	if o == nil || IsNil(o.Scope) {
 		var ret string
 		return ret
 	}
-
-	return o.Scope
+	return *o.Scope
 }
 
-// GetScopeOk returns a tuple with the Scope field value
+// GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Integration) GetScopeOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Scope) {
 		return nil, false
 	}
-	return &o.Scope, true
+	return o.Scope, true
 }
 
-// SetScope sets field value
+// HasScope returns a boolean if a field has been set.
+func (o *Integration) HasScope() bool {
+	if o != nil && !IsNil(o.Scope) {
+		return true
+	}
+
+	return false
+}
+
+// SetScope gets a reference to the given string and assigns it to the Scope field.
 func (o *Integration) SetScope(v string) {
-	o.Scope = v
+	o.Scope = &v
 }
 
-// GetScopeType returns the ScopeType field value
+// GetScopeType returns the ScopeType field value if set, zero value otherwise.
 func (o *Integration) GetScopeType() string {
-	if o == nil {
+	if o == nil || IsNil(o.ScopeType) {
 		var ret string
 		return ret
 	}
-
-	return o.ScopeType
+	return *o.ScopeType
 }
 
-// GetScopeTypeOk returns a tuple with the ScopeType field value
+// GetScopeTypeOk returns a tuple with the ScopeType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Integration) GetScopeTypeOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ScopeType) {
 		return nil, false
 	}
-	return &o.ScopeType, true
+	return o.ScopeType, true
 }
 
-// SetScopeType sets field value
+// HasScopeType returns a boolean if a field has been set.
+func (o *Integration) HasScopeType() bool {
+	if o != nil && !IsNil(o.ScopeType) {
+		return true
+	}
+
+	return false
+}
+
+// SetScopeType gets a reference to the given string and assigns it to the ScopeType field.
 func (o *Integration) SetScopeType(v string) {
-	o.ScopeType = v
+	o.ScopeType = &v
 }
 
 // GetProvider returns the Provider field value
@@ -151,18 +171,16 @@ func (o *Integration) SetProvider(v Platform) {
 	o.Provider = v
 }
 
-// GetCreatedAt returns the CreatedAt field value
-// If the value is explicit nil, the zero value for time.Time will be returned
+// GetCreatedAt returns the CreatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Integration) GetCreatedAt() time.Time {
-	if o == nil || o.CreatedAt.Get() == nil {
+	if o == nil || IsNil(o.CreatedAt.Get()) {
 		var ret time.Time
 		return ret
 	}
-
 	return *o.CreatedAt.Get()
 }
 
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Integration) GetCreatedAtOk() (*time.Time, bool) {
@@ -172,9 +190,27 @@ func (o *Integration) GetCreatedAtOk() (*time.Time, bool) {
 	return o.CreatedAt.Get(), o.CreatedAt.IsSet()
 }
 
-// SetCreatedAt sets field value
+// HasCreatedAt returns a boolean if a field has been set.
+func (o *Integration) HasCreatedAt() bool {
+	if o != nil && o.CreatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatedAt gets a reference to the given NullableTime and assigns it to the CreatedAt field.
 func (o *Integration) SetCreatedAt(v time.Time) {
 	o.CreatedAt.Set(&v)
+}
+// SetCreatedAtNil sets the value for CreatedAt to be an explicit nil
+func (o *Integration) SetCreatedAtNil() {
+	o.CreatedAt.Set(nil)
+}
+
+// UnsetCreatedAt ensures that no value is present for CreatedAt, not even an explicit nil
+func (o *Integration) UnsetCreatedAt() {
+	o.CreatedAt.Unset()
 }
 
 func (o Integration) MarshalJSON() ([]byte, error) {
@@ -187,11 +223,19 @@ func (o Integration) MarshalJSON() ([]byte, error) {
 
 func (o Integration) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["id"] = o.Id
-	toSerialize["scope"] = o.Scope
-	toSerialize["scope_type"] = o.ScopeType
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.Scope) {
+		toSerialize["scope"] = o.Scope
+	}
+	if !IsNil(o.ScopeType) {
+		toSerialize["scope_type"] = o.ScopeType
+	}
 	toSerialize["provider"] = o.Provider
-	toSerialize["created_at"] = o.CreatedAt.Get()
+	if o.CreatedAt.IsSet() {
+		toSerialize["created_at"] = o.CreatedAt.Get()
+	}
 	return toSerialize, nil
 }
 
@@ -200,11 +244,7 @@ func (o *Integration) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"id",
-		"scope",
-		"scope_type",
 		"provider",
-		"created_at",
 	}
 
 	allProperties := make(map[string]interface{})

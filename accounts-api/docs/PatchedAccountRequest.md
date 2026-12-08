@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional] 
-**Type** | Pointer to **string** | * &#x60;Brand&#x60; - Brand * &#x60;Reseller&#x60; - Reseller * &#x60;Organization&#x60; - Organization * &#x60;Workspace&#x60; - Workspace | [optional] 
+**Type** | **string** | * &#x60;Brand&#x60; - Brand * &#x60;Reseller&#x60; - Reseller * &#x60;Organization&#x60; - Organization * &#x60;Workspace&#x60; - Workspace | 
 **CurrencyIsoCode** | Pointer to **string** | * &#x60;USD&#x60; - USD * &#x60;BRL&#x60; - BRL | [optional] 
 **TermsOfServiceUrl** | Pointer to **string** |  | [optional] 
 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewPatchedAccountRequest
 
-`func NewPatchedAccountRequest() *PatchedAccountRequest`
+`func NewPatchedAccountRequest(type_ string, ) *PatchedAccountRequest`
 
 NewPatchedAccountRequest instantiates a new PatchedAccountRequest object
 This constructor will assign default values to properties that have it defined,
@@ -72,11 +72,6 @@ and a boolean to check if the value has been set.
 
 SetType sets Type field to given value.
 
-### HasType
-
-`func (o *PatchedAccountRequest) HasType() bool`
-
-HasType returns a boolean if a field has been set.
 
 ### GetCurrencyIsoCode
 

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## CreateDescendantAccount
 
-> ResponseAccount CreateDescendantAccount(ctx).CreateAccountRequest(createAccountRequest).Execute()
+> AccountResponse CreateDescendantAccount(ctx).CreateAccountRequest(createAccountRequest).Execute()
 
 Create a new account
 
@@ -42,7 +42,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AccountsDescendantsAPI.CreateDescendantAccount``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateDescendantAccount`: ResponseAccount
+	// response from `CreateDescendantAccount`: AccountResponse
 	fmt.Fprintf(os.Stdout, "Response from `AccountsDescendantsAPI.CreateDescendantAccount`: %v\n", resp)
 }
 ```
@@ -62,7 +62,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseAccount**](ResponseAccount.md)
+[**AccountResponse**](AccountResponse.md)
 
 ### Authorization
 
@@ -80,7 +80,7 @@ Name | Type | Description  | Notes
 
 ## ListDescendantsAccounts
 
-> PaginatedAccountList ListDescendantsAccounts(ctx).Active(active).Created(created).CreatedGte(createdGte).CreatedLte(createdLte).Fields(fields).Id(id).LastEditor(lastEditor).LastModified(lastModified).LastModifiedGte(lastModifiedGte).LastModifiedLte(lastModifiedLte).Name(name).Ordering(ordering).Page(page).PageSize(pageSize).ParentId(parentId).Search(search).Execute()
+> PaginatedAccountListResponseList ListDescendantsAccounts(ctx).Active(active).Created(created).CreatedGte(createdGte).CreatedLte(createdLte).Fields(fields).Id(id).LastEditor(lastEditor).LastModified(lastModified).LastModifiedGte(lastModifiedGte).LastModifiedLte(lastModifiedLte).Name(name).Ordering(ordering).Page(page).PageSize(pageSize).ParentId(parentId).Search(search).Execute()
 
 List accounts
 
@@ -124,7 +124,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AccountsDescendantsAPI.ListDescendantsAccounts``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListDescendantsAccounts`: PaginatedAccountList
+	// response from `ListDescendantsAccounts`: PaginatedAccountListResponseList
 	fmt.Fprintf(os.Stdout, "Response from `AccountsDescendantsAPI.ListDescendantsAccounts`: %v\n", resp)
 }
 ```
@@ -159,7 +159,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PaginatedAccountList**](PaginatedAccountList.md)
+[**PaginatedAccountListResponseList**](PaginatedAccountListResponseList.md)
 
 ### Authorization
 
@@ -177,7 +177,7 @@ Name | Type | Description  | Notes
 
 ## PartialUpdateDescendantAccount
 
-> ResponseAccount PartialUpdateDescendantAccount(ctx, accountId).PatchedAccountRequest(patchedAccountRequest).Execute()
+> AccountResponse PartialUpdateDescendantAccount(ctx, accountId).PatchedAccountRequest(patchedAccountRequest).Execute()
 
 Partially update account details
 
@@ -206,7 +206,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AccountsDescendantsAPI.PartialUpdateDescendantAccount``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `PartialUpdateDescendantAccount`: ResponseAccount
+	// response from `PartialUpdateDescendantAccount`: AccountResponse
 	fmt.Fprintf(os.Stdout, "Response from `AccountsDescendantsAPI.PartialUpdateDescendantAccount`: %v\n", resp)
 }
 ```
@@ -231,7 +231,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseAccount**](ResponseAccount.md)
+[**AccountResponse**](AccountResponse.md)
 
 ### Authorization
 
@@ -249,7 +249,7 @@ Name | Type | Description  | Notes
 
 ## RetrieveDescendantAccount
 
-> ResponseRetrieveAccount RetrieveDescendantAccount(ctx, accountId).Fields(fields).Execute()
+> AccountResponse RetrieveDescendantAccount(ctx, accountId).Fields(fields).Execute()
 
 Retrieve account details
 
@@ -278,7 +278,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AccountsDescendantsAPI.RetrieveDescendantAccount``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RetrieveDescendantAccount`: ResponseRetrieveAccount
+	// response from `RetrieveDescendantAccount`: AccountResponse
 	fmt.Fprintf(os.Stdout, "Response from `AccountsDescendantsAPI.RetrieveDescendantAccount`: %v\n", resp)
 }
 ```
@@ -303,7 +303,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseRetrieveAccount**](ResponseRetrieveAccount.md)
+[**AccountResponse**](AccountResponse.md)
 
 ### Authorization
 
@@ -321,7 +321,7 @@ Name | Type | Description  | Notes
 
 ## UpdateDescendantAccount
 
-> ResponseAccount UpdateDescendantAccount(ctx, accountId).AccountRequest(accountRequest).Execute()
+> AccountResponse UpdateDescendantAccount(ctx, accountId).AccountRequest(accountRequest).Execute()
 
 Update account details
 
@@ -350,7 +350,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AccountsDescendantsAPI.UpdateDescendantAccount``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdateDescendantAccount`: ResponseAccount
+	// response from `UpdateDescendantAccount`: AccountResponse
 	fmt.Fprintf(os.Stdout, "Response from `AccountsDescendantsAPI.UpdateDescendantAccount`: %v\n", resp)
 }
 ```
@@ -375,7 +375,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseAccount**](ResponseAccount.md)
+[**AccountResponse**](AccountResponse.md)
 
 ### Authorization
 
