@@ -394,6 +394,7 @@ Class | Method | HTTP request | Description
 *StorageObjectsAPI* | [**DeleteObjectKey**](docs/StorageObjectsAPI.md#deleteobjectkey) | **Delete** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Delete object key
 *StorageObjectsAPI* | [**DownloadObject**](docs/StorageObjectsAPI.md#downloadobject) | **Get** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Download object
 *StorageObjectsAPI* | [**ListObjects**](docs/StorageObjectsAPI.md#listobjects) | **Get** /workspace/storage/buckets/{bucket_name}/objects | List objects from bucket
+*StorageObjectsAPI* | [**PartialUpdateObject**](docs/StorageObjectsAPI.md#partialupdateobject) | **Patch** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Rename object
 *StorageObjectsAPI* | [**UpdateObjectKey**](docs/StorageObjectsAPI.md#updateobjectkey) | **Put** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Update the object key.
 *UsersLockoutAPI* | [**DestroyLockoutUser**](docs/UsersLockoutAPI.md#destroylockoutuser) | **Delete** /identity/users/{user_id}/lockout | Unlock user
 *VCSContinuousDeploymentExecutionsAPI* | [**CreateExecution**](docs/VCSContinuousDeploymentExecutionsAPI.md#createexecution) | **Post** /vcs/continuous_deployments/{continuous_deployment_id}/executions | Create a execution
@@ -871,6 +872,7 @@ Class | Method | HTTP request | Description
  - [PaginatedWorkloadList](docs/PaginatedWorkloadList.md)
  - [PaginatedZoneList](docs/PaginatedZoneList.md)
  - [Pagination](docs/Pagination.md)
+ - [PartialUpdateObjectRequest](docs/PartialUpdateObjectRequest.md)
  - [PatchedAccountRequest](docs/PatchedAccountRequest.md)
  - [PatchedApplicationRequest](docs/PatchedApplicationRequest.md)
  - [PatchedBrandRequest](docs/PatchedBrandRequest.md)

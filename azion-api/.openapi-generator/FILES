@@ -569,6 +569,7 @@ docs/PaginatedWorkloadDeploymentList.md
 docs/PaginatedWorkloadList.md
 docs/PaginatedZoneList.md
 docs/Pagination.md
+docs/PartialUpdateObjectRequest.md
 docs/PatchedAccountRequest.md
 docs/PatchedApplicationRequest.md
 docs/PatchedBrandRequest.md
@@ -1299,6 +1300,7 @@ model_paginated_workload_deployment_list.go
 model_paginated_workload_list.go
 model_paginated_zone_list.go
 model_pagination.go
+model_partial_update_object_request.go
 model_patched_account_request.go
 model_patched_application_request.go
 model_patched_brand_request.go
