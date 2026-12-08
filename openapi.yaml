@@ -174,6 +174,8 @@ tags:
   description: Operations related to Variables - Scope Groups.
 - name: WAFs
   description: Manage Web Application Firewalls.
+- name: WAFs - Attack Lists
+  description: Operations related to WAFs - Attack Lists.
 - name: WAFs - Exceptions
   description: Manage WAF exceptions and allowed rules.
 - name: Workload Deployments
@@ -220,6 +222,7 @@ x-tagGroups:
   - Firewalls - Rules Engine
   - Network Lists
   - WAFs
+  - WAFs - Attack Lists
   - WAFs - Exceptions
 - name: Functions
   tags:
@@ -2214,7 +2217,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedAccountList'
+                $ref: '#/components/schemas/PaginatedAccountListResponseList'
           description: Ok
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -2251,7 +2254,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ResponseAccount'
+                $ref: '#/components/schemas/AccountResponse'
           description: Created
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -2267,12 +2270,6 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
-        '202':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ResponseAsyncAccount'
-          description: Accepted
         '500':
           $ref: '#/components/responses/InternalServerError'
   /account/accounts/{account_id}:
@@ -2300,7 +2297,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ResponseRetrieveAccount'
+                $ref: '#/components/schemas/AccountResponse'
           description: Ok
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -2347,7 +2344,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ResponseAccount'
+                $ref: '#/components/schemas/AccountResponse'
           description: Ok
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -2363,12 +2360,6 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
-        '202':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ResponseAsyncAccount'
-          description: Accepted
         '500':
           $ref: '#/components/responses/InternalServerError'
     patch:
@@ -2399,7 +2390,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ResponseAccount'
+                $ref: '#/components/schemas/AccountResponse'
           description: Ok
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -2415,12 +2406,6 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
-        '202':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ResponseAsyncAccount'
-          description: Accepted
         '500':
           $ref: '#/components/responses/InternalServerError'
   /account/accounts/{account_id}/info:
@@ -2448,7 +2433,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ResponseRetrieveAccountInfo'
+                $ref: '#/components/schemas/AccountInfoResponse'
           description: Ok
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -2499,7 +2484,6 @@ paths:
                         Finance, Games, Health, Media, Public Sector, Retail, Services,
                         Technology, Telecom, Transportation, Other.'
                       title: Industry
-                      additionalProperties: false
                     company_size:
                       type: integer
                       description: The size of the company. Must be an integer greater
@@ -2521,7 +2505,6 @@ paths:
                         Finance, Games, Health, Media, Public Sector, Retail, Services,
                         Technology, Telecom, Transportation, Other.'
                       title: Industry
-                      additionalProperties: false
                     company_size:
                       type: integer
                       description: The size of the company. Must be an integer greater
@@ -2543,7 +2526,6 @@ paths:
                         Finance, Games, Health, Media, Public Sector, Retail, Services,
                         Technology, Telecom, Transportation, Other.'
                       title: Industry
-                      additionalProperties: false
                     company_size:
                       type: integer
                       description: The size of the company. Must be an integer greater
@@ -2560,7 +2542,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ResponseAccountInfo'
+                $ref: '#/components/schemas/AccountInfoResponse'
           description: Ok
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -2576,12 +2558,6 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
-        '202':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ResponseAsyncAccountInfo'
-          description: Accepted
         '500':
           $ref: '#/components/responses/InternalServerError'
   /account/account:
@@ -2602,7 +2578,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ResponseRetrieveAccount'
+                $ref: '#/components/schemas/AccountResponse'
           description: Ok
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -2640,7 +2616,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ResponseAccount'
+                $ref: '#/components/schemas/AccountResponse'
           description: Ok
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -2656,12 +2632,6 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
-        '202':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ResponseAsyncAccount'
-          description: Accepted
         '500':
           $ref: '#/components/responses/InternalServerError'
     patch:
@@ -2684,7 +2654,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ResponseAccount'
+                $ref: '#/components/schemas/AccountResponse'
           description: Ok
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -2700,12 +2670,6 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
-        '202':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ResponseAsyncAccount'
-          description: Accepted
         '500':
           $ref: '#/components/responses/InternalServerError'
   /workspace/applications:
@@ -16049,7 +16013,10 @@ paths:
         name: object_key
         schema:
           type: string
-          pattern: ^.*$
+          pattern: "^[0-9a-zA-Z!\"~\\-_.*'()&$@=;/:+,\\\\{}^\\x60\\[\\]><| %\xC0\xC1\
+            \xC2\xC3\xC4\xC7\xC8\xC9\xCA\xCB\xCC\xCD\xCE\xCF\xD1\xD2\xD3\xD4\xD5\xD6\
+            \xD9\xDA\xDB\xDC\xDD\xE0\xE1\xE2\xE3\xE4\xE7\xE8\xE9\xEA\xEC\xED\xEE\xF1\
+            \xF2\xF3\xF4\xF5\xF6\xF9\xFA\xFB\xFC\xFD\xEB\xEF]+$"
         description: The key/path of the object within the bucket
         required: true
       tags:
@@ -16117,7 +16084,10 @@ paths:
         name: object_key
         schema:
           type: string
-          pattern: ^.*$
+          pattern: "^[0-9a-zA-Z!\"~\\-_.*'()&$@=;/:+,\\\\{}^\\x60\\[\\]><| %\xC0\xC1\
+            \xC2\xC3\xC4\xC7\xC8\xC9\xCA\xCB\xCC\xCD\xCE\xCF\xD1\xD2\xD3\xD4\xD5\xD6\
+            \xD9\xDA\xDB\xDC\xDD\xE0\xE1\xE2\xE3\xE4\xE7\xE8\xE9\xEA\xEC\xED\xEE\xF1\
+            \xF2\xF3\xF4\xF5\xF6\xF9\xFA\xFB\xFC\xFD\xEB\xEF]+$"
         description: The key/path of the object within the bucket
         required: true
       tags:
@@ -16145,6 +16115,112 @@ paths:
               schema:
                 $ref: '#/components/schemas/SuccessObjectOperationAsync'
           description: Object update request accepted and is being processed.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '406':
+          $ref: '#/components/responses/NotAcceptable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    patch:
+      operationId: partial_update_object
+      description: 'Rename an object within the same bucket. The object is copied
+        to the new key and the source key is removed, which is not atomic: a failure
+        after the copy is answered with 503. The copy is undone when possible, so
+        both keys may remain. A taken key is refused with 409 unless overwrite is
+        true.'
+      summary: Rename object
+      parameters:
+      - in: path
+        name: bucket_name
+        schema:
+          type: string
+          pattern: ^.*$
+        description: The name of the bucket
+        required: true
+      - in: path
+        name: object_key
+        schema:
+          type: string
+          pattern: ^.*$
+        description: The key/path of the object within the bucket
+        required: true
+      tags:
+      - Storage - Objects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                object_key:
+                  type: string
+                  pattern: "^[0-9a-zA-Z!\"~\\-_.*'()&$@=;/:+,\\\\{}^\\x60\\[\\]><|\
+                    \ %\xC0\xC1\xC2\xC3\xC4\xC7\xC8\xC9\xCA\xCB\xCC\xCD\xCE\xCF\xD1\
+                    \xD2\xD3\xD4\xD5\xD6\xD9\xDA\xDB\xDC\xDD\xE0\xE1\xE2\xE3\xE4\xE7\
+                    \xE8\xE9\xEA\xEC\xED\xEE\xF1\xF2\xF3\xF4\xF5\xF6\xF9\xFA\xFB\xFC\
+                    \xFD\xEB\xEF]+$"
+                  minLength: 1
+                  maxLength: 1024
+                overwrite:
+                  type: boolean
+                  default: false
+                  description: Replace an object already at the new key. False when
+                    omitted.
+              required:
+              - object_key
+              additionalProperties: false
+      security:
+      - TokenAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessObjectOperation'
+          description: Object renamed successfully.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                Error-10074:
+                  value:
+                    errors:
+                    - status: '409'
+                      code: '10074'
+                      title: Conflict
+                      detail: Conflict.
+                  summary: Conflict
+                  description: Conflict.
+          description: Conflict
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                Error-10100:
+                  value:
+                    errors:
+                    - status: '503'
+                      code: '10100'
+                      title: Service Unavailable
+                      detail: The service is temporarily unavailable.
+                  summary: Service Unavailable
+                  description: The service is temporarily unavailable.
+          description: Service Unavailable
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -16232,7 +16308,10 @@ paths:
         name: new_object_key
         schema:
           type: string
-          pattern: ^.*$
+          pattern: "^[0-9a-zA-Z!\"~\\-_.*'()&$@=;/:+,\\\\{}^\\x60\\[\\]><| %\xC0\xC1\
+            \xC2\xC3\xC4\xC7\xC8\xC9\xCA\xCB\xCC\xCD\xCE\xCF\xD1\xD2\xD3\xD4\xD5\xD6\
+            \xD9\xDA\xDB\xDC\xDD\xE0\xE1\xE2\xE3\xE4\xE7\xE8\xE9\xEA\xEC\xED\xEE\xF1\
+            \xF2\xF3\xF4\xF5\xF6\xF9\xFA\xFB\xFC\xFD\xEB\xEF]+$"
         description: The key/path of the destination object within the bucket
         required: true
       - in: path
@@ -16258,6 +16337,10 @@ paths:
               schema:
                 description: Object copied successfully
           description: ''
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -18029,6 +18112,97 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /workspace/wafs/{waf_id}/attacks:
+    get:
+      operationId: retrieve_waf_attack_lists
+      description: Retrieve which signature lists are turned on in a specific WAF
+        in your account, and which of them are in learning mode.
+      summary: Retrieve the attack lists of a Web Application Firewall (WAF)
+      parameters:
+      - $ref: '#/components/parameters/FieldsParam'
+      - in: path
+        name: waf_id
+        schema:
+          type: integer
+          format: int64
+        description: A unique integer value identifying the WAF.
+        required: true
+      tags:
+      - WAFs - Attack Lists
+      security:
+      - TokenAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WAFAttackListsResponse'
+          description: WAF attack lists retrieved successfully.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '406':
+          $ref: '#/components/responses/NotAcceptable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      operationId: update_waf_attack_lists
+      description: Turn signature lists on or off in a specific WAF, in learning or
+        blocking mode. The lists sent replace the lists turned on, so a list left
+        out is turned off, and an active list left out of learning blocks.
+      summary: Update the attack lists of a Web Application Firewall (WAF)
+      parameters:
+      - in: path
+        name: waf_id
+        schema:
+          type: integer
+          format: int64
+        description: A unique integer value identifying the WAF.
+        required: true
+      tags:
+      - WAFs - Attack Lists
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WAFAttackListsRequest'
+        required: true
+      security:
+      - TokenAuth: []
+      - BearerAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WAFAttackListsResponse'
+          description: WAF attack lists update accepted and processing asynchronously.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '406':
+          $ref: '#/components/responses/NotAcceptable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
   /workspace/wafs/{waf_id}/exceptions:
     get:
       operationId: list_waf_exceptions
@@ -19057,6 +19231,33 @@ components:
       required:
       - info
       additionalProperties: false
+    AccountInfoResponse:
+      type: object
+      properties:
+        state:
+          type: string
+          default: executed
+          pattern: .*
+          minLength: 1
+          maxLength: 8
+        data:
+          $ref: '#/components/schemas/AccountInfo'
+      required:
+      - data
+      additionalProperties: false
+    AccountListResponse:
+      oneOf:
+      - $ref: '#/components/schemas/Brand'
+      - $ref: '#/components/schemas/Organization'
+      - $ref: '#/components/schemas/Reseller'
+      - $ref: '#/components/schemas/Workspace'
+      discriminator:
+        propertyName: type
+        mapping:
+          Brand: '#/components/schemas/Brand'
+          Organization: '#/components/schemas/Organization'
+          Reseller: '#/components/schemas/Reseller'
+          Workspace: '#/components/schemas/Workspace'
     AccountRequest:
       oneOf:
       - $ref: '#/components/schemas/BrandRequest'
@@ -19070,6 +19271,20 @@ components:
           Organization: '#/components/schemas/OrganizationRequest'
           Reseller: '#/components/schemas/ResellerRequest'
           Workspace: '#/components/schemas/WorkspaceRequest'
+    AccountResponse:
+      type: object
+      properties:
+        state:
+          type: string
+          default: executed
+          pattern: .*
+          minLength: 1
+          maxLength: 8
+        data:
+          $ref: '#/components/schemas/Account'
+      required:
+      - data
+      additionalProperties: false
     Brand:
       type: object
       properties:
@@ -19106,11 +19321,6 @@ components:
           additionalProperties: {}
           readOnly: true
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19119,6 +19329,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -19144,11 +19359,6 @@ components:
           pattern: .*
           maxLength: 150
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19157,6 +19367,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -19206,11 +19421,6 @@ components:
           minimum: 1
           format: int64
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19219,6 +19429,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -19256,11 +19471,6 @@ components:
           minimum: 1
           format: int64
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19269,6 +19479,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -19306,13 +19521,13 @@ components:
           minimum: 1
           format: int64
         currency_iso_code:
-          enum:
-          - USD
-          - BRL
           type: string
           description: '* `USD` - USD
 
             * `BRL` - BRL'
+          enum:
+          - USD
+          - BRL
           x-extensible-enum:
           - USD
           - BRL
@@ -19323,11 +19538,6 @@ components:
           pattern: .*
           maxLength: 255
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19336,6 +19546,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -19374,11 +19589,6 @@ components:
           minimum: 1
           format: int64
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19387,6 +19597,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -19433,11 +19648,6 @@ components:
           additionalProperties: {}
           readOnly: true
         status:
-          enum:
-          - active
-          - suspended
-          - disabled
-          - closed
           type: string
           description: '* `active` - Active account status, can be used for regular
             operations.
@@ -19450,22 +19660,17 @@ components:
 
             * `closed` - Closed account status, services are offline but can be reactivated.'
           readOnly: true
+          enum:
+          - active
+          - suspended
+          - disabled
+          - closed
           x-extensible-enum:
           - active
           - suspended
           - disabled
           - closed
         reason:
-          enum:
-          - trial
-          - online
-          - regular
-          - overdue
-          - quarantine
-          - violation
-          - idle
-          - terminated
-          - voluntary
           type: string
           description: '* `trial` - Trial account status, currently on a trial period.
 
@@ -19490,6 +19695,16 @@ components:
 
             * `voluntary` - Voluntary status, the account was canceled by its owner.'
           readOnly: true
+          enum:
+          - trial
+          - online
+          - regular
+          - overdue
+          - quarantine
+          - violation
+          - idle
+          - terminated
+          - voluntary
           x-extensible-enum:
           - trial
           - online
@@ -19501,11 +19716,6 @@ components:
           - terminated
           - voluntary
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19514,6 +19724,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -19541,11 +19756,6 @@ components:
           pattern: .*
           maxLength: 150
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19554,6 +19764,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -19562,6 +19777,54 @@ components:
       required:
       - name
       - type
+      additionalProperties: false
+    PaginatedAccountListResponseList:
+      type: object
+      properties:
+        count:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          example: 123
+          description: Total number of items
+          format: int64
+        total_pages:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          example: 10
+          description: Total number of pages
+          format: int64
+        page:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          example: 1
+          description: Current page number
+          format: int64
+        page_size:
+          type: integer
+          minimum: 1
+          maximum: 100
+          example: 10
+          description: Number of items per page
+          format: int64
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: https://api.example.com/items?page=3
+          description: URL to the next page of results
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: https://api.example.com/items?page=1
+          description: URL to the previous page of results
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccountListResponse'
       additionalProperties: false
     PatchedAccountRequest:
       oneOf:
@@ -19585,11 +19848,6 @@ components:
           pattern: .*
           maxLength: 150
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19598,14 +19856,19 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
           - Organization
           - Workspace
-      additionalProperties: false
       required:
       - type
+      additionalProperties: false
     PatchedOrganizationRequest:
       type: object
       properties:
@@ -19615,11 +19878,6 @@ components:
           pattern: .*
           maxLength: 150
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19628,14 +19886,19 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
           - Organization
           - Workspace
-      additionalProperties: false
       required:
       - type
+      additionalProperties: false
     PatchedResellerRequest:
       type: object
       properties:
@@ -19645,13 +19908,13 @@ components:
           pattern: .*
           maxLength: 150
         currency_iso_code:
-          enum:
-          - USD
-          - BRL
           type: string
           description: '* `USD` - USD
 
             * `BRL` - BRL'
+          enum:
+          - USD
+          - BRL
           x-extensible-enum:
           - USD
           - BRL
@@ -19662,11 +19925,6 @@ components:
           pattern: .*
           maxLength: 255
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19675,14 +19933,19 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
           - Organization
           - Workspace
-      additionalProperties: false
       required:
       - type
+      additionalProperties: false
     PatchedWorkspaceRequest:
       type: object
       properties:
@@ -19692,11 +19955,6 @@ components:
           pattern: .*
           maxLength: 150
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19705,14 +19963,19 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
           - Organization
           - Workspace
-      additionalProperties: false
       required:
       - type
+      additionalProperties: false
     Reseller:
       type: object
       properties:
@@ -19749,13 +20012,13 @@ components:
           additionalProperties: {}
           readOnly: true
         currency_iso_code:
-          enum:
-          - USD
-          - BRL
           type: string
           description: '* `USD` - USD
 
             * `BRL` - BRL'
+          enum:
+          - USD
+          - BRL
           x-extensible-enum:
           - USD
           - BRL
@@ -19766,11 +20029,6 @@ components:
           maxLength: 255
           minLength: 1
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19779,6 +20037,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -19805,13 +20068,13 @@ components:
           pattern: .*
           maxLength: 150
         currency_iso_code:
-          enum:
-          - USD
-          - BRL
           type: string
           description: '* `USD` - USD
 
             * `BRL` - BRL'
+          enum:
+          - USD
+          - BRL
           x-extensible-enum:
           - USD
           - BRL
@@ -19822,11 +20085,6 @@ components:
           pattern: .*
           maxLength: 255
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19835,6 +20093,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -19844,91 +20107,6 @@ components:
       - currency_iso_code
       - name
       - type
-      additionalProperties: false
-    ResponseAccount:
-      type: object
-      properties:
-        state:
-          type: string
-          default: executed
-          pattern: .*
-          maxLength: 8
-          minLength: 1
-        data:
-          $ref: '#/components/schemas/Account'
-      required:
-      - data
-      additionalProperties: false
-    ResponseAccountInfo:
-      type: object
-      properties:
-        state:
-          type: string
-          default: executed
-          pattern: .*
-          maxLength: 8
-          minLength: 1
-        data:
-          $ref: '#/components/schemas/AccountInfo'
-      required:
-      - data
-      additionalProperties: false
-    ResponseAsyncAccount:
-      type: object
-      properties:
-        state:
-          type: string
-          default: pending
-          pattern: .*
-          maxLength: 8
-          minLength: 1
-        data:
-          $ref: '#/components/schemas/Account'
-      required:
-      - data
-      additionalProperties: false
-    ResponseAsyncAccountInfo:
-      type: object
-      properties:
-        state:
-          type: string
-          default: pending
-          pattern: .*
-          maxLength: 8
-          minLength: 1
-        data:
-          $ref: '#/components/schemas/AccountInfo'
-      required:
-      - data
-      additionalProperties: false
-    ResponseListAccount:
-      oneOf:
-      - $ref: '#/components/schemas/Brand'
-      - $ref: '#/components/schemas/Organization'
-      - $ref: '#/components/schemas/Reseller'
-      - $ref: '#/components/schemas/Workspace'
-      discriminator:
-        propertyName: type
-        mapping:
-          Brand: '#/components/schemas/Brand'
-          Organization: '#/components/schemas/Organization'
-          Reseller: '#/components/schemas/Reseller'
-          Workspace: '#/components/schemas/Workspace'
-    ResponseRetrieveAccount:
-      type: object
-      properties:
-        data:
-          $ref: '#/components/schemas/Account'
-      required:
-      - data
-      additionalProperties: false
-    ResponseRetrieveAccountInfo:
-      type: object
-      properties:
-        data:
-          $ref: '#/components/schemas/AccountInfo'
-      required:
-      - data
       additionalProperties: false
     Workspace:
       type: object
@@ -19970,11 +20148,6 @@ components:
           readOnly: true
           pattern: ^[0-9]{4}[A-Z]$
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -19983,6 +20156,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -20009,11 +20187,6 @@ components:
           pattern: .*
           maxLength: 150
         type:
-          enum:
-          - Brand
-          - Reseller
-          - Organization
-          - Workspace
           type: string
           description: '* `Brand` - Brand
 
@@ -20022,6 +20195,11 @@ components:
             * `Organization` - Organization
 
             * `Workspace` - Workspace'
+          enum:
+          - Brand
+          - Reseller
+          - Organization
+          - Workspace
           x-extensible-enum:
           - Brand
           - Reseller
@@ -20030,42 +20208,6 @@ components:
       required:
       - name
       - type
-      additionalProperties: false
-    PaginatedAccountList:
-      type: object
-      properties:
-        count:
-          type: integer
-          minimum: 0
-          maximum: 2147483647
-          example: 123
-          description: Total number of items
-          format: int64
-        total_pages:
-          type: integer
-          minimum: 1
-          maximum: 2147483647
-          example: 10
-          description: Total number of pages
-          format: int64
-        page:
-          type: integer
-          minimum: 1
-          maximum: 2147483647
-          example: 1
-          description: Current page number
-          format: int64
-        page_size:
-          type: integer
-          minimum: 1
-          maximum: 100
-          example: 10
-          description: Number of items per page
-          format: int64
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/ResponseListAccount'
       additionalProperties: false
     ChatThread:
       type: object
@@ -27745,14 +27887,14 @@ components:
           default: X-Real-IP
           description: Header name used to forward the original client IP address.
           pattern: .*
-          maxLength: 100
+          maxLength: 50
           minLength: 1
         real_port_header:
           type: string
           default: X-Real-PORT
           description: Header name used to forward the original client port.
           pattern: .*
-          maxLength: 100
+          maxLength: 50
           minLength: 1
       title: HTTPConnectionOptions
       additionalProperties: false
@@ -27820,14 +27962,14 @@ components:
           default: X-Real-IP
           description: Header name used to forward the original client IP address.
           pattern: .*
-          maxLength: 100
+          maxLength: 50
         real_port_header:
           type: string
           minLength: 1
           default: X-Real-PORT
           description: Header name used to forward the original client port.
           pattern: .*
-          maxLength: 100
+          maxLength: 50
       title: HTTPConnectionOptionsRequest
       additionalProperties: false
     HTTPModules:
@@ -30095,93 +30237,126 @@ components:
             \ (%20-%3F) found in Body, Query String or Cookies<br>\n1500 - Possible\
             \ File Upload attempt: asp/php (.ph, .asp or .ht) found in filename in\
             \ a multipart POST containing a file<br>\n2001 - Possible CVE-2022-22965\
-            \ attack: Tomcat Pipeline Context tampering\n\n* `0` - All Rules\n* `1`\
-            \ - Validation of protocol compliance: weird request, unable to parse\n\
-            * `2` - Request too big, stored on disk and not parsed\n* `10` - Validation\
-            \ of protocol compliance: invalid HEX encoding (null bytes)\n* `11` -\
-            \ Validation of protocol compliance: missing or unknown Content-Type header\
-            \ in a POST (this rule applies only to Request Body match zone)\n* `12`\
-            \ - Validation of protocol compliance: invalid formatted URL\n* `13` -\
-            \ Validation of protocol compliance: invalid POST format\n* `14` - Validation\
-            \ of protocol compliance: invalid POST boundary\n* `15` - Validation of\
-            \ protocol compliance: invalid JSON\n* `16` - Validation of protocol compliance:\
-            \ POST with no body\n* `17` - Possible SQL Injection attack: validation\
-            \ with libinjection_sql\n* `18` - Possible XSS attack: validation with\
-            \ libinjection_xss\n* `1000` - Possible SQL Injection attack: SQL keywords\
-            \ found in Body, Path, Query String or Cookies\n* `1001` - Possible SQL\
-            \ Injection or XSS attack: double quote (\") found in Body, Path, Query\
-            \ String or Cookies\n* `1002` - Possible SQL Injection attack: possible\
-            \ hex encoding (0x) found in Body, Path, Query String or Cookies\n* `1003`\
-            \ - Possible SQL Injection attack: MySQL comment (/*) found in Body, Path,\
-            \ Query String or Cookies\n* `1004` - Possible SQL Injection attack: MySQL\
-            \ comment (*\u200B/) found in Body, Path, Query String or Cookies\n* `1005`\
-            \ - Possible SQL Injection attack: MySQL keyword (|) found in Body, Path,\
-            \ Query String or Cookies\n* `1006` - Possible SQL Injection attack: MySQL\
-            \ keyword (&&) found in Body, Path, Query String or Cookies\n* `1007`\
-            \ - Possible SQL Injection attack: MySQL comment (--) found in Body, Path,\
-            \ Query String or Cookies\n* `1008` - Possible SQL Injection or XSS attack:\
-            \ semicolon (;) found in Body, Path or Query String\n* `1009` - Possible\
-            \ SQL Injection attack: equal sign (=) found in Body or Query String\n\
-            * `1010` - Possible SQL Injection or XSS attack: open parenthesis [(]\
-            \ found in Body, Path, Query String or Cookies\n* `1011` - Possible SQL\
-            \ Injection or XSS attack: close parenthesis [)] found in Body, Path,\
-            \ Query String or Cookies\n* `1013` - Possible SQL Injection or XSS attack:\
-            \ apostrophe (') found in Body, Path, Query String or Cookies\n* `1015`\
-            \ - Possible SQL Injection attack: comma (,) found in Body, Path, Query\
-            \ String or Cookies\n* `1016` - Possible SQL Injection attack: MySQL comment\
-            \ (#) found in Body, Path, Query String or Cookies\n* `1017` - Possible\
-            \ SQL Injection attack: double at sign (@@) found in Body, Path, Query\
-            \ String or Cookies\n* `1100` - Possible RFI attack: scheme \"http://\"\
-            \ found in Body, Query String or Cookies\n* `1101` - Possible RFI attack:\
-            \ scheme \"https://\" found in Body, Query String or Cookies\n* `1102`\
-            \ - Possible RFI attack: scheme \"ftp://\" found in Body, Query String\
-            \ or Cookies\n* `1103` - Possible RFI attack: scheme \"php://\" found\
-            \ in Body, Query String or Cookies\n* `1104` - Possible RFI attack: scheme\
-            \ \"sftp://\" found in Body, Query String or Cookies\n* `1105` - Possible\
-            \ RFI attack: scheme \"zlib://\" found in Body, Query String or Cookies\n\
-            * `1106` - Possible RFI attack: scheme \"data://\" found in Body, Query\
-            \ String or Cookies\n* `1107` - Possible RFI attack: scheme \"glob://\"\
-            \ found in Body, Query String or Cookies\n* `1108` - Possible RFI attack:\
-            \ scheme \"phar://\" found in Body, Query String or Cookies\n* `1109`\
-            \ - Possible RFI attack: scheme \"file://\" found in Body, Query String\
-            \ or Cookies\n* `1110` - Possible RFI attack: scheme \"gopher://\" found\
-            \ in Body, Query String or Cookies\n* `1198` - Possible RCE attack: validation\
-            \ with log4j (Log4Shell) in HEADERS_VAR\n* `1199` - Possible RCE attack:\
-            \ validation with log4j (Log4Shell) in Body, Path, Query String, Headers\
-            \ or Cookies\n* `1200` - Possible Directory Traversal attack: double dot\
-            \ (..) found in Body, Path, Query String or Cookies\n* `1202` - Possible\
-            \ Directory Traversal attack: obvious probe (/etc/passwd) found in Body,\
-            \ Path, Query String or Cookies\n* `1203` - Possible Directory Traversal\
-            \ attack: obvious windows path (c:\\) found in Body, Path, Query String\
-            \ or Cookies\n* `1204` - Possible Directory Traversal attack: obvious\
-            \ probe (cmd.exe) found in Body, Path, Query String or Cookies\n* `1205`\
-            \ - Possible Directory Traversal attack: backslash (\\) found in Body,\
-            \ Path, Query String or Cookies\n* `1206` - Possible Directory Traversal\
-            \ attack: slash (/) found in Body, Query String or Cookies\n* `1207` -\
-            \ Possible Directory Traversal attack: obvious path probe (/..;/) found\
-            \ in Body, Query String or Cookies\n* `1208` - Possible Directory Traversal\
-            \ attack: obvious path probe (/.;/) found in Body, Query String or Cookies\n\
-            * `1209` - Possible Directory Traversal attack: obvious path probe (/.%2e/)\
-            \ found in Body, Query String or Cookies\n* `1210` - Possible Directory\
-            \ Traversal attack: obvious path probe (/%2e./) found in Body, Query String\
-            \ or Cookies\n* `1302` - Possible XSS attack: html open tag (<) found\
-            \ in Body, Path, Query String or Cookies\n* `1303` - Possible XSS attack:\
-            \ html close tag (>) found in Body, Path, Query String or Cookies\n* `1310`\
-            \ - Possible XSS attack: open square bracket ([) found in Body, Path,\
-            \ Query String or Cookies\n* `1311` - Possible XSS attack: close square\
-            \ bracket (]) found in Body, Path, Query String or Cookies\n* `1312` -\
-            \ Possible XSS attack: tilde character (~) found in Body, Path, Query\
-            \ String or Cookies\n* `1314` - Possible XSS attack: back quote ( `) found\
-            \ in Body, Path, Query String or Cookies\n* `1315` - Possible XSS attack:\
-            \ double encoding (%[2|3]) found in Body, Path, Query String or Cookies\n\
-            * `1400` - Possible trick to evade protection: UTF7/8 encoding (&#) found\
-            \ in Body, Path, Query String or Cookies\n* `1401` - Possible trick to\
-            \ evade protection: MS encoding (%U) found in Body, Path, Query String\
-            \ or Cookies\n* `1402` - Possible trick to evade protection: encoded chars\
-            \ (%20-%3F) found in Body, Query String or Cookies\n* `1500` - Possible\
-            \ File Upload attempt: asp/php (.ph, .asp or .ht) found in filename in\
-            \ a multipart POST containing a file\n* `2001` - Possible CVE-2022-22965\
-            \ attack: Tomcat Pipeline Context tampering"
+            \ attack: Tomcat Pipeline Context tampering<br>\n1998711 - oom nested\
+            \ field name: body<br>\n1998712 - oom nested field name: query<br>\n1998713\
+            \ - oom nested field name: cookie<br>\n1998717 - oom nested field name:\
+            \ upload<br>\n1998730 - php2shell PHP tag or serialized object in upload\
+            \ metadata<br>\n1998731 - php2shell payload in default upload progress\
+            \ value<br>\n1998733 - rawkey oversized field name: body<br>\n1998734\
+            \ - rawkey oversized field name: query<br>\n1998735 - rawkey oversized\
+            \ field name: upload<br>\n1998736 - php2shell upload progress field present<br>\n\
+            1998737 - php2shell session id as body field<br>\n1998801 - log4shell\
+            \ JNDI lookup<br>\n1998802 - log4shell obfuscated JNDI lookup<br>\n1998901\
+            \ - spring4shell classLoader binding in value<br>\n1998902 - spring4shell\
+            \ classLoader binding in query name<br>\n1998903 - spring4shell classLoader\
+            \ binding in body name<br>\n1999001 - sqli time-based delay function<br>\n\
+            1999002 - sqli time-based sleep<br>\n1999101 - xxe external entity declaration<br>\n\
+            1999102 - xxe xinclude<br>\n1999201 - ssti arithmetic probe<br>\n1999202\
+            \ - ssti engine object access<br>\n1999301 - oast callback domain<br>\n\
+            1999401 - lfi unix sensitive file<br>\n1999402 - lfi windows or app config\
+            \ file\n\n* `0` - All Rules\n* `1` - Validation of protocol compliance:\
+            \ weird request, unable to parse\n* `2` - Request too big, stored on disk\
+            \ and not parsed\n* `10` - Validation of protocol compliance: invalid\
+            \ HEX encoding (null bytes)\n* `11` - Validation of protocol compliance:\
+            \ missing or unknown Content-Type header in a POST (this rule applies\
+            \ only to Request Body match zone)\n* `12` - Validation of protocol compliance:\
+            \ invalid formatted URL\n* `13` - Validation of protocol compliance: invalid\
+            \ POST format\n* `14` - Validation of protocol compliance: invalid POST\
+            \ boundary\n* `15` - Validation of protocol compliance: invalid JSON\n\
+            * `16` - Validation of protocol compliance: POST with no body\n* `17`\
+            \ - Possible SQL Injection attack: validation with libinjection_sql\n\
+            * `18` - Possible XSS attack: validation with libinjection_xss\n* `1000`\
+            \ - Possible SQL Injection attack: SQL keywords found in Body, Path, Query\
+            \ String or Cookies\n* `1001` - Possible SQL Injection or XSS attack:\
+            \ double quote (\") found in Body, Path, Query String or Cookies\n* `1002`\
+            \ - Possible SQL Injection attack: possible hex encoding (0x) found in\
+            \ Body, Path, Query String or Cookies\n* `1003` - Possible SQL Injection\
+            \ attack: MySQL comment (/*) found in Body, Path, Query String or Cookies\n\
+            * `1004` - Possible SQL Injection attack: MySQL comment (*\u200B/) found\
+            \ in Body, Path, Query String or Cookies\n* `1005` - Possible SQL Injection\
+            \ attack: MySQL keyword (|) found in Body, Path, Query String or Cookies\n\
+            * `1006` - Possible SQL Injection attack: MySQL keyword (&&) found in\
+            \ Body, Path, Query String or Cookies\n* `1007` - Possible SQL Injection\
+            \ attack: MySQL comment (--) found in Body, Path, Query String or Cookies\n\
+            * `1008` - Possible SQL Injection or XSS attack: semicolon (;) found in\
+            \ Body, Path or Query String\n* `1009` - Possible SQL Injection attack:\
+            \ equal sign (=) found in Body or Query String\n* `1010` - Possible SQL\
+            \ Injection or XSS attack: open parenthesis [(] found in Body, Path, Query\
+            \ String or Cookies\n* `1011` - Possible SQL Injection or XSS attack:\
+            \ close parenthesis [)] found in Body, Path, Query String or Cookies\n\
+            * `1013` - Possible SQL Injection or XSS attack: apostrophe (') found\
+            \ in Body, Path, Query String or Cookies\n* `1015` - Possible SQL Injection\
+            \ attack: comma (,) found in Body, Path, Query String or Cookies\n* `1016`\
+            \ - Possible SQL Injection attack: MySQL comment (#) found in Body, Path,\
+            \ Query String or Cookies\n* `1017` - Possible SQL Injection attack: double\
+            \ at sign (@@) found in Body, Path, Query String or Cookies\n* `1100`\
+            \ - Possible RFI attack: scheme \"http://\" found in Body, Query String\
+            \ or Cookies\n* `1101` - Possible RFI attack: scheme \"https://\" found\
+            \ in Body, Query String or Cookies\n* `1102` - Possible RFI attack: scheme\
+            \ \"ftp://\" found in Body, Query String or Cookies\n* `1103` - Possible\
+            \ RFI attack: scheme \"php://\" found in Body, Query String or Cookies\n\
+            * `1104` - Possible RFI attack: scheme \"sftp://\" found in Body, Query\
+            \ String or Cookies\n* `1105` - Possible RFI attack: scheme \"zlib://\"\
+            \ found in Body, Query String or Cookies\n* `1106` - Possible RFI attack:\
+            \ scheme \"data://\" found in Body, Query String or Cookies\n* `1107`\
+            \ - Possible RFI attack: scheme \"glob://\" found in Body, Query String\
+            \ or Cookies\n* `1108` - Possible RFI attack: scheme \"phar://\" found\
+            \ in Body, Query String or Cookies\n* `1109` - Possible RFI attack: scheme\
+            \ \"file://\" found in Body, Query String or Cookies\n* `1110` - Possible\
+            \ RFI attack: scheme \"gopher://\" found in Body, Query String or Cookies\n\
+            * `1198` - Possible RCE attack: validation with log4j (Log4Shell) in HEADERS_VAR\n\
+            * `1199` - Possible RCE attack: validation with log4j (Log4Shell) in Body,\
+            \ Path, Query String, Headers or Cookies\n* `1200` - Possible Directory\
+            \ Traversal attack: double dot (..) found in Body, Path, Query String\
+            \ or Cookies\n* `1202` - Possible Directory Traversal attack: obvious\
+            \ probe (/etc/passwd) found in Body, Path, Query String or Cookies\n*\
+            \ `1203` - Possible Directory Traversal attack: obvious windows path (c:\\\
+            ) found in Body, Path, Query String or Cookies\n* `1204` - Possible Directory\
+            \ Traversal attack: obvious probe (cmd.exe) found in Body, Path, Query\
+            \ String or Cookies\n* `1205` - Possible Directory Traversal attack: backslash\
+            \ (\\) found in Body, Path, Query String or Cookies\n* `1206` - Possible\
+            \ Directory Traversal attack: slash (/) found in Body, Query String or\
+            \ Cookies\n* `1207` - Possible Directory Traversal attack: obvious path\
+            \ probe (/..;/) found in Body, Query String or Cookies\n* `1208` - Possible\
+            \ Directory Traversal attack: obvious path probe (/.;/) found in Body,\
+            \ Query String or Cookies\n* `1209` - Possible Directory Traversal attack:\
+            \ obvious path probe (/.%2e/) found in Body, Query String or Cookies\n\
+            * `1210` - Possible Directory Traversal attack: obvious path probe (/%2e./)\
+            \ found in Body, Query String or Cookies\n* `1302` - Possible XSS attack:\
+            \ html open tag (<) found in Body, Path, Query String or Cookies\n* `1303`\
+            \ - Possible XSS attack: html close tag (>) found in Body, Path, Query\
+            \ String or Cookies\n* `1310` - Possible XSS attack: open square bracket\
+            \ ([) found in Body, Path, Query String or Cookies\n* `1311` - Possible\
+            \ XSS attack: close square bracket (]) found in Body, Path, Query String\
+            \ or Cookies\n* `1312` - Possible XSS attack: tilde character (~) found\
+            \ in Body, Path, Query String or Cookies\n* `1314` - Possible XSS attack:\
+            \ back quote ( `) found in Body, Path, Query String or Cookies\n* `1315`\
+            \ - Possible XSS attack: double encoding (%[2|3]) found in Body, Path,\
+            \ Query String or Cookies\n* `1400` - Possible trick to evade protection:\
+            \ UTF7/8 encoding (&#) found in Body, Path, Query String or Cookies\n\
+            * `1401` - Possible trick to evade protection: MS encoding (%U) found\
+            \ in Body, Path, Query String or Cookies\n* `1402` - Possible trick to\
+            \ evade protection: encoded chars (%20-%3F) found in Body, Query String\
+            \ or Cookies\n* `1500` - Possible File Upload attempt: asp/php (.ph, .asp\
+            \ or .ht) found in filename in a multipart POST containing a file\n* `2001`\
+            \ - Possible CVE-2022-22965 attack: Tomcat Pipeline Context tampering\n\
+            * `1998711` - oom nested field name: body\n* `1998712` - oom nested field\
+            \ name: query\n* `1998713` - oom nested field name: cookie\n* `1998717`\
+            \ - oom nested field name: upload\n* `1998730` - php2shell PHP tag or\
+            \ serialized object in upload metadata\n* `1998731` - php2shell payload\
+            \ in default upload progress value\n* `1998733` - rawkey oversized field\
+            \ name: body\n* `1998734` - rawkey oversized field name: query\n* `1998735`\
+            \ - rawkey oversized field name: upload\n* `1998736` - php2shell upload\
+            \ progress field present\n* `1998737` - php2shell session id as body field\n\
+            * `1998801` - log4shell JNDI lookup\n* `1998802` - log4shell obfuscated\
+            \ JNDI lookup\n* `1998901` - spring4shell classLoader binding in value\n\
+            * `1998902` - spring4shell classLoader binding in query name\n* `1998903`\
+            \ - spring4shell classLoader binding in body name\n* `1999001` - sqli\
+            \ time-based delay function\n* `1999002` - sqli time-based sleep\n* `1999101`\
+            \ - xxe external entity declaration\n* `1999102` - xxe xinclude\n* `1999201`\
+            \ - ssti arithmetic probe\n* `1999202` - ssti engine object access\n*\
+            \ `1999301` - oast callback domain\n* `1999401` - lfi unix sensitive file\n\
+            * `1999402` - lfi windows or app config file"
         name:
           type: string
           minLength: 1
@@ -30775,6 +30950,31 @@ components:
       - 1402
       - 1500
       - 2001
+      - 1998711
+      - 1998712
+      - 1998713
+      - 1998717
+      - 1998730
+      - 1998731
+      - 1998733
+      - 1998734
+      - 1998735
+      - 1998736
+      - 1998737
+      - 1998801
+      - 1998802
+      - 1998901
+      - 1998902
+      - 1998903
+      - 1999001
+      - 1999002
+      - 1999101
+      - 1999102
+      - 1999201
+      - 1999202
+      - 1999301
+      - 1999401
+      - 1999402
       type: integer
       description: "* `0` - All Rules\n* `1` - Validation of protocol compliance:\
         \ weird request, unable to parse\n* `2` - Request too big, stored on disk\
@@ -30857,7 +31057,23 @@ components:
         \ to evade protection: encoded chars (%20-%3F) found in Body, Query String\
         \ or Cookies\n* `1500` - Possible File Upload attempt: asp/php (.ph, .asp\
         \ or .ht) found in filename in a multipart POST containing a file\n* `2001`\
-        \ - Possible CVE-2022-22965 attack: Tomcat Pipeline Context tampering"
+        \ - Possible CVE-2022-22965 attack: Tomcat Pipeline Context tampering\n* `1998711`\
+        \ - oom nested field name: body\n* `1998712` - oom nested field name: query\n\
+        * `1998713` - oom nested field name: cookie\n* `1998717` - oom nested field\
+        \ name: upload\n* `1998730` - php2shell PHP tag or serialized object in upload\
+        \ metadata\n* `1998731` - php2shell payload in default upload progress value\n\
+        * `1998733` - rawkey oversized field name: body\n* `1998734` - rawkey oversized\
+        \ field name: query\n* `1998735` - rawkey oversized field name: upload\n*\
+        \ `1998736` - php2shell upload progress field present\n* `1998737` - php2shell\
+        \ session id as body field\n* `1998801` - log4shell JNDI lookup\n* `1998802`\
+        \ - log4shell obfuscated JNDI lookup\n* `1998901` - spring4shell classLoader\
+        \ binding in value\n* `1998902` - spring4shell classLoader binding in query\
+        \ name\n* `1998903` - spring4shell classLoader binding in body name\n* `1999001`\
+        \ - sqli time-based delay function\n* `1999002` - sqli time-based sleep\n\
+        * `1999101` - xxe external entity declaration\n* `1999102` - xxe xinclude\n\
+        * `1999201` - ssti arithmetic probe\n* `1999202` - ssti engine object access\n\
+        * `1999301` - oast callback domain\n* `1999401` - lfi unix sensitive file\n\
+        * `1999402` - lfi windows or app config file"
       title: RuleIdEnum
       x-extensible-enum:
       - 0
@@ -30923,6 +31139,31 @@ components:
       - 1402
       - 1500
       - 2001
+      - 1998711
+      - 1998712
+      - 1998713
+      - 1998717
+      - 1998730
+      - 1998731
+      - 1998733
+      - 1998734
+      - 1998735
+      - 1998736
+      - 1998737
+      - 1998801
+      - 1998802
+      - 1998901
+      - 1998902
+      - 1998903
+      - 1999001
+      - 1999002
+      - 1999101
+      - 1999102
+      - 1999201
+      - 1999202
+      - 1999301
+      - 1999401
+      - 1999402
       x-enum-varnames:
       - AllRules
       - WeirdRequest
@@ -30987,6 +31228,31 @@ components:
       - EvasionEncodedChars
       - FileUploadAspPhp
       - CveSpring4Shell
+      - OomNestedFieldNameBody
+      - OomNestedFieldNameQuery
+      - OomNestedFieldNameCookie
+      - OomNestedFieldNameUpload
+      - Php2ShellUploadMetadata
+      - Php2ShellUploadProgressValue
+      - RawkeyOversizedFieldNameBody
+      - RawkeyOversizedFieldNameQuery
+      - RawkeyOversizedFieldNameUpload
+      - Php2ShellUploadProgressField
+      - Php2ShellSessionIdBodyField
+      - Log4ShellJndiLookup
+      - Log4ShellObfuscatedJndiLookup
+      - Spring4ShellClassLoaderValue
+      - Spring4ShellClassLoaderQueryName
+      - Spring4ShellClassLoaderBodyName
+      - SqliTimeBasedDelayFunction
+      - SqliTimeBasedSleep
+      - XxeExternalEntity
+      - XxeXInclude
+      - SstiArithmeticProbe
+      - SstiEngineObjectAccess
+      - OastCallbackDomain
+      - LfiUnixSensitiveFile
+      - LfiWindowsOrAppConfigFile
       format: int64
     RulesetsEnum:
       enum:
@@ -31296,6 +31562,112 @@ components:
       required:
       - name
       title: WAF
+      additionalProperties: false
+    WAFAttackListEnum:
+      enum:
+      - lfi
+      - log4shell
+      - oast
+      - php2shell
+      - spring4shell
+      - sqli_timebased
+      - ssti
+      - xxe
+      type: string
+      description: '* `lfi` - lfi
+
+        * `log4shell` - log4shell
+
+        * `oast` - oast
+
+        * `php2shell` - php2shell
+
+        * `spring4shell` - spring4shell
+
+        * `sqli_timebased` - sqli_timebased
+
+        * `ssti` - ssti
+
+        * `xxe` - xxe'
+      title: WAFAttackListEnum
+      x-extensible-enum:
+      - lfi
+      - log4shell
+      - oast
+      - php2shell
+      - spring4shell
+      - sqli_timebased
+      - ssti
+      - xxe
+    WAFAttackLists:
+      type: object
+      properties:
+        active:
+          type: array
+          items:
+            $ref: '#/components/schemas/WAFAttackListEnum'
+          description: 'Signature lists turned on in the WAF. A list blocks matching
+            requests only while it is not in `learning`, the WAF mode is blocking
+            and the Identified Attack threat is enabled. Available lists: `lfi`: Local
+            file inclusion of sensitive files: /etc/shadow, /proc/self, SSH keys,
+            win.ini, web.config, wp-config.php. `log4shell`: Log4Shell JNDI lookups,
+            direct and obfuscated (CVE-2021-44228). `oast`: Out-of-band callback domains:
+            Burp Collaborator, oastify, interactsh, dnslog, ceye. `php2shell`: PHP2Shell
+            session poisoning through upload progress (CVE-2026-109618, CVE-2026-109619).
+            `spring4shell`: Spring4Shell classLoader binding in parameter values and
+            names (CVE-2022-22965). `sqli_timebased`: Time-based SQL injection: pg_sleep,
+            dbms_pipe, benchmark, waitfor delay, sleep. `ssti`: Server-side template
+            injection: arithmetic probes and Jinja2, FreeMarker, Thymeleaf object
+            access. `xxe`: XML external entities and XInclude.'
+          maxItems: 8
+        learning:
+          type: array
+          items:
+            $ref: '#/components/schemas/WAFAttackListEnum'
+          description: 'Lists of `active` in learning mode: a match never blocks.
+            A list in `active` and left out of `learning` blocks. Defaults to an empty
+            list. While learning mode is not enabled in the environment, a list that
+            is not in learning yet answers `FEATURE_NOT_AVAILABLE`. Once it is, a
+            new WAF starts with every list in learning.'
+          maxItems: 8
+      required:
+      - active
+      title: WAFAttackLists
+      additionalProperties: false
+    WAFAttackListsRequest:
+      type: object
+      properties:
+        active:
+          type: array
+          items:
+            $ref: '#/components/schemas/WAFAttackListEnum'
+          description: 'Signature lists turned on in the WAF. A list blocks matching
+            requests only while it is not in `learning`, the WAF mode is blocking
+            and the Identified Attack threat is enabled. Available lists: `lfi`: Local
+            file inclusion of sensitive files: /etc/shadow, /proc/self, SSH keys,
+            win.ini, web.config, wp-config.php. `log4shell`: Log4Shell JNDI lookups,
+            direct and obfuscated (CVE-2021-44228). `oast`: Out-of-band callback domains:
+            Burp Collaborator, oastify, interactsh, dnslog, ceye. `php2shell`: PHP2Shell
+            session poisoning through upload progress (CVE-2026-109618, CVE-2026-109619).
+            `spring4shell`: Spring4Shell classLoader binding in parameter values and
+            names (CVE-2022-22965). `sqli_timebased`: Time-based SQL injection: pg_sleep,
+            dbms_pipe, benchmark, waitfor delay, sleep. `ssti`: Server-side template
+            injection: arithmetic probes and Jinja2, FreeMarker, Thymeleaf object
+            access. `xxe`: XML external entities and XInclude.'
+          maxItems: 8
+        learning:
+          type: array
+          items:
+            $ref: '#/components/schemas/WAFAttackListEnum'
+          description: 'Lists of `active` in learning mode: a match never blocks.
+            A list in `active` and left out of `learning` blocks. Defaults to an empty
+            list. While learning mode is not enabled in the environment, a list that
+            is not in learning yet answers `FEATURE_NOT_AVAILABLE`. Once it is, a
+            new WAF starts with every list in learning.'
+          maxItems: 8
+      required:
+      - active
+      title: WAFAttackListsRequest
       additionalProperties: false
     WAFEngineSettingsAttributesField:
       type: object
@@ -31626,93 +31998,126 @@ components:
             \ (%20-%3F) found in Body, Query String or Cookies<br>\n1500 - Possible\
             \ File Upload attempt: asp/php (.ph, .asp or .ht) found in filename in\
             \ a multipart POST containing a file<br>\n2001 - Possible CVE-2022-22965\
-            \ attack: Tomcat Pipeline Context tampering\n\n* `0` - All Rules\n* `1`\
-            \ - Validation of protocol compliance: weird request, unable to parse\n\
-            * `2` - Request too big, stored on disk and not parsed\n* `10` - Validation\
-            \ of protocol compliance: invalid HEX encoding (null bytes)\n* `11` -\
-            \ Validation of protocol compliance: missing or unknown Content-Type header\
-            \ in a POST (this rule applies only to Request Body match zone)\n* `12`\
-            \ - Validation of protocol compliance: invalid formatted URL\n* `13` -\
-            \ Validation of protocol compliance: invalid POST format\n* `14` - Validation\
-            \ of protocol compliance: invalid POST boundary\n* `15` - Validation of\
-            \ protocol compliance: invalid JSON\n* `16` - Validation of protocol compliance:\
-            \ POST with no body\n* `17` - Possible SQL Injection attack: validation\
-            \ with libinjection_sql\n* `18` - Possible XSS attack: validation with\
-            \ libinjection_xss\n* `1000` - Possible SQL Injection attack: SQL keywords\
-            \ found in Body, Path, Query String or Cookies\n* `1001` - Possible SQL\
-            \ Injection or XSS attack: double quote (\") found in Body, Path, Query\
-            \ String or Cookies\n* `1002` - Possible SQL Injection attack: possible\
-            \ hex encoding (0x) found in Body, Path, Query String or Cookies\n* `1003`\
-            \ - Possible SQL Injection attack: MySQL comment (/*) found in Body, Path,\
-            \ Query String or Cookies\n* `1004` - Possible SQL Injection attack: MySQL\
-            \ comment (*\u200B/) found in Body, Path, Query String or Cookies\n* `1005`\
-            \ - Possible SQL Injection attack: MySQL keyword (|) found in Body, Path,\
-            \ Query String or Cookies\n* `1006` - Possible SQL Injection attack: MySQL\
-            \ keyword (&&) found in Body, Path, Query String or Cookies\n* `1007`\
-            \ - Possible SQL Injection attack: MySQL comment (--) found in Body, Path,\
-            \ Query String or Cookies\n* `1008` - Possible SQL Injection or XSS attack:\
-            \ semicolon (;) found in Body, Path or Query String\n* `1009` - Possible\
-            \ SQL Injection attack: equal sign (=) found in Body or Query String\n\
-            * `1010` - Possible SQL Injection or XSS attack: open parenthesis [(]\
-            \ found in Body, Path, Query String or Cookies\n* `1011` - Possible SQL\
-            \ Injection or XSS attack: close parenthesis [)] found in Body, Path,\
-            \ Query String or Cookies\n* `1013` - Possible SQL Injection or XSS attack:\
-            \ apostrophe (') found in Body, Path, Query String or Cookies\n* `1015`\
-            \ - Possible SQL Injection attack: comma (,) found in Body, Path, Query\
-            \ String or Cookies\n* `1016` - Possible SQL Injection attack: MySQL comment\
-            \ (#) found in Body, Path, Query String or Cookies\n* `1017` - Possible\
-            \ SQL Injection attack: double at sign (@@) found in Body, Path, Query\
-            \ String or Cookies\n* `1100` - Possible RFI attack: scheme \"http://\"\
-            \ found in Body, Query String or Cookies\n* `1101` - Possible RFI attack:\
-            \ scheme \"https://\" found in Body, Query String or Cookies\n* `1102`\
-            \ - Possible RFI attack: scheme \"ftp://\" found in Body, Query String\
-            \ or Cookies\n* `1103` - Possible RFI attack: scheme \"php://\" found\
-            \ in Body, Query String or Cookies\n* `1104` - Possible RFI attack: scheme\
-            \ \"sftp://\" found in Body, Query String or Cookies\n* `1105` - Possible\
-            \ RFI attack: scheme \"zlib://\" found in Body, Query String or Cookies\n\
-            * `1106` - Possible RFI attack: scheme \"data://\" found in Body, Query\
-            \ String or Cookies\n* `1107` - Possible RFI attack: scheme \"glob://\"\
-            \ found in Body, Query String or Cookies\n* `1108` - Possible RFI attack:\
-            \ scheme \"phar://\" found in Body, Query String or Cookies\n* `1109`\
-            \ - Possible RFI attack: scheme \"file://\" found in Body, Query String\
-            \ or Cookies\n* `1110` - Possible RFI attack: scheme \"gopher://\" found\
-            \ in Body, Query String or Cookies\n* `1198` - Possible RCE attack: validation\
-            \ with log4j (Log4Shell) in HEADERS_VAR\n* `1199` - Possible RCE attack:\
-            \ validation with log4j (Log4Shell) in Body, Path, Query String, Headers\
-            \ or Cookies\n* `1200` - Possible Directory Traversal attack: double dot\
-            \ (..) found in Body, Path, Query String or Cookies\n* `1202` - Possible\
-            \ Directory Traversal attack: obvious probe (/etc/passwd) found in Body,\
-            \ Path, Query String or Cookies\n* `1203` - Possible Directory Traversal\
-            \ attack: obvious windows path (c:\\) found in Body, Path, Query String\
-            \ or Cookies\n* `1204` - Possible Directory Traversal attack: obvious\
-            \ probe (cmd.exe) found in Body, Path, Query String or Cookies\n* `1205`\
-            \ - Possible Directory Traversal attack: backslash (\\) found in Body,\
-            \ Path, Query String or Cookies\n* `1206` - Possible Directory Traversal\
-            \ attack: slash (/) found in Body, Query String or Cookies\n* `1207` -\
-            \ Possible Directory Traversal attack: obvious path probe (/..;/) found\
-            \ in Body, Query String or Cookies\n* `1208` - Possible Directory Traversal\
-            \ attack: obvious path probe (/.;/) found in Body, Query String or Cookies\n\
-            * `1209` - Possible Directory Traversal attack: obvious path probe (/.%2e/)\
-            \ found in Body, Query String or Cookies\n* `1210` - Possible Directory\
-            \ Traversal attack: obvious path probe (/%2e./) found in Body, Query String\
-            \ or Cookies\n* `1302` - Possible XSS attack: html open tag (<) found\
-            \ in Body, Path, Query String or Cookies\n* `1303` - Possible XSS attack:\
-            \ html close tag (>) found in Body, Path, Query String or Cookies\n* `1310`\
-            \ - Possible XSS attack: open square bracket ([) found in Body, Path,\
-            \ Query String or Cookies\n* `1311` - Possible XSS attack: close square\
-            \ bracket (]) found in Body, Path, Query String or Cookies\n* `1312` -\
-            \ Possible XSS attack: tilde character (~) found in Body, Path, Query\
-            \ String or Cookies\n* `1314` - Possible XSS attack: back quote ( `) found\
-            \ in Body, Path, Query String or Cookies\n* `1315` - Possible XSS attack:\
-            \ double encoding (%[2|3]) found in Body, Path, Query String or Cookies\n\
-            * `1400` - Possible trick to evade protection: UTF7/8 encoding (&#) found\
-            \ in Body, Path, Query String or Cookies\n* `1401` - Possible trick to\
-            \ evade protection: MS encoding (%U) found in Body, Path, Query String\
-            \ or Cookies\n* `1402` - Possible trick to evade protection: encoded chars\
-            \ (%20-%3F) found in Body, Query String or Cookies\n* `1500` - Possible\
-            \ File Upload attempt: asp/php (.ph, .asp or .ht) found in filename in\
-            \ a multipart POST containing a file\n* `2001` - Possible CVE-2022-22965\
-            \ attack: Tomcat Pipeline Context tampering"
+            \ attack: Tomcat Pipeline Context tampering<br>\n1998711 - oom nested\
+            \ field name: body<br>\n1998712 - oom nested field name: query<br>\n1998713\
+            \ - oom nested field name: cookie<br>\n1998717 - oom nested field name:\
+            \ upload<br>\n1998730 - php2shell PHP tag or serialized object in upload\
+            \ metadata<br>\n1998731 - php2shell payload in default upload progress\
+            \ value<br>\n1998733 - rawkey oversized field name: body<br>\n1998734\
+            \ - rawkey oversized field name: query<br>\n1998735 - rawkey oversized\
+            \ field name: upload<br>\n1998736 - php2shell upload progress field present<br>\n\
+            1998737 - php2shell session id as body field<br>\n1998801 - log4shell\
+            \ JNDI lookup<br>\n1998802 - log4shell obfuscated JNDI lookup<br>\n1998901\
+            \ - spring4shell classLoader binding in value<br>\n1998902 - spring4shell\
+            \ classLoader binding in query name<br>\n1998903 - spring4shell classLoader\
+            \ binding in body name<br>\n1999001 - sqli time-based delay function<br>\n\
+            1999002 - sqli time-based sleep<br>\n1999101 - xxe external entity declaration<br>\n\
+            1999102 - xxe xinclude<br>\n1999201 - ssti arithmetic probe<br>\n1999202\
+            \ - ssti engine object access<br>\n1999301 - oast callback domain<br>\n\
+            1999401 - lfi unix sensitive file<br>\n1999402 - lfi windows or app config\
+            \ file\n\n* `0` - All Rules\n* `1` - Validation of protocol compliance:\
+            \ weird request, unable to parse\n* `2` - Request too big, stored on disk\
+            \ and not parsed\n* `10` - Validation of protocol compliance: invalid\
+            \ HEX encoding (null bytes)\n* `11` - Validation of protocol compliance:\
+            \ missing or unknown Content-Type header in a POST (this rule applies\
+            \ only to Request Body match zone)\n* `12` - Validation of protocol compliance:\
+            \ invalid formatted URL\n* `13` - Validation of protocol compliance: invalid\
+            \ POST format\n* `14` - Validation of protocol compliance: invalid POST\
+            \ boundary\n* `15` - Validation of protocol compliance: invalid JSON\n\
+            * `16` - Validation of protocol compliance: POST with no body\n* `17`\
+            \ - Possible SQL Injection attack: validation with libinjection_sql\n\
+            * `18` - Possible XSS attack: validation with libinjection_xss\n* `1000`\
+            \ - Possible SQL Injection attack: SQL keywords found in Body, Path, Query\
+            \ String or Cookies\n* `1001` - Possible SQL Injection or XSS attack:\
+            \ double quote (\") found in Body, Path, Query String or Cookies\n* `1002`\
+            \ - Possible SQL Injection attack: possible hex encoding (0x) found in\
+            \ Body, Path, Query String or Cookies\n* `1003` - Possible SQL Injection\
+            \ attack: MySQL comment (/*) found in Body, Path, Query String or Cookies\n\
+            * `1004` - Possible SQL Injection attack: MySQL comment (*\u200B/) found\
+            \ in Body, Path, Query String or Cookies\n* `1005` - Possible SQL Injection\
+            \ attack: MySQL keyword (|) found in Body, Path, Query String or Cookies\n\
+            * `1006` - Possible SQL Injection attack: MySQL keyword (&&) found in\
+            \ Body, Path, Query String or Cookies\n* `1007` - Possible SQL Injection\
+            \ attack: MySQL comment (--) found in Body, Path, Query String or Cookies\n\
+            * `1008` - Possible SQL Injection or XSS attack: semicolon (;) found in\
+            \ Body, Path or Query String\n* `1009` - Possible SQL Injection attack:\
+            \ equal sign (=) found in Body or Query String\n* `1010` - Possible SQL\
+            \ Injection or XSS attack: open parenthesis [(] found in Body, Path, Query\
+            \ String or Cookies\n* `1011` - Possible SQL Injection or XSS attack:\
+            \ close parenthesis [)] found in Body, Path, Query String or Cookies\n\
+            * `1013` - Possible SQL Injection or XSS attack: apostrophe (') found\
+            \ in Body, Path, Query String or Cookies\n* `1015` - Possible SQL Injection\
+            \ attack: comma (,) found in Body, Path, Query String or Cookies\n* `1016`\
+            \ - Possible SQL Injection attack: MySQL comment (#) found in Body, Path,\
+            \ Query String or Cookies\n* `1017` - Possible SQL Injection attack: double\
+            \ at sign (@@) found in Body, Path, Query String or Cookies\n* `1100`\
+            \ - Possible RFI attack: scheme \"http://\" found in Body, Query String\
+            \ or Cookies\n* `1101` - Possible RFI attack: scheme \"https://\" found\
+            \ in Body, Query String or Cookies\n* `1102` - Possible RFI attack: scheme\
+            \ \"ftp://\" found in Body, Query String or Cookies\n* `1103` - Possible\
+            \ RFI attack: scheme \"php://\" found in Body, Query String or Cookies\n\
+            * `1104` - Possible RFI attack: scheme \"sftp://\" found in Body, Query\
+            \ String or Cookies\n* `1105` - Possible RFI attack: scheme \"zlib://\"\
+            \ found in Body, Query String or Cookies\n* `1106` - Possible RFI attack:\
+            \ scheme \"data://\" found in Body, Query String or Cookies\n* `1107`\
+            \ - Possible RFI attack: scheme \"glob://\" found in Body, Query String\
+            \ or Cookies\n* `1108` - Possible RFI attack: scheme \"phar://\" found\
+            \ in Body, Query String or Cookies\n* `1109` - Possible RFI attack: scheme\
+            \ \"file://\" found in Body, Query String or Cookies\n* `1110` - Possible\
+            \ RFI attack: scheme \"gopher://\" found in Body, Query String or Cookies\n\
+            * `1198` - Possible RCE attack: validation with log4j (Log4Shell) in HEADERS_VAR\n\
+            * `1199` - Possible RCE attack: validation with log4j (Log4Shell) in Body,\
+            \ Path, Query String, Headers or Cookies\n* `1200` - Possible Directory\
+            \ Traversal attack: double dot (..) found in Body, Path, Query String\
+            \ or Cookies\n* `1202` - Possible Directory Traversal attack: obvious\
+            \ probe (/etc/passwd) found in Body, Path, Query String or Cookies\n*\
+            \ `1203` - Possible Directory Traversal attack: obvious windows path (c:\\\
+            ) found in Body, Path, Query String or Cookies\n* `1204` - Possible Directory\
+            \ Traversal attack: obvious probe (cmd.exe) found in Body, Path, Query\
+            \ String or Cookies\n* `1205` - Possible Directory Traversal attack: backslash\
+            \ (\\) found in Body, Path, Query String or Cookies\n* `1206` - Possible\
+            \ Directory Traversal attack: slash (/) found in Body, Query String or\
+            \ Cookies\n* `1207` - Possible Directory Traversal attack: obvious path\
+            \ probe (/..;/) found in Body, Query String or Cookies\n* `1208` - Possible\
+            \ Directory Traversal attack: obvious path probe (/.;/) found in Body,\
+            \ Query String or Cookies\n* `1209` - Possible Directory Traversal attack:\
+            \ obvious path probe (/.%2e/) found in Body, Query String or Cookies\n\
+            * `1210` - Possible Directory Traversal attack: obvious path probe (/%2e./)\
+            \ found in Body, Query String or Cookies\n* `1302` - Possible XSS attack:\
+            \ html open tag (<) found in Body, Path, Query String or Cookies\n* `1303`\
+            \ - Possible XSS attack: html close tag (>) found in Body, Path, Query\
+            \ String or Cookies\n* `1310` - Possible XSS attack: open square bracket\
+            \ ([) found in Body, Path, Query String or Cookies\n* `1311` - Possible\
+            \ XSS attack: close square bracket (]) found in Body, Path, Query String\
+            \ or Cookies\n* `1312` - Possible XSS attack: tilde character (~) found\
+            \ in Body, Path, Query String or Cookies\n* `1314` - Possible XSS attack:\
+            \ back quote ( `) found in Body, Path, Query String or Cookies\n* `1315`\
+            \ - Possible XSS attack: double encoding (%[2|3]) found in Body, Path,\
+            \ Query String or Cookies\n* `1400` - Possible trick to evade protection:\
+            \ UTF7/8 encoding (&#) found in Body, Path, Query String or Cookies\n\
+            * `1401` - Possible trick to evade protection: MS encoding (%U) found\
+            \ in Body, Path, Query String or Cookies\n* `1402` - Possible trick to\
+            \ evade protection: encoded chars (%20-%3F) found in Body, Query String\
+            \ or Cookies\n* `1500` - Possible File Upload attempt: asp/php (.ph, .asp\
+            \ or .ht) found in filename in a multipart POST containing a file\n* `2001`\
+            \ - Possible CVE-2022-22965 attack: Tomcat Pipeline Context tampering\n\
+            * `1998711` - oom nested field name: body\n* `1998712` - oom nested field\
+            \ name: query\n* `1998713` - oom nested field name: cookie\n* `1998717`\
+            \ - oom nested field name: upload\n* `1998730` - php2shell PHP tag or\
+            \ serialized object in upload metadata\n* `1998731` - php2shell payload\
+            \ in default upload progress value\n* `1998733` - rawkey oversized field\
+            \ name: body\n* `1998734` - rawkey oversized field name: query\n* `1998735`\
+            \ - rawkey oversized field name: upload\n* `1998736` - php2shell upload\
+            \ progress field present\n* `1998737` - php2shell session id as body field\n\
+            * `1998801` - log4shell JNDI lookup\n* `1998802` - log4shell obfuscated\
+            \ JNDI lookup\n* `1998901` - spring4shell classLoader binding in value\n\
+            * `1998902` - spring4shell classLoader binding in query name\n* `1998903`\
+            \ - spring4shell classLoader binding in body name\n* `1999001` - sqli\
+            \ time-based delay function\n* `1999002` - sqli time-based sleep\n* `1999101`\
+            \ - xxe external entity declaration\n* `1999102` - xxe xinclude\n* `1999201`\
+            \ - ssti arithmetic probe\n* `1999202` - ssti engine object access\n*\
+            \ `1999301` - oast callback domain\n* `1999401` - lfi unix sensitive file\n\
+            * `1999402` - lfi windows or app config file"
         name:
           type: string
           pattern: .*
@@ -31853,93 +32258,126 @@ components:
             \ (%20-%3F) found in Body, Query String or Cookies<br>\n1500 - Possible\
             \ File Upload attempt: asp/php (.ph, .asp or .ht) found in filename in\
             \ a multipart POST containing a file<br>\n2001 - Possible CVE-2022-22965\
-            \ attack: Tomcat Pipeline Context tampering\n\n* `0` - All Rules\n* `1`\
-            \ - Validation of protocol compliance: weird request, unable to parse\n\
-            * `2` - Request too big, stored on disk and not parsed\n* `10` - Validation\
-            \ of protocol compliance: invalid HEX encoding (null bytes)\n* `11` -\
-            \ Validation of protocol compliance: missing or unknown Content-Type header\
-            \ in a POST (this rule applies only to Request Body match zone)\n* `12`\
-            \ - Validation of protocol compliance: invalid formatted URL\n* `13` -\
-            \ Validation of protocol compliance: invalid POST format\n* `14` - Validation\
-            \ of protocol compliance: invalid POST boundary\n* `15` - Validation of\
-            \ protocol compliance: invalid JSON\n* `16` - Validation of protocol compliance:\
-            \ POST with no body\n* `17` - Possible SQL Injection attack: validation\
-            \ with libinjection_sql\n* `18` - Possible XSS attack: validation with\
-            \ libinjection_xss\n* `1000` - Possible SQL Injection attack: SQL keywords\
-            \ found in Body, Path, Query String or Cookies\n* `1001` - Possible SQL\
-            \ Injection or XSS attack: double quote (\") found in Body, Path, Query\
-            \ String or Cookies\n* `1002` - Possible SQL Injection attack: possible\
-            \ hex encoding (0x) found in Body, Path, Query String or Cookies\n* `1003`\
-            \ - Possible SQL Injection attack: MySQL comment (/*) found in Body, Path,\
-            \ Query String or Cookies\n* `1004` - Possible SQL Injection attack: MySQL\
-            \ comment (*\u200B/) found in Body, Path, Query String or Cookies\n* `1005`\
-            \ - Possible SQL Injection attack: MySQL keyword (|) found in Body, Path,\
-            \ Query String or Cookies\n* `1006` - Possible SQL Injection attack: MySQL\
-            \ keyword (&&) found in Body, Path, Query String or Cookies\n* `1007`\
-            \ - Possible SQL Injection attack: MySQL comment (--) found in Body, Path,\
-            \ Query String or Cookies\n* `1008` - Possible SQL Injection or XSS attack:\
-            \ semicolon (;) found in Body, Path or Query String\n* `1009` - Possible\
-            \ SQL Injection attack: equal sign (=) found in Body or Query String\n\
-            * `1010` - Possible SQL Injection or XSS attack: open parenthesis [(]\
-            \ found in Body, Path, Query String or Cookies\n* `1011` - Possible SQL\
-            \ Injection or XSS attack: close parenthesis [)] found in Body, Path,\
-            \ Query String or Cookies\n* `1013` - Possible SQL Injection or XSS attack:\
-            \ apostrophe (') found in Body, Path, Query String or Cookies\n* `1015`\
-            \ - Possible SQL Injection attack: comma (,) found in Body, Path, Query\
-            \ String or Cookies\n* `1016` - Possible SQL Injection attack: MySQL comment\
-            \ (#) found in Body, Path, Query String or Cookies\n* `1017` - Possible\
-            \ SQL Injection attack: double at sign (@@) found in Body, Path, Query\
-            \ String or Cookies\n* `1100` - Possible RFI attack: scheme \"http://\"\
-            \ found in Body, Query String or Cookies\n* `1101` - Possible RFI attack:\
-            \ scheme \"https://\" found in Body, Query String or Cookies\n* `1102`\
-            \ - Possible RFI attack: scheme \"ftp://\" found in Body, Query String\
-            \ or Cookies\n* `1103` - Possible RFI attack: scheme \"php://\" found\
-            \ in Body, Query String or Cookies\n* `1104` - Possible RFI attack: scheme\
-            \ \"sftp://\" found in Body, Query String or Cookies\n* `1105` - Possible\
-            \ RFI attack: scheme \"zlib://\" found in Body, Query String or Cookies\n\
-            * `1106` - Possible RFI attack: scheme \"data://\" found in Body, Query\
-            \ String or Cookies\n* `1107` - Possible RFI attack: scheme \"glob://\"\
-            \ found in Body, Query String or Cookies\n* `1108` - Possible RFI attack:\
-            \ scheme \"phar://\" found in Body, Query String or Cookies\n* `1109`\
-            \ - Possible RFI attack: scheme \"file://\" found in Body, Query String\
-            \ or Cookies\n* `1110` - Possible RFI attack: scheme \"gopher://\" found\
-            \ in Body, Query String or Cookies\n* `1198` - Possible RCE attack: validation\
-            \ with log4j (Log4Shell) in HEADERS_VAR\n* `1199` - Possible RCE attack:\
-            \ validation with log4j (Log4Shell) in Body, Path, Query String, Headers\
-            \ or Cookies\n* `1200` - Possible Directory Traversal attack: double dot\
-            \ (..) found in Body, Path, Query String or Cookies\n* `1202` - Possible\
-            \ Directory Traversal attack: obvious probe (/etc/passwd) found in Body,\
-            \ Path, Query String or Cookies\n* `1203` - Possible Directory Traversal\
-            \ attack: obvious windows path (c:\\) found in Body, Path, Query String\
-            \ or Cookies\n* `1204` - Possible Directory Traversal attack: obvious\
-            \ probe (cmd.exe) found in Body, Path, Query String or Cookies\n* `1205`\
-            \ - Possible Directory Traversal attack: backslash (\\) found in Body,\
-            \ Path, Query String or Cookies\n* `1206` - Possible Directory Traversal\
-            \ attack: slash (/) found in Body, Query String or Cookies\n* `1207` -\
-            \ Possible Directory Traversal attack: obvious path probe (/..;/) found\
-            \ in Body, Query String or Cookies\n* `1208` - Possible Directory Traversal\
-            \ attack: obvious path probe (/.;/) found in Body, Query String or Cookies\n\
-            * `1209` - Possible Directory Traversal attack: obvious path probe (/.%2e/)\
-            \ found in Body, Query String or Cookies\n* `1210` - Possible Directory\
-            \ Traversal attack: obvious path probe (/%2e./) found in Body, Query String\
-            \ or Cookies\n* `1302` - Possible XSS attack: html open tag (<) found\
-            \ in Body, Path, Query String or Cookies\n* `1303` - Possible XSS attack:\
-            \ html close tag (>) found in Body, Path, Query String or Cookies\n* `1310`\
-            \ - Possible XSS attack: open square bracket ([) found in Body, Path,\
-            \ Query String or Cookies\n* `1311` - Possible XSS attack: close square\
-            \ bracket (]) found in Body, Path, Query String or Cookies\n* `1312` -\
-            \ Possible XSS attack: tilde character (~) found in Body, Path, Query\
-            \ String or Cookies\n* `1314` - Possible XSS attack: back quote ( `) found\
-            \ in Body, Path, Query String or Cookies\n* `1315` - Possible XSS attack:\
-            \ double encoding (%[2|3]) found in Body, Path, Query String or Cookies\n\
-            * `1400` - Possible trick to evade protection: UTF7/8 encoding (&#) found\
-            \ in Body, Path, Query String or Cookies\n* `1401` - Possible trick to\
-            \ evade protection: MS encoding (%U) found in Body, Path, Query String\
-            \ or Cookies\n* `1402` - Possible trick to evade protection: encoded chars\
-            \ (%20-%3F) found in Body, Query String or Cookies\n* `1500` - Possible\
-            \ File Upload attempt: asp/php (.ph, .asp or .ht) found in filename in\
-            \ a multipart POST containing a file\n* `2001` - Possible CVE-2022-22965\
-            \ attack: Tomcat Pipeline Context tampering"
+            \ attack: Tomcat Pipeline Context tampering<br>\n1998711 - oom nested\
+            \ field name: body<br>\n1998712 - oom nested field name: query<br>\n1998713\
+            \ - oom nested field name: cookie<br>\n1998717 - oom nested field name:\
+            \ upload<br>\n1998730 - php2shell PHP tag or serialized object in upload\
+            \ metadata<br>\n1998731 - php2shell payload in default upload progress\
+            \ value<br>\n1998733 - rawkey oversized field name: body<br>\n1998734\
+            \ - rawkey oversized field name: query<br>\n1998735 - rawkey oversized\
+            \ field name: upload<br>\n1998736 - php2shell upload progress field present<br>\n\
+            1998737 - php2shell session id as body field<br>\n1998801 - log4shell\
+            \ JNDI lookup<br>\n1998802 - log4shell obfuscated JNDI lookup<br>\n1998901\
+            \ - spring4shell classLoader binding in value<br>\n1998902 - spring4shell\
+            \ classLoader binding in query name<br>\n1998903 - spring4shell classLoader\
+            \ binding in body name<br>\n1999001 - sqli time-based delay function<br>\n\
+            1999002 - sqli time-based sleep<br>\n1999101 - xxe external entity declaration<br>\n\
+            1999102 - xxe xinclude<br>\n1999201 - ssti arithmetic probe<br>\n1999202\
+            \ - ssti engine object access<br>\n1999301 - oast callback domain<br>\n\
+            1999401 - lfi unix sensitive file<br>\n1999402 - lfi windows or app config\
+            \ file\n\n* `0` - All Rules\n* `1` - Validation of protocol compliance:\
+            \ weird request, unable to parse\n* `2` - Request too big, stored on disk\
+            \ and not parsed\n* `10` - Validation of protocol compliance: invalid\
+            \ HEX encoding (null bytes)\n* `11` - Validation of protocol compliance:\
+            \ missing or unknown Content-Type header in a POST (this rule applies\
+            \ only to Request Body match zone)\n* `12` - Validation of protocol compliance:\
+            \ invalid formatted URL\n* `13` - Validation of protocol compliance: invalid\
+            \ POST format\n* `14` - Validation of protocol compliance: invalid POST\
+            \ boundary\n* `15` - Validation of protocol compliance: invalid JSON\n\
+            * `16` - Validation of protocol compliance: POST with no body\n* `17`\
+            \ - Possible SQL Injection attack: validation with libinjection_sql\n\
+            * `18` - Possible XSS attack: validation with libinjection_xss\n* `1000`\
+            \ - Possible SQL Injection attack: SQL keywords found in Body, Path, Query\
+            \ String or Cookies\n* `1001` - Possible SQL Injection or XSS attack:\
+            \ double quote (\") found in Body, Path, Query String or Cookies\n* `1002`\
+            \ - Possible SQL Injection attack: possible hex encoding (0x) found in\
+            \ Body, Path, Query String or Cookies\n* `1003` - Possible SQL Injection\
+            \ attack: MySQL comment (/*) found in Body, Path, Query String or Cookies\n\
+            * `1004` - Possible SQL Injection attack: MySQL comment (*\u200B/) found\
+            \ in Body, Path, Query String or Cookies\n* `1005` - Possible SQL Injection\
+            \ attack: MySQL keyword (|) found in Body, Path, Query String or Cookies\n\
+            * `1006` - Possible SQL Injection attack: MySQL keyword (&&) found in\
+            \ Body, Path, Query String or Cookies\n* `1007` - Possible SQL Injection\
+            \ attack: MySQL comment (--) found in Body, Path, Query String or Cookies\n\
+            * `1008` - Possible SQL Injection or XSS attack: semicolon (;) found in\
+            \ Body, Path or Query String\n* `1009` - Possible SQL Injection attack:\
+            \ equal sign (=) found in Body or Query String\n* `1010` - Possible SQL\
+            \ Injection or XSS attack: open parenthesis [(] found in Body, Path, Query\
+            \ String or Cookies\n* `1011` - Possible SQL Injection or XSS attack:\
+            \ close parenthesis [)] found in Body, Path, Query String or Cookies\n\
+            * `1013` - Possible SQL Injection or XSS attack: apostrophe (') found\
+            \ in Body, Path, Query String or Cookies\n* `1015` - Possible SQL Injection\
+            \ attack: comma (,) found in Body, Path, Query String or Cookies\n* `1016`\
+            \ - Possible SQL Injection attack: MySQL comment (#) found in Body, Path,\
+            \ Query String or Cookies\n* `1017` - Possible SQL Injection attack: double\
+            \ at sign (@@) found in Body, Path, Query String or Cookies\n* `1100`\
+            \ - Possible RFI attack: scheme \"http://\" found in Body, Query String\
+            \ or Cookies\n* `1101` - Possible RFI attack: scheme \"https://\" found\
+            \ in Body, Query String or Cookies\n* `1102` - Possible RFI attack: scheme\
+            \ \"ftp://\" found in Body, Query String or Cookies\n* `1103` - Possible\
+            \ RFI attack: scheme \"php://\" found in Body, Query String or Cookies\n\
+            * `1104` - Possible RFI attack: scheme \"sftp://\" found in Body, Query\
+            \ String or Cookies\n* `1105` - Possible RFI attack: scheme \"zlib://\"\
+            \ found in Body, Query String or Cookies\n* `1106` - Possible RFI attack:\
+            \ scheme \"data://\" found in Body, Query String or Cookies\n* `1107`\
+            \ - Possible RFI attack: scheme \"glob://\" found in Body, Query String\
+            \ or Cookies\n* `1108` - Possible RFI attack: scheme \"phar://\" found\
+            \ in Body, Query String or Cookies\n* `1109` - Possible RFI attack: scheme\
+            \ \"file://\" found in Body, Query String or Cookies\n* `1110` - Possible\
+            \ RFI attack: scheme \"gopher://\" found in Body, Query String or Cookies\n\
+            * `1198` - Possible RCE attack: validation with log4j (Log4Shell) in HEADERS_VAR\n\
+            * `1199` - Possible RCE attack: validation with log4j (Log4Shell) in Body,\
+            \ Path, Query String, Headers or Cookies\n* `1200` - Possible Directory\
+            \ Traversal attack: double dot (..) found in Body, Path, Query String\
+            \ or Cookies\n* `1202` - Possible Directory Traversal attack: obvious\
+            \ probe (/etc/passwd) found in Body, Path, Query String or Cookies\n*\
+            \ `1203` - Possible Directory Traversal attack: obvious windows path (c:\\\
+            ) found in Body, Path, Query String or Cookies\n* `1204` - Possible Directory\
+            \ Traversal attack: obvious probe (cmd.exe) found in Body, Path, Query\
+            \ String or Cookies\n* `1205` - Possible Directory Traversal attack: backslash\
+            \ (\\) found in Body, Path, Query String or Cookies\n* `1206` - Possible\
+            \ Directory Traversal attack: slash (/) found in Body, Query String or\
+            \ Cookies\n* `1207` - Possible Directory Traversal attack: obvious path\
+            \ probe (/..;/) found in Body, Query String or Cookies\n* `1208` - Possible\
+            \ Directory Traversal attack: obvious path probe (/.;/) found in Body,\
+            \ Query String or Cookies\n* `1209` - Possible Directory Traversal attack:\
+            \ obvious path probe (/.%2e/) found in Body, Query String or Cookies\n\
+            * `1210` - Possible Directory Traversal attack: obvious path probe (/%2e./)\
+            \ found in Body, Query String or Cookies\n* `1302` - Possible XSS attack:\
+            \ html open tag (<) found in Body, Path, Query String or Cookies\n* `1303`\
+            \ - Possible XSS attack: html close tag (>) found in Body, Path, Query\
+            \ String or Cookies\n* `1310` - Possible XSS attack: open square bracket\
+            \ ([) found in Body, Path, Query String or Cookies\n* `1311` - Possible\
+            \ XSS attack: close square bracket (]) found in Body, Path, Query String\
+            \ or Cookies\n* `1312` - Possible XSS attack: tilde character (~) found\
+            \ in Body, Path, Query String or Cookies\n* `1314` - Possible XSS attack:\
+            \ back quote ( `) found in Body, Path, Query String or Cookies\n* `1315`\
+            \ - Possible XSS attack: double encoding (%[2|3]) found in Body, Path,\
+            \ Query String or Cookies\n* `1400` - Possible trick to evade protection:\
+            \ UTF7/8 encoding (&#) found in Body, Path, Query String or Cookies\n\
+            * `1401` - Possible trick to evade protection: MS encoding (%U) found\
+            \ in Body, Path, Query String or Cookies\n* `1402` - Possible trick to\
+            \ evade protection: encoded chars (%20-%3F) found in Body, Query String\
+            \ or Cookies\n* `1500` - Possible File Upload attempt: asp/php (.ph, .asp\
+            \ or .ht) found in filename in a multipart POST containing a file\n* `2001`\
+            \ - Possible CVE-2022-22965 attack: Tomcat Pipeline Context tampering\n\
+            * `1998711` - oom nested field name: body\n* `1998712` - oom nested field\
+            \ name: query\n* `1998713` - oom nested field name: cookie\n* `1998717`\
+            \ - oom nested field name: upload\n* `1998730` - php2shell PHP tag or\
+            \ serialized object in upload metadata\n* `1998731` - php2shell payload\
+            \ in default upload progress value\n* `1998733` - rawkey oversized field\
+            \ name: body\n* `1998734` - rawkey oversized field name: query\n* `1998735`\
+            \ - rawkey oversized field name: upload\n* `1998736` - php2shell upload\
+            \ progress field present\n* `1998737` - php2shell session id as body field\n\
+            * `1998801` - log4shell JNDI lookup\n* `1998802` - log4shell obfuscated\
+            \ JNDI lookup\n* `1998901` - spring4shell classLoader binding in value\n\
+            * `1998902` - spring4shell classLoader binding in query name\n* `1998903`\
+            \ - spring4shell classLoader binding in body name\n* `1999001` - sqli\
+            \ time-based delay function\n* `1999002` - sqli time-based sleep\n* `1999101`\
+            \ - xxe external entity declaration\n* `1999102` - xxe xinclude\n* `1999201`\
+            \ - ssti arithmetic probe\n* `1999202` - ssti engine object access\n*\
+            \ `1999301` - oast callback domain\n* `1999401` - lfi unix sensitive file\n\
+            * `1999402` - lfi windows or app config file"
         name:
           type: string
           minLength: 1
@@ -32327,6 +32765,21 @@ components:
       required:
       - data
       title: WAFResponse
+      additionalProperties: false
+    WAFAttackListsResponse:
+      type: object
+      properties:
+        state:
+          type: string
+          default: pending
+          pattern: .*
+          minLength: 1
+          maxLength: 8
+        data:
+          $ref: '#/components/schemas/WAFAttackLists'
+      required:
+      - data
+      title: WAFAttackListsResponse
       additionalProperties: false
     WAFRuleResponse:
       type: object
@@ -35251,13 +35704,12 @@ components:
           type: boolean
         max_y_axis:
           type: integer
-          nullable: true
-          minimum: 1
-          maximum: 2147483647
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
           format: int64
+          nullable: true
       required:
       - dataset
-      - id
       - limit
       - order_direction
       additionalProperties: false
@@ -35315,10 +35767,10 @@ components:
           type: boolean
         max_y_axis:
           type: integer
-          nullable: true
-          minimum: 1
-          maximum: 2147483647
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
           format: int64
+          nullable: true
       required:
       - dataset
       - limit
@@ -35369,9 +35821,6 @@ components:
           pattern: ^.*$
           minLength: 1
       required:
-      - created_at
-      - folder_id
-      - id
       - name
       - scope
       additionalProperties: false
@@ -35420,9 +35869,6 @@ components:
           pattern: ^.*$
           minLength: 1
       required:
-      - created_at
-      - folder_id
-      - id
       - name
       - scope
       additionalProperties: false
@@ -35509,8 +35955,6 @@ components:
           pattern: ^.*$
           minLength: 1
       required:
-      - created_at
-      - id
       - name
       - scope
       additionalProperties: false
@@ -35553,8 +35997,6 @@ components:
           pattern: ^.*$
           minLength: 1
       required:
-      - created_at
-      - id
       - name
       - scope
       additionalProperties: false
@@ -36181,12 +36623,9 @@ components:
           type: boolean
       required:
       - aggregation_type
-      - created_at
       - data_unit
       - description
-      - id
       - name
-      - order
       - queries
       - type
       additionalProperties: false
@@ -36318,12 +36757,9 @@ components:
           type: boolean
       required:
       - aggregation_type
-      - created_at
       - data_unit
       - description
-      - id
       - name
-      - order
       - queries
       - type
       additionalProperties: false
@@ -36486,8 +36922,6 @@ components:
           maximum: 2147483647
           format: int64
       required:
-      - id
-      - order
       - title
       additionalProperties: false
     RowListResponse:
@@ -36511,8 +36945,6 @@ components:
           maximum: 2147483647
           format: int64
       required:
-      - id
-      - order
       - title
       additionalProperties: false
     RowRequest:
@@ -39631,12 +40063,6 @@ components:
       required:
       - branch
       - build_context
-      - created
-      - execution_script
-      - id
-      - integration
-      - last_editor
-      - last_modified
       - name
       - repository
       additionalProperties: false
@@ -39698,12 +40124,6 @@ components:
       required:
       - branch
       - build_context
-      - created
-      - execution_script
-      - id
-      - integration
-      - last_editor
-      - last_modified
       - name
       - repository
       additionalProperties: false
@@ -39787,8 +40207,6 @@ components:
           format: date-time
       required:
       - created_at
-      - id
-      - status
       - updated_at
       additionalProperties: false
     ExecutionListResponse:
@@ -39812,8 +40230,6 @@ components:
           format: date-time
       required:
       - created_at
-      - id
-      - status
       - updated_at
       additionalProperties: false
     ExecutionResponse:
@@ -39852,8 +40268,6 @@ components:
           nullable: true
           description: Created date of the execution script.
       required:
-      - created_at
-      - id
       - name
       - template_uuid
       additionalProperties: false
@@ -39879,8 +40293,6 @@ components:
           nullable: true
           description: Created date of the execution script.
       required:
-      - created_at
-      - id
       - name
       - template_uuid
       additionalProperties: false
@@ -39914,7 +40326,6 @@ components:
       - email
       - id
       - is_active
-      - name
       additionalProperties: false
     ExecutorResponse:
       type: object
@@ -39948,11 +40359,7 @@ components:
           nullable: true
           description: Created date of the integration.
       required:
-      - created_at
-      - id
       - provider
-      - scope
-      - scope_type
       additionalProperties: false
     IntegrationListResponse:
       type: object
@@ -39978,11 +40385,7 @@ components:
           nullable: true
           description: Created date of the integration.
       required:
-      - created_at
-      - id
       - provider
-      - scope
-      - scope_type
       additionalProperties: false
     IntegrationResponse:
       type: object
@@ -40337,11 +40740,6 @@ components:
           type: string
           readOnly: true
           pattern: ^.*$
-      required:
-      - callback_url
-      - id
-      - installation_url
-      - name
       additionalProperties: false
     PlatformListResponse:
       type: object
@@ -40362,11 +40760,6 @@ components:
           type: string
           readOnly: true
           pattern: ^.*$
-      required:
-      - callback_url
-      - id
-      - installation_url
-      - name
       additionalProperties: false
     RepositoryListResponse:
       type: object
@@ -40619,13 +41012,6 @@ components:
       schema:
         type: integer
         format: int64
-    OrderingParam:
-      name: ordering
-      required: false
-      in: query
-      description: Which field to use when ordering the results.
-      schema:
-        type: string
     SearchParam:
       name: search
       required: false
@@ -40639,6 +41025,13 @@ components:
       in: query
       description: Comma-separated list of field names to include in the response.
         Nested fields can be accessed using dot notation.
+      schema:
+        type: string
+    OrderingParam:
+      name: ordering
+      required: false
+      in: query
+      description: Which field to use when ordering the results.
       schema:
         type: string
 externalDocs:
