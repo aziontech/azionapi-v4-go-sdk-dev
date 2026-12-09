@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int64** |  | 
+**Id** | Pointer to **int64** |  | [optional] 
 **Title** | **string** |  | 
-**Order** | **int64** |  | 
+**Order** | Pointer to **int64** |  | [optional] 
 
 ## Methods
 
 ### NewRowListResponse
 
-`func NewRowListResponse(id int64, title string, order int64, ) *RowListResponse`
+`func NewRowListResponse(title string, ) *RowListResponse`
 
 NewRowListResponse instantiates a new RowListResponse object
 This constructor will assign default values to properties that have it defined,
@@ -46,6 +46,11 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+### HasId
+
+`func (o *RowListResponse) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetTitle
 
@@ -86,6 +91,11 @@ and a boolean to check if the value has been set.
 
 SetOrder sets Order field to given value.
 
+### HasOrder
+
+`func (o *RowListResponse) HasOrder() bool`
+
+HasOrder returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

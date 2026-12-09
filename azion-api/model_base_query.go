@@ -22,7 +22,7 @@ var _ MappedNullable = &BaseQuery{}
 
 // BaseQuery Base Serializer for validating and processing queries associated with reports. Contains generic validations applied to all types of reports.
 type BaseQuery struct {
-	Id int64 `json:"id"`
+	Id *int64 `json:"id,omitempty"`
 	Dataset string `json:"dataset"`
 	Filters map[string]interface{} `json:"filters,omitempty"`
 	GroupBy []string `json:"group_by,omitempty"`
@@ -41,9 +41,8 @@ type _BaseQuery BaseQuery
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBaseQuery(id int64, dataset string, limit int64, orderDirection string) *BaseQuery {
+func NewBaseQuery(dataset string, limit int64, orderDirection string) *BaseQuery {
 	this := BaseQuery{}
-	this.Id = id
 	this.Dataset = dataset
 	this.Limit = limit
 	this.OrderDirection = orderDirection
@@ -58,28 +57,36 @@ func NewBaseQueryWithDefaults() *BaseQuery {
 	return &this
 }
 
-// GetId returns the Id field value
+// GetId returns the Id field value if set, zero value otherwise.
 func (o *BaseQuery) GetId() int64 {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		var ret int64
 		return ret
 	}
-
-	return o.Id
+	return *o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *BaseQuery) GetIdOk() (*int64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return &o.Id, true
+	return o.Id, true
 }
 
-// SetId sets field value
+// HasId returns a boolean if a field has been set.
+func (o *BaseQuery) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int64 and assigns it to the Id field.
 func (o *BaseQuery) SetId(v int64) {
-	o.Id = v
+	o.Id = &v
 }
 
 // GetDataset returns the Dataset field value
@@ -366,7 +373,9 @@ func (o BaseQuery) MarshalJSON() ([]byte, error) {
 
 func (o BaseQuery) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["id"] = o.Id
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	toSerialize["dataset"] = o.Dataset
 	if !IsNil(o.Filters) {
 		toSerialize["filters"] = o.Filters
@@ -396,7 +405,6 @@ func (o *BaseQuery) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"id",
 		"dataset",
 		"limit",
 		"order_direction",

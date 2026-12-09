@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## RetrieveAccountInfoDetails
 
-> ResponseRetrieveAccountInfo RetrieveAccountInfoDetails(ctx, accountId).Fields(fields).Execute()
+> AccountInfoResponse RetrieveAccountInfoDetails(ctx, accountId).Fields(fields).Execute()
 
 Retrieve account information details
 
@@ -40,7 +40,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AccountsInfoAPI.RetrieveAccountInfoDetails``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RetrieveAccountInfoDetails`: ResponseRetrieveAccountInfo
+	// response from `RetrieveAccountInfoDetails`: AccountInfoResponse
 	fmt.Fprintf(os.Stdout, "Response from `AccountsInfoAPI.RetrieveAccountInfoDetails`: %v\n", resp)
 }
 ```
@@ -65,7 +65,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseRetrieveAccountInfo**](ResponseRetrieveAccountInfo.md)
+[**AccountInfoResponse**](AccountInfoResponse.md)
 
 ### Authorization
 
@@ -83,7 +83,7 @@ Name | Type | Description  | Notes
 
 ## UpdateAccountInfoDetails
 
-> ResponseAccountInfo UpdateAccountInfoDetails(ctx, accountId).UpdateAccountInfoDetailsRequest(updateAccountInfoDetailsRequest).Execute()
+> AccountInfoResponse UpdateAccountInfoDetails(ctx, accountId).UpdateAccountInfoDetailsRequest(updateAccountInfoDetailsRequest).Execute()
 
 Update account information details
 
@@ -112,7 +112,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AccountsInfoAPI.UpdateAccountInfoDetails``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdateAccountInfoDetails`: ResponseAccountInfo
+	// response from `UpdateAccountInfoDetails`: AccountInfoResponse
 	fmt.Fprintf(os.Stdout, "Response from `AccountsInfoAPI.UpdateAccountInfoDetails`: %v\n", resp)
 }
 ```
@@ -137,7 +137,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseAccountInfo**](ResponseAccountInfo.md)
+[**AccountInfoResponse**](AccountInfoResponse.md)
 
 ### Authorization
 

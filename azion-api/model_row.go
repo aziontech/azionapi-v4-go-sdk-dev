@@ -22,9 +22,9 @@ var _ MappedNullable = &Row{}
 
 // Row struct for Row
 type Row struct {
-	Id int64 `json:"id"`
+	Id *int64 `json:"id,omitempty"`
 	Title string `json:"title"`
-	Order int64 `json:"order"`
+	Order *int64 `json:"order,omitempty"`
 }
 
 type _Row Row
@@ -33,11 +33,9 @@ type _Row Row
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRow(id int64, title string, order int64) *Row {
+func NewRow(title string) *Row {
 	this := Row{}
-	this.Id = id
 	this.Title = title
-	this.Order = order
 	return &this
 }
 
@@ -49,28 +47,36 @@ func NewRowWithDefaults() *Row {
 	return &this
 }
 
-// GetId returns the Id field value
+// GetId returns the Id field value if set, zero value otherwise.
 func (o *Row) GetId() int64 {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		var ret int64
 		return ret
 	}
-
-	return o.Id
+	return *o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Row) GetIdOk() (*int64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return &o.Id, true
+	return o.Id, true
 }
 
-// SetId sets field value
+// HasId returns a boolean if a field has been set.
+func (o *Row) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int64 and assigns it to the Id field.
 func (o *Row) SetId(v int64) {
-	o.Id = v
+	o.Id = &v
 }
 
 // GetTitle returns the Title field value
@@ -97,28 +103,36 @@ func (o *Row) SetTitle(v string) {
 	o.Title = v
 }
 
-// GetOrder returns the Order field value
+// GetOrder returns the Order field value if set, zero value otherwise.
 func (o *Row) GetOrder() int64 {
-	if o == nil {
+	if o == nil || IsNil(o.Order) {
 		var ret int64
 		return ret
 	}
-
-	return o.Order
+	return *o.Order
 }
 
-// GetOrderOk returns a tuple with the Order field value
+// GetOrderOk returns a tuple with the Order field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Row) GetOrderOk() (*int64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Order) {
 		return nil, false
 	}
-	return &o.Order, true
+	return o.Order, true
 }
 
-// SetOrder sets field value
+// HasOrder returns a boolean if a field has been set.
+func (o *Row) HasOrder() bool {
+	if o != nil && !IsNil(o.Order) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrder gets a reference to the given int64 and assigns it to the Order field.
 func (o *Row) SetOrder(v int64) {
-	o.Order = v
+	o.Order = &v
 }
 
 func (o Row) MarshalJSON() ([]byte, error) {
@@ -131,9 +145,13 @@ func (o Row) MarshalJSON() ([]byte, error) {
 
 func (o Row) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["id"] = o.Id
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	toSerialize["title"] = o.Title
-	toSerialize["order"] = o.Order
+	if !IsNil(o.Order) {
+		toSerialize["order"] = o.Order
+	}
 	return toSerialize, nil
 }
 
@@ -142,9 +160,7 @@ func (o *Row) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"id",
 		"title",
-		"order",
 	}
 
 	allProperties := make(map[string]interface{})

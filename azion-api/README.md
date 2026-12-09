@@ -394,6 +394,7 @@ Class | Method | HTTP request | Description
 *StorageObjectsAPI* | [**DeleteObjectKey**](docs/StorageObjectsAPI.md#deleteobjectkey) | **Delete** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Delete object key
 *StorageObjectsAPI* | [**DownloadObject**](docs/StorageObjectsAPI.md#downloadobject) | **Get** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Download object
 *StorageObjectsAPI* | [**ListObjects**](docs/StorageObjectsAPI.md#listobjects) | **Get** /workspace/storage/buckets/{bucket_name}/objects | List objects from bucket
+*StorageObjectsAPI* | [**PartialUpdateObject**](docs/StorageObjectsAPI.md#partialupdateobject) | **Patch** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Rename object
 *StorageObjectsAPI* | [**UpdateObjectKey**](docs/StorageObjectsAPI.md#updateobjectkey) | **Put** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Update the object key.
 *UsersLockoutAPI* | [**DestroyLockoutUser**](docs/UsersLockoutAPI.md#destroylockoutuser) | **Delete** /identity/users/{user_id}/lockout | Unlock user
 *VCSContinuousDeploymentExecutionsAPI* | [**CreateExecution**](docs/VCSContinuousDeploymentExecutionsAPI.md#createexecution) | **Post** /vcs/continuous_deployments/{continuous_deployment_id}/executions | Create a execution
@@ -464,7 +465,10 @@ Class | Method | HTTP request | Description
  - [Account](docs/Account.md)
  - [AccountInfo](docs/AccountInfo.md)
  - [AccountInfoRequest](docs/AccountInfoRequest.md)
+ - [AccountInfoResponse](docs/AccountInfoResponse.md)
+ - [AccountListResponse](docs/AccountListResponse.md)
  - [AccountRequest](docs/AccountRequest.md)
+ - [AccountResponse](docs/AccountResponse.md)
  - [Address](docs/Address.md)
  - [AddressLoadBalancerModule](docs/AddressLoadBalancerModule.md)
  - [AddressLoadBalancerModuleRequest](docs/AddressLoadBalancerModuleRequest.md)
@@ -810,7 +814,7 @@ Class | Method | HTTP request | Description
  - [PageConnectorBaseRequest](docs/PageConnectorBaseRequest.md)
  - [PageConnectorRequest](docs/PageConnectorRequest.md)
  - [PageRequestBase](docs/PageRequestBase.md)
- - [PaginatedAccountList](docs/PaginatedAccountList.md)
+ - [PaginatedAccountListResponseList](docs/PaginatedAccountListResponseList.md)
  - [PaginatedApplicationList](docs/PaginatedApplicationList.md)
  - [PaginatedBucketList](docs/PaginatedBucketList.md)
  - [PaginatedCacheSettingList](docs/PaginatedCacheSettingList.md)
@@ -871,6 +875,7 @@ Class | Method | HTTP request | Description
  - [PaginatedWorkloadList](docs/PaginatedWorkloadList.md)
  - [PaginatedZoneList](docs/PaginatedZoneList.md)
  - [Pagination](docs/Pagination.md)
+ - [PartialUpdateObjectRequest](docs/PartialUpdateObjectRequest.md)
  - [PatchedAccountRequest](docs/PatchedAccountRequest.md)
  - [PatchedApplicationRequest](docs/PatchedApplicationRequest.md)
  - [PatchedBrandRequest](docs/PatchedBrandRequest.md)
@@ -961,10 +966,6 @@ Class | Method | HTTP request | Description
  - [RequestPhaseRuleResponse](docs/RequestPhaseRuleResponse.md)
  - [Reseller](docs/Reseller.md)
  - [ResellerRequest](docs/ResellerRequest.md)
- - [ResponseAccount](docs/ResponseAccount.md)
- - [ResponseAccountInfo](docs/ResponseAccountInfo.md)
- - [ResponseAsyncAccount](docs/ResponseAsyncAccount.md)
- - [ResponseAsyncAccountInfo](docs/ResponseAsyncAccountInfo.md)
  - [ResponseAsyncChatThread](docs/ResponseAsyncChatThread.md)
  - [ResponseAsyncDeleteChatThread](docs/ResponseAsyncDeleteChatThread.md)
  - [ResponseAsyncDeleteDocument](docs/ResponseAsyncDeleteDocument.md)
@@ -1000,7 +1001,6 @@ Class | Method | HTTP request | Description
  - [ResponseGroup](docs/ResponseGroup.md)
  - [ResponseGroupMembers](docs/ResponseGroupMembers.md)
  - [ResponseKnowledgeBase](docs/ResponseKnowledgeBase.md)
- - [ResponseListAccount](docs/ResponseListAccount.md)
  - [ResponseListFavorite](docs/ResponseListFavorite.md)
  - [ResponseListGrant](docs/ResponseListGrant.md)
  - [ResponseListGroup](docs/ResponseListGroup.md)
@@ -1018,8 +1018,6 @@ Class | Method | HTTP request | Description
  - [ResponsePhaseRuleRequest](docs/ResponsePhaseRuleRequest.md)
  - [ResponsePhaseRuleResponse](docs/ResponsePhaseRuleResponse.md)
  - [ResponsePublisher](docs/ResponsePublisher.md)
- - [ResponseRetrieveAccount](docs/ResponseRetrieveAccount.md)
- - [ResponseRetrieveAccountInfo](docs/ResponseRetrieveAccountInfo.md)
  - [ResponseRetrieveChatThread](docs/ResponseRetrieveChatThread.md)
  - [ResponseRetrieveDocument](docs/ResponseRetrieveDocument.md)
  - [ResponseRetrieveGrant](docs/ResponseRetrieveGrant.md)
