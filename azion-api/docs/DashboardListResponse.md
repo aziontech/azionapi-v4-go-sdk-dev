@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int64** |  | 
+**Id** | Pointer to **int64** |  | [optional] 
 **Name** | **string** |  | 
 **Scope** | **string** | * &#x60;azion&#x60; - Items that have Azion scope can be shared to any account that has access permission. * &#x60;account&#x60; - Items that have Account scope can only be shared with account users. * &#x60;user&#x60; - Items that have User scope will only be available to the account user. | 
-**FolderId** | **int64** |  | 
-**CreatedAt** | **time.Time** |  | 
+**FolderId** | Pointer to **int64** |  | [optional] 
+**CreatedAt** | Pointer to **time.Time** |  | [optional] 
 
 ## Methods
 
 ### NewDashboardListResponse
 
-`func NewDashboardListResponse(id int64, name string, scope string, folderId int64, createdAt time.Time, ) *DashboardListResponse`
+`func NewDashboardListResponse(name string, scope string, ) *DashboardListResponse`
 
 NewDashboardListResponse instantiates a new DashboardListResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,6 +48,11 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+### HasId
+
+`func (o *DashboardListResponse) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetName
 
@@ -108,6 +113,11 @@ and a boolean to check if the value has been set.
 
 SetFolderId sets FolderId field to given value.
 
+### HasFolderId
+
+`func (o *DashboardListResponse) HasFolderId() bool`
+
+HasFolderId returns a boolean if a field has been set.
 
 ### GetCreatedAt
 
@@ -128,6 +138,11 @@ and a boolean to check if the value has been set.
 
 SetCreatedAt sets CreatedAt field to given value.
 
+### HasCreatedAt
+
+`func (o *DashboardListResponse) HasCreatedAt() bool`
+
+HasCreatedAt returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

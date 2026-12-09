@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int64** |  | 
-**Status** | **string** |  | 
+**Id** | Pointer to **int64** |  | [optional] 
+**Status** | Pointer to **string** |  | [optional] 
 **CreatedAt** | **time.Time** |  | 
 **UpdatedAt** | **time.Time** |  | 
 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewExecution
 
-`func NewExecution(id int64, status string, createdAt time.Time, updatedAt time.Time, ) *Execution`
+`func NewExecution(createdAt time.Time, updatedAt time.Time, ) *Execution`
 
 NewExecution instantiates a new Execution object
 This constructor will assign default values to properties that have it defined,
@@ -47,6 +47,11 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+### HasId
+
+`func (o *Execution) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetStatus
 
@@ -67,6 +72,11 @@ and a boolean to check if the value has been set.
 
 SetStatus sets Status field to given value.
 
+### HasStatus
+
+`func (o *Execution) HasStatus() bool`
+
+HasStatus returns a boolean if a field has been set.
 
 ### GetCreatedAt
 

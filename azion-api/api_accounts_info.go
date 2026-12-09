@@ -37,7 +37,7 @@ func (r ApiRetrieveAccountInfoDetailsRequest) Fields(fields string) ApiRetrieveA
 	return r
 }
 
-func (r ApiRetrieveAccountInfoDetailsRequest) Execute() (*ResponseRetrieveAccountInfo, *http.Response, error) {
+func (r ApiRetrieveAccountInfoDetailsRequest) Execute() (*AccountInfoResponse, *http.Response, error) {
 	return r.ApiService.RetrieveAccountInfoDetailsExecute(r)
 }
 
@@ -59,13 +59,13 @@ func (a *AccountsInfoAPIService) RetrieveAccountInfoDetails(ctx context.Context,
 }
 
 // Execute executes the request
-//  @return ResponseRetrieveAccountInfo
-func (a *AccountsInfoAPIService) RetrieveAccountInfoDetailsExecute(r ApiRetrieveAccountInfoDetailsRequest) (*ResponseRetrieveAccountInfo, *http.Response, error) {
+//  @return AccountInfoResponse
+func (a *AccountsInfoAPIService) RetrieveAccountInfoDetailsExecute(r ApiRetrieveAccountInfoDetailsRequest) (*AccountInfoResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseRetrieveAccountInfo
+		localVarReturnValue  *AccountInfoResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsInfoAPIService.RetrieveAccountInfoDetails")
@@ -250,7 +250,7 @@ func (r ApiUpdateAccountInfoDetailsRequest) UpdateAccountInfoDetailsRequest(upda
 	return r
 }
 
-func (r ApiUpdateAccountInfoDetailsRequest) Execute() (*ResponseAccountInfo, *http.Response, error) {
+func (r ApiUpdateAccountInfoDetailsRequest) Execute() (*AccountInfoResponse, *http.Response, error) {
 	return r.ApiService.UpdateAccountInfoDetailsExecute(r)
 }
 
@@ -272,13 +272,13 @@ func (a *AccountsInfoAPIService) UpdateAccountInfoDetails(ctx context.Context, a
 }
 
 // Execute executes the request
-//  @return ResponseAccountInfo
-func (a *AccountsInfoAPIService) UpdateAccountInfoDetailsExecute(r ApiUpdateAccountInfoDetailsRequest) (*ResponseAccountInfo, *http.Response, error) {
+//  @return AccountInfoResponse
+func (a *AccountsInfoAPIService) UpdateAccountInfoDetailsExecute(r ApiUpdateAccountInfoDetailsRequest) (*AccountInfoResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseAccountInfo
+		localVarReturnValue  *AccountInfoResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsInfoAPIService.UpdateAccountInfoDetails")

@@ -109,7 +109,10 @@ docs/AWSKinesisFirehoseEndpointRequest.md
 docs/Account.md
 docs/AccountInfo.md
 docs/AccountInfoRequest.md
+docs/AccountInfoResponse.md
+docs/AccountListResponse.md
 docs/AccountRequest.md
+docs/AccountResponse.md
 docs/AccountsDescendantsAPI.md
 docs/AccountsInfoAPI.md
 docs/AccountsLoggedInAPI.md
@@ -508,7 +511,7 @@ docs/PageConnectorBase.md
 docs/PageConnectorBaseRequest.md
 docs/PageConnectorRequest.md
 docs/PageRequestBase.md
-docs/PaginatedAccountList.md
+docs/PaginatedAccountListResponseList.md
 docs/PaginatedApplicationList.md
 docs/PaginatedBucketList.md
 docs/PaginatedCacheSettingList.md
@@ -569,6 +572,7 @@ docs/PaginatedWorkloadDeploymentList.md
 docs/PaginatedWorkloadList.md
 docs/PaginatedZoneList.md
 docs/Pagination.md
+docs/PartialUpdateObjectRequest.md
 docs/PatchedAccountRequest.md
 docs/PatchedApplicationRequest.md
 docs/PatchedBrandRequest.md
@@ -664,10 +668,6 @@ docs/RequestPhaseRuleRequest.md
 docs/RequestPhaseRuleResponse.md
 docs/Reseller.md
 docs/ResellerRequest.md
-docs/ResponseAccount.md
-docs/ResponseAccountInfo.md
-docs/ResponseAsyncAccount.md
-docs/ResponseAsyncAccountInfo.md
 docs/ResponseAsyncChatThread.md
 docs/ResponseAsyncDeleteChatThread.md
 docs/ResponseAsyncDeleteDocument.md
@@ -703,7 +703,6 @@ docs/ResponseGrant.md
 docs/ResponseGroup.md
 docs/ResponseGroupMembers.md
 docs/ResponseKnowledgeBase.md
-docs/ResponseListAccount.md
 docs/ResponseListFavorite.md
 docs/ResponseListGrant.md
 docs/ResponseListGroup.md
@@ -721,8 +720,6 @@ docs/ResponsePhaseRule.md
 docs/ResponsePhaseRuleRequest.md
 docs/ResponsePhaseRuleResponse.md
 docs/ResponsePublisher.md
-docs/ResponseRetrieveAccount.md
-docs/ResponseRetrieveAccountInfo.md
 docs/ResponseRetrieveChatThread.md
 docs/ResponseRetrieveDocument.md
 docs/ResponseRetrieveGrant.md
@@ -886,7 +883,10 @@ go.sum
 model_account.go
 model_account_info.go
 model_account_info_request.go
+model_account_info_response.go
+model_account_list_response.go
 model_account_request.go
+model_account_response.go
 model_address.go
 model_address_load_balancer_module.go
 model_address_load_balancer_module_request.go
@@ -1238,7 +1238,7 @@ model_page_connector_base.go
 model_page_connector_base_request.go
 model_page_connector_request.go
 model_page_request_base.go
-model_paginated_account_list.go
+model_paginated_account_list_response_list.go
 model_paginated_application_list.go
 model_paginated_bucket_list.go
 model_paginated_cache_setting_list.go
@@ -1299,6 +1299,7 @@ model_paginated_workload_deployment_list.go
 model_paginated_workload_list.go
 model_paginated_zone_list.go
 model_pagination.go
+model_partial_update_object_request.go
 model_patched_account_request.go
 model_patched_application_request.go
 model_patched_brand_request.go
@@ -1389,10 +1390,6 @@ model_request_phase_rule_request.go
 model_request_phase_rule_response.go
 model_reseller.go
 model_reseller_request.go
-model_response_account.go
-model_response_account_info.go
-model_response_async_account.go
-model_response_async_account_info.go
 model_response_async_chat_thread.go
 model_response_async_delete_chat_thread.go
 model_response_async_delete_document.go
@@ -1428,7 +1425,6 @@ model_response_grant.go
 model_response_group.go
 model_response_group_members.go
 model_response_knowledge_base.go
-model_response_list_account.go
 model_response_list_favorite.go
 model_response_list_grant.go
 model_response_list_group.go
@@ -1446,8 +1442,6 @@ model_response_phase_rule.go
 model_response_phase_rule_request.go
 model_response_phase_rule_response.go
 model_response_publisher.go
-model_response_retrieve_account.go
-model_response_retrieve_account_info.go
 model_response_retrieve_chat_thread.go
 model_response_retrieve_document.go
 model_response_retrieve_grant.go

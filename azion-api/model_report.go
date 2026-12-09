@@ -23,7 +23,7 @@ var _ MappedNullable = &Report{}
 
 // Report struct for Report
 type Report struct {
-	Id int64 `json:"id"`
+	Id *int64 `json:"id,omitempty"`
 	Description string `json:"description"`
 	// * `big-numbers` - Big numbers report type, used for key performance indicators (KPIs).             Ideal for highlighting a single numeric value in a visually striking way. * `line` - Line report type, used for time series analysis, ideal for showing trends, growth or decrease. * `map` - Map report type, used for geographic analysis, visualization of demographic data,             monitoring of events in different locations. * `ordered-bar` - Ordered bar report type, used for category ranking, performance comparison,             frequency distribution analysis, ideal for highlighting highest or lowest values. * `pie` - Pie chart report type, used for composition analysis, comparing parts of a whole,             visualizing percentages. Ideal for showing the distribution of a data set into parts.
 	Type string `json:"type"`
@@ -33,8 +33,8 @@ type Report struct {
 	// * `bits-per-second` - Sets the data unit to bits per second. * `bytes` - Sets the data unit to bytes. * `count` - Sets the data unit to counter. * `per-second` - Sets the data unit to per second. * `percentage` - Sets the data unit to percentage.
 	DataUnit string `json:"data_unit"`
 	Queries []BaseQuery `json:"queries"`
-	CreatedAt time.Time `json:"created_at"`
-	Order string `json:"order"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	Order *string `json:"order,omitempty"`
 	Name string `json:"name"`
 	Rotated *bool `json:"rotated,omitempty"`
 	// * `inverse` - The lower the value, the better the result or performance. * `neutral` - There is no general rule to say whether a value is good or bad, as it depends on the context. * `regular` - The higher the value, the better the result or performance.
@@ -49,16 +49,13 @@ type _Report Report
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReport(id int64, description string, type_ string, aggregationType string, dataUnit string, queries []BaseQuery, createdAt time.Time, order string, name string) *Report {
+func NewReport(description string, type_ string, aggregationType string, dataUnit string, queries []BaseQuery, name string) *Report {
 	this := Report{}
-	this.Id = id
 	this.Description = description
 	this.Type = type_
 	this.AggregationType = aggregationType
 	this.DataUnit = dataUnit
 	this.Queries = queries
-	this.CreatedAt = createdAt
-	this.Order = order
 	this.Name = name
 	return &this
 }
@@ -71,28 +68,36 @@ func NewReportWithDefaults() *Report {
 	return &this
 }
 
-// GetId returns the Id field value
+// GetId returns the Id field value if set, zero value otherwise.
 func (o *Report) GetId() int64 {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		var ret int64
 		return ret
 	}
-
-	return o.Id
+	return *o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Report) GetIdOk() (*int64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return &o.Id, true
+	return o.Id, true
 }
 
-// SetId sets field value
+// HasId returns a boolean if a field has been set.
+func (o *Report) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int64 and assigns it to the Id field.
 func (o *Report) SetId(v int64) {
-	o.Id = v
+	o.Id = &v
 }
 
 // GetDescription returns the Description field value
@@ -247,52 +252,68 @@ func (o *Report) SetQueries(v []BaseQuery) {
 	o.Queries = v
 }
 
-// GetCreatedAt returns the CreatedAt field value
+// GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
 func (o *Report) GetCreatedAt() time.Time {
-	if o == nil {
+	if o == nil || IsNil(o.CreatedAt) {
 		var ret time.Time
 		return ret
 	}
-
-	return o.CreatedAt
+	return *o.CreatedAt
 }
 
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Report) GetCreatedAtOk() (*time.Time, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.CreatedAt) {
 		return nil, false
 	}
-	return &o.CreatedAt, true
+	return o.CreatedAt, true
 }
 
-// SetCreatedAt sets field value
+// HasCreatedAt returns a boolean if a field has been set.
+func (o *Report) HasCreatedAt() bool {
+	if o != nil && !IsNil(o.CreatedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatedAt gets a reference to the given time.Time and assigns it to the CreatedAt field.
 func (o *Report) SetCreatedAt(v time.Time) {
-	o.CreatedAt = v
+	o.CreatedAt = &v
 }
 
-// GetOrder returns the Order field value
+// GetOrder returns the Order field value if set, zero value otherwise.
 func (o *Report) GetOrder() string {
-	if o == nil {
+	if o == nil || IsNil(o.Order) {
 		var ret string
 		return ret
 	}
-
-	return o.Order
+	return *o.Order
 }
 
-// GetOrderOk returns a tuple with the Order field value
+// GetOrderOk returns a tuple with the Order field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Report) GetOrderOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Order) {
 		return nil, false
 	}
-	return &o.Order, true
+	return o.Order, true
 }
 
-// SetOrder sets field value
+// HasOrder returns a boolean if a field has been set.
+func (o *Report) HasOrder() bool {
+	if o != nil && !IsNil(o.Order) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrder gets a reference to the given string and assigns it to the Order field.
 func (o *Report) SetOrder(v string) {
-	o.Order = v
+	o.Order = &v
 }
 
 // GetName returns the Name field value
@@ -467,7 +488,9 @@ func (o Report) MarshalJSON() ([]byte, error) {
 
 func (o Report) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["id"] = o.Id
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	toSerialize["description"] = o.Description
 	toSerialize["type"] = o.Type
 	if !IsNil(o.XAxis) {
@@ -476,8 +499,12 @@ func (o Report) ToMap() (map[string]interface{}, error) {
 	toSerialize["aggregation_type"] = o.AggregationType
 	toSerialize["data_unit"] = o.DataUnit
 	toSerialize["queries"] = o.Queries
-	toSerialize["created_at"] = o.CreatedAt
-	toSerialize["order"] = o.Order
+	if !IsNil(o.CreatedAt) {
+		toSerialize["created_at"] = o.CreatedAt
+	}
+	if !IsNil(o.Order) {
+		toSerialize["order"] = o.Order
+	}
 	toSerialize["name"] = o.Name
 	if !IsNil(o.Rotated) {
 		toSerialize["rotated"] = o.Rotated
@@ -499,14 +526,11 @@ func (o *Report) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"id",
 		"description",
 		"type",
 		"aggregation_type",
 		"data_unit",
 		"queries",
-		"created_at",
-		"order",
 		"name",
 	}
 

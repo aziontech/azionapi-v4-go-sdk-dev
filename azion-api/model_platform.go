@@ -13,8 +13,6 @@ package azionapi
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the Platform type satisfies the MappedNullable interface at compile time
@@ -22,24 +20,18 @@ var _ MappedNullable = &Platform{}
 
 // Platform struct for Platform
 type Platform struct {
-	Id string `json:"id"`
-	Name string `json:"name"`
-	InstallationUrl string `json:"installation_url"`
-	CallbackUrl string `json:"callback_url"`
+	Id *string `json:"id,omitempty"`
+	Name *string `json:"name,omitempty"`
+	InstallationUrl *string `json:"installation_url,omitempty"`
+	CallbackUrl *string `json:"callback_url,omitempty"`
 }
-
-type _Platform Platform
 
 // NewPlatform instantiates a new Platform object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPlatform(id string, name string, installationUrl string, callbackUrl string) *Platform {
+func NewPlatform() *Platform {
 	this := Platform{}
-	this.Id = id
-	this.Name = name
-	this.InstallationUrl = installationUrl
-	this.CallbackUrl = callbackUrl
 	return &this
 }
 
@@ -51,100 +43,132 @@ func NewPlatformWithDefaults() *Platform {
 	return &this
 }
 
-// GetId returns the Id field value
+// GetId returns the Id field value if set, zero value otherwise.
 func (o *Platform) GetId() string {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		var ret string
 		return ret
 	}
-
-	return o.Id
+	return *o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Platform) GetIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return &o.Id, true
+	return o.Id, true
 }
 
-// SetId sets field value
+// HasId returns a boolean if a field has been set.
+func (o *Platform) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
 func (o *Platform) SetId(v string) {
-	o.Id = v
+	o.Id = &v
 }
 
-// GetName returns the Name field value
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *Platform) GetName() string {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-
-	return o.Name
+	return *o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Platform) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return &o.Name, true
+	return o.Name, true
 }
 
-// SetName sets field value
+// HasName returns a boolean if a field has been set.
+func (o *Platform) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *Platform) SetName(v string) {
-	o.Name = v
+	o.Name = &v
 }
 
-// GetInstallationUrl returns the InstallationUrl field value
+// GetInstallationUrl returns the InstallationUrl field value if set, zero value otherwise.
 func (o *Platform) GetInstallationUrl() string {
-	if o == nil {
+	if o == nil || IsNil(o.InstallationUrl) {
 		var ret string
 		return ret
 	}
-
-	return o.InstallationUrl
+	return *o.InstallationUrl
 }
 
-// GetInstallationUrlOk returns a tuple with the InstallationUrl field value
+// GetInstallationUrlOk returns a tuple with the InstallationUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Platform) GetInstallationUrlOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.InstallationUrl) {
 		return nil, false
 	}
-	return &o.InstallationUrl, true
+	return o.InstallationUrl, true
 }
 
-// SetInstallationUrl sets field value
+// HasInstallationUrl returns a boolean if a field has been set.
+func (o *Platform) HasInstallationUrl() bool {
+	if o != nil && !IsNil(o.InstallationUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetInstallationUrl gets a reference to the given string and assigns it to the InstallationUrl field.
 func (o *Platform) SetInstallationUrl(v string) {
-	o.InstallationUrl = v
+	o.InstallationUrl = &v
 }
 
-// GetCallbackUrl returns the CallbackUrl field value
+// GetCallbackUrl returns the CallbackUrl field value if set, zero value otherwise.
 func (o *Platform) GetCallbackUrl() string {
-	if o == nil {
+	if o == nil || IsNil(o.CallbackUrl) {
 		var ret string
 		return ret
 	}
-
-	return o.CallbackUrl
+	return *o.CallbackUrl
 }
 
-// GetCallbackUrlOk returns a tuple with the CallbackUrl field value
+// GetCallbackUrlOk returns a tuple with the CallbackUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Platform) GetCallbackUrlOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.CallbackUrl) {
 		return nil, false
 	}
-	return &o.CallbackUrl, true
+	return o.CallbackUrl, true
 }
 
-// SetCallbackUrl sets field value
+// HasCallbackUrl returns a boolean if a field has been set.
+func (o *Platform) HasCallbackUrl() bool {
+	if o != nil && !IsNil(o.CallbackUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetCallbackUrl gets a reference to the given string and assigns it to the CallbackUrl field.
 func (o *Platform) SetCallbackUrl(v string) {
-	o.CallbackUrl = v
+	o.CallbackUrl = &v
 }
 
 func (o Platform) MarshalJSON() ([]byte, error) {
@@ -157,50 +181,19 @@ func (o Platform) MarshalJSON() ([]byte, error) {
 
 func (o Platform) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["id"] = o.Id
-	toSerialize["name"] = o.Name
-	toSerialize["installation_url"] = o.InstallationUrl
-	toSerialize["callback_url"] = o.CallbackUrl
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.InstallationUrl) {
+		toSerialize["installation_url"] = o.InstallationUrl
+	}
+	if !IsNil(o.CallbackUrl) {
+		toSerialize["callback_url"] = o.CallbackUrl
+	}
 	return toSerialize, nil
-}
-
-func (o *Platform) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"id",
-		"name",
-		"installation_url",
-		"callback_url",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varPlatform := _Platform{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	err = decoder.Decode(&varPlatform)
-
-	if err != nil {
-		return err
-	}
-
-	*o = Platform(varPlatform)
-
-	return err
 }
 
 type NullablePlatform struct {

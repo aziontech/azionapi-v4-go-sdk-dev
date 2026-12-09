@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int64** |  | 
+**Id** | Pointer to **int64** |  | [optional] 
 **Dataset** | **string** |  | 
 **Filters** | Pointer to **map[string]interface{}** |  | [optional] 
 **GroupBy** | Pointer to **[]string** |  | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewBaseQuery
 
-`func NewBaseQuery(id int64, dataset string, limit int64, orderDirection string, ) *BaseQuery`
+`func NewBaseQuery(dataset string, limit int64, orderDirection string, ) *BaseQuery`
 
 NewBaseQuery instantiates a new BaseQuery object
 This constructor will assign default values to properties that have it defined,
@@ -53,6 +53,11 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+### HasId
+
+`func (o *BaseQuery) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetDataset
 
