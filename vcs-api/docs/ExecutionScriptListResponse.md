@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int64** |  | 
+**Id** | Pointer to **int64** |  | [optional] 
 **Name** | **string** |  | 
 **TemplateUuid** | **string** |  | 
-**CreatedAt** | **NullableTime** | Created date of the execution script. | 
+**CreatedAt** | Pointer to **NullableTime** | Created date of the execution script. | [optional] 
 
 ## Methods
 
 ### NewExecutionScriptListResponse
 
-`func NewExecutionScriptListResponse(id int64, name string, templateUuid string, createdAt NullableTime, ) *ExecutionScriptListResponse`
+`func NewExecutionScriptListResponse(name string, templateUuid string, ) *ExecutionScriptListResponse`
 
 NewExecutionScriptListResponse instantiates a new ExecutionScriptListResponse object
 This constructor will assign default values to properties that have it defined,
@@ -47,6 +47,11 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+### HasId
+
+`func (o *ExecutionScriptListResponse) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetName
 
@@ -107,6 +112,11 @@ and a boolean to check if the value has been set.
 
 SetCreatedAt sets CreatedAt field to given value.
 
+### HasCreatedAt
+
+`func (o *ExecutionScriptListResponse) HasCreatedAt() bool`
+
+HasCreatedAt returns a boolean if a field has been set.
 
 ### SetCreatedAtNil
 

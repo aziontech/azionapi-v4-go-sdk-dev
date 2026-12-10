@@ -23,6 +23,7 @@ docs/ObjectResponseAsyncData.md
 docs/ObjectResponseData.md
 docs/PaginatedBucketList.md
 docs/PaginatedCredentialList.md
+docs/PartialUpdateObjectRequest.md
 docs/PatchedBucketRequest.md
 docs/ResponseBucketObject.md
 docs/StorageBucketsAPI.md
@@ -49,6 +50,7 @@ model_object_response_async_data.go
 model_object_response_data.go
 model_paginated_bucket_list.go
 model_paginated_credential_list.go
+model_partial_update_object_request.go
 model_patched_bucket_request.go
 model_response_bucket_object.go
 model_success_object_operation.go

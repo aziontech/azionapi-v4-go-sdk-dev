@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **Csr** | Pointer to **NullableString** |  | [optional] 
 **Challenge** | **string** | * &#x60;dns&#x60; - Uses DNS to solve the ACME challenge. * &#x60;http&#x60; - Uses HTTP to solve the ACME challenge. | 
 **Authority** | **string** | * &#x60;lets_encrypt&#x60; - lets_encrypt | 
-**KeyAlgorithm** | Pointer to **string** | * &#x60;rsa_2048&#x60; - 2048-bit RSA * &#x60;rsa_4096&#x60; - 4096-bit RSA * &#x60;ecc_384&#x60; - 384-bit Prime Field Curve | [optional] 
+**KeyAlgorithm** | Pointer to **string** | Type and size of the private key the API generates. &#x60;rsa_2048&#x60; is deprecated.  * &#x60;rsa_2048&#x60; - 2048-bit RSA (deprecated) * &#x60;rsa_3072&#x60; - 3072-bit RSA * &#x60;rsa_4096&#x60; - 4096-bit RSA * &#x60;ecc_384&#x60; - 384-bit Prime Field Curve | [optional] 
 **Active** | Pointer to **bool** |  | [optional] 
 **ProductVersion** | Pointer to **string** |  | [optional] 
 **LastEditor** | Pointer to **string** |  | [optional] 

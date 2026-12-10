@@ -40,7 +40,7 @@ type CertificateRequest struct {
 	Challenge string `json:"challenge"`
 	// * `lets_encrypt` - lets_encrypt
 	Authority string `json:"authority"`
-	// * `rsa_2048` - 2048-bit RSA * `rsa_4096` - 4096-bit RSA * `ecc_384` - 384-bit Prime Field Curve
+	// Type and size of the private key the API generates. `rsa_2048` is deprecated.  * `rsa_2048` - 2048-bit RSA (deprecated) * `rsa_3072` - 3072-bit RSA * `rsa_4096` - 4096-bit RSA * `ecc_384` - 384-bit Prime Field Curve
 	KeyAlgorithm *string `json:"key_algorithm,omitempty"`
 	Active *bool `json:"active,omitempty"`
 	ProductVersion *string `json:"product_version,omitempty"`

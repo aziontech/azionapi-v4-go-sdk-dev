@@ -4,23 +4,23 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int64** |  | 
+**Id** | Pointer to **int64** |  | [optional] 
 **Name** | **string** |  | 
 **Repository** | **string** |  | 
 **Branch** | **string** |  | 
 **BuildContext** | [**[]BuildContextField**](BuildContextField.md) |  | 
 **DeployContext** | Pointer to **map[string]interface{}** |  | [optional] 
-**Integration** | [**Integration**](Integration.md) |  | 
-**ExecutionScript** | [**ExecutionScript**](ExecutionScript.md) |  | 
-**Created** | **NullableTime** | Created date of the continuous deployment. | 
-**LastEditor** | **NullableString** | Last editor of the continuous deployment. | 
-**LastModified** | **NullableTime** | Last modified date of the continuous deployment. | 
+**Integration** | Pointer to [**Integration**](Integration.md) |  | [optional] 
+**ExecutionScript** | Pointer to [**ExecutionScript**](ExecutionScript.md) |  | [optional] 
+**Created** | Pointer to **NullableTime** | Created date of the continuous deployment. | [optional] 
+**LastEditor** | Pointer to **NullableString** | Last editor of the continuous deployment. | [optional] 
+**LastModified** | Pointer to **NullableTime** | Last modified date of the continuous deployment. | [optional] 
 
 ## Methods
 
 ### NewContinuousDeployment
 
-`func NewContinuousDeployment(id int64, name string, repository string, branch string, buildContext []BuildContextField, integration Integration, executionScript ExecutionScript, created NullableTime, lastEditor NullableString, lastModified NullableTime, ) *ContinuousDeployment`
+`func NewContinuousDeployment(name string, repository string, branch string, buildContext []BuildContextField, ) *ContinuousDeployment`
 
 NewContinuousDeployment instantiates a new ContinuousDeployment object
 This constructor will assign default values to properties that have it defined,
@@ -54,6 +54,11 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+### HasId
+
+`func (o *ContinuousDeployment) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetName
 
@@ -179,6 +184,11 @@ and a boolean to check if the value has been set.
 
 SetIntegration sets Integration field to given value.
 
+### HasIntegration
+
+`func (o *ContinuousDeployment) HasIntegration() bool`
+
+HasIntegration returns a boolean if a field has been set.
 
 ### GetExecutionScript
 
@@ -199,6 +209,11 @@ and a boolean to check if the value has been set.
 
 SetExecutionScript sets ExecutionScript field to given value.
 
+### HasExecutionScript
+
+`func (o *ContinuousDeployment) HasExecutionScript() bool`
+
+HasExecutionScript returns a boolean if a field has been set.
 
 ### GetCreated
 
@@ -219,6 +234,11 @@ and a boolean to check if the value has been set.
 
 SetCreated sets Created field to given value.
 
+### HasCreated
+
+`func (o *ContinuousDeployment) HasCreated() bool`
+
+HasCreated returns a boolean if a field has been set.
 
 ### SetCreatedNil
 
@@ -249,6 +269,11 @@ and a boolean to check if the value has been set.
 
 SetLastEditor sets LastEditor field to given value.
 
+### HasLastEditor
+
+`func (o *ContinuousDeployment) HasLastEditor() bool`
+
+HasLastEditor returns a boolean if a field has been set.
 
 ### SetLastEditorNil
 
@@ -279,6 +304,11 @@ and a boolean to check if the value has been set.
 
 SetLastModified sets LastModified field to given value.
 
+### HasLastModified
+
+`func (o *ContinuousDeployment) HasLastModified() bool`
+
+HasLastModified returns a boolean if a field has been set.
 
 ### SetLastModifiedNil
 

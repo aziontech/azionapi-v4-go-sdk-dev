@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 ## PartialUpdateLoggedAccount
 
-> ResponseAccount PartialUpdateLoggedAccount(ctx).PatchedAccountRequest(patchedAccountRequest).Execute()
+> AccountResponse PartialUpdateLoggedAccount(ctx).PatchedAccountRequest(patchedAccountRequest).Execute()
 
 Partially update logged account details
 
@@ -31,7 +31,7 @@ import (
 )
 
 func main() {
-	patchedAccountRequest := openapiclient.PatchedAccountRequest{PatchedBrandRequest: openapiclient.NewPatchedBrandRequest()} // PatchedAccountRequest |  (optional)
+	patchedAccountRequest := openapiclient.PatchedAccountRequest{PatchedBrandRequest: openapiclient.NewPatchedBrandRequest("Type_example")} // PatchedAccountRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -40,7 +40,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AccountsLoggedInAPI.PartialUpdateLoggedAccount``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `PartialUpdateLoggedAccount`: ResponseAccount
+	// response from `PartialUpdateLoggedAccount`: AccountResponse
 	fmt.Fprintf(os.Stdout, "Response from `AccountsLoggedInAPI.PartialUpdateLoggedAccount`: %v\n", resp)
 }
 ```
@@ -60,7 +60,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseAccount**](ResponseAccount.md)
+[**AccountResponse**](AccountResponse.md)
 
 ### Authorization
 
@@ -78,7 +78,7 @@ Name | Type | Description  | Notes
 
 ## RetrieveLoggedAccountDetails
 
-> ResponseRetrieveAccount RetrieveLoggedAccountDetails(ctx).Fields(fields).Execute()
+> AccountResponse RetrieveLoggedAccountDetails(ctx).Fields(fields).Execute()
 
 Retrieve logged account details
 
@@ -106,7 +106,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AccountsLoggedInAPI.RetrieveLoggedAccountDetails``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RetrieveLoggedAccountDetails`: ResponseRetrieveAccount
+	// response from `RetrieveLoggedAccountDetails`: AccountResponse
 	fmt.Fprintf(os.Stdout, "Response from `AccountsLoggedInAPI.RetrieveLoggedAccountDetails`: %v\n", resp)
 }
 ```
@@ -126,7 +126,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseRetrieveAccount**](ResponseRetrieveAccount.md)
+[**AccountResponse**](AccountResponse.md)
 
 ### Authorization
 
@@ -144,7 +144,7 @@ Name | Type | Description  | Notes
 
 ## UpdateLoggedAccount
 
-> ResponseAccount UpdateLoggedAccount(ctx).AccountRequest(accountRequest).Execute()
+> AccountResponse UpdateLoggedAccount(ctx).AccountRequest(accountRequest).Execute()
 
 Update logged account details
 
@@ -172,7 +172,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AccountsLoggedInAPI.UpdateLoggedAccount``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdateLoggedAccount`: ResponseAccount
+	// response from `UpdateLoggedAccount`: AccountResponse
 	fmt.Fprintf(os.Stdout, "Response from `AccountsLoggedInAPI.UpdateLoggedAccount`: %v\n", resp)
 }
 ```
@@ -192,7 +192,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseAccount**](ResponseAccount.md)
+[**AccountResponse**](AccountResponse.md)
 
 ### Authorization
 
