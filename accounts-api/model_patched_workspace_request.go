@@ -12,6 +12,8 @@ package accountsapi
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PatchedWorkspaceRequest type satisfies the MappedNullable interface at compile time
@@ -21,15 +23,18 @@ var _ MappedNullable = &PatchedWorkspaceRequest{}
 type PatchedWorkspaceRequest struct {
 	Name *string `json:"name,omitempty"`
 	// * `Brand` - Brand * `Reseller` - Reseller * `Organization` - Organization * `Workspace` - Workspace
-	Type *string `json:"type,omitempty"`
+	Type string `json:"type"`
 }
+
+type _PatchedWorkspaceRequest PatchedWorkspaceRequest
 
 // NewPatchedWorkspaceRequest instantiates a new PatchedWorkspaceRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPatchedWorkspaceRequest() *PatchedWorkspaceRequest {
+func NewPatchedWorkspaceRequest(type_ string) *PatchedWorkspaceRequest {
 	this := PatchedWorkspaceRequest{}
+	this.Type = type_
 	return &this
 }
 
@@ -73,36 +78,28 @@ func (o *PatchedWorkspaceRequest) SetName(v string) {
 	o.Name = &v
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value
 func (o *PatchedWorkspaceRequest) GetType() string {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Type
+
+	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
 func (o *PatchedWorkspaceRequest) GetTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return &o.Type, true
 }
 
-// HasType returns a boolean if a field has been set.
-func (o *PatchedWorkspaceRequest) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
-		return true
-	}
-
-	return false
-}
-
-// SetType gets a reference to the given string and assigns it to the Type field.
+// SetType sets field value
 func (o *PatchedWorkspaceRequest) SetType(v string) {
-	o.Type = &v
+	o.Type = v
 }
 
 func (o PatchedWorkspaceRequest) MarshalJSON() ([]byte, error) {
@@ -118,10 +115,45 @@ func (o PatchedWorkspaceRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
-	}
+	toSerialize["type"] = o.Type
 	return toSerialize, nil
+}
+
+func (o *PatchedWorkspaceRequest) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"type",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPatchedWorkspaceRequest := _PatchedWorkspaceRequest{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPatchedWorkspaceRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PatchedWorkspaceRequest(varPatchedWorkspaceRequest)
+
+	return err
 }
 
 type NullablePatchedWorkspaceRequest struct {

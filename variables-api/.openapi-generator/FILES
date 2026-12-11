@@ -1,5 +1,4 @@
 .gitignore
-.openapi-generator-ignore
 .travis.yml
 README.md
 api/openapi.yaml
@@ -33,6 +32,4 @@ model_scope_request.go
 model_variable_create_request.go
 model_variable_get.go
 response.go
-test/api_variables_scope_groups_test.go
-test/api_variables_test.go
 utils.go

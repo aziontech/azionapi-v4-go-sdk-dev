@@ -72,44 +72,6 @@ All URIs are relative to *https://stage-api.azion.com/v4*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*AICopilotChatCompletionsAPI* | [**CreateChatCompletion**](docs/AICopilotChatCompletionsAPI.md#createchatcompletion) | **Post** /copilot/chat/completions | Chat completion
-*AICopilotDocumentationSearchAPI* | [**SearchDocs**](docs/AICopilotDocumentationSearchAPI.md#searchdocs) | **Post** /copilot/docs | Documentation search
-*AICopilotFeedbackAPI* | [**SubmitFeedback**](docs/AICopilotFeedbackAPI.md#submitfeedback) | **Post** /copilot/feedback | Submit feedback
-*AICopilotSupportAPI* | [**HandleSupportWebhook**](docs/AICopilotSupportAPI.md#handlesupportwebhook) | **Post** /copilot/support | Freshdesk support webhook
-*AIStudioChatThreadsAPI* | [**CreateChatThread**](docs/AIStudioChatThreadsAPI.md#createchatthread) | **Post** /workspace/ai/threads | Create a chat thread
-*AIStudioChatThreadsAPI* | [**DestroyAChatThread**](docs/AIStudioChatThreadsAPI.md#destroyachatthread) | **Delete** /workspace/ai/threads/{thread_id} | Destroy a chat thread
-*AIStudioChatThreadsAPI* | [**ListChatThreads**](docs/AIStudioChatThreadsAPI.md#listchatthreads) | **Get** /workspace/ai/threads | List chat threads
-*AIStudioChatThreadsAPI* | [**PartialUpdateChatThread**](docs/AIStudioChatThreadsAPI.md#partialupdatechatthread) | **Patch** /workspace/ai/threads/{thread_id} | Partially update a chat thread
-*AIStudioChatThreadsAPI* | [**RetriveChatThread**](docs/AIStudioChatThreadsAPI.md#retrivechatthread) | **Get** /workspace/ai/threads/{thread_id} | Retrieve details from a chat thread
-*AIStudioChatThreadsAPI* | [**UpdateChatThread**](docs/AIStudioChatThreadsAPI.md#updatechatthread) | **Put** /workspace/ai/threads/{thread_id} | Update a chat thread
-*AIStudioChunksAPI* | [**ListChunks**](docs/AIStudioChunksAPI.md#listchunks) | **Get** /workspace/ai/kbs/{kb_id}/documents/{document_id}/chunks | List chunks
-*AIStudioDocumentsAPI* | [**CreateDocument**](docs/AIStudioDocumentsAPI.md#createdocument) | **Post** /workspace/ai/kbs/{kb_id}/documents | Create a document
-*AIStudioDocumentsAPI* | [**DestroyADocument**](docs/AIStudioDocumentsAPI.md#destroyadocument) | **Delete** /workspace/ai/kbs/{kb_id}/documents/{document_id} | Destroy a document
-*AIStudioDocumentsAPI* | [**ListDocuments**](docs/AIStudioDocumentsAPI.md#listdocuments) | **Get** /workspace/ai/kbs/{kb_id}/documents | List documents
-*AIStudioDocumentsAPI* | [**RetriveDocument**](docs/AIStudioDocumentsAPI.md#retrivedocument) | **Get** /workspace/ai/kbs/{kb_id}/documents/{document_id} | Retrieve details from a document
-*AIStudioDocumentsAPI* | [**UpdateDocument**](docs/AIStudioDocumentsAPI.md#updatedocument) | **Put** /workspace/ai/kbs/{kb_id}/documents/{document_id} | Update a document
-*AIStudioKnowledgeBasesAPI* | [**AskKnowledgeBase**](docs/AIStudioKnowledgeBasesAPI.md#askknowledgebase) | **Post** /workspace/ai/kbs/{kb_id}/ask | Ask the knowledge base
-*AIStudioKnowledgeBasesAPI* | [**CreateKnowledgeBase**](docs/AIStudioKnowledgeBasesAPI.md#createknowledgebase) | **Post** /workspace/ai/kbs | Create a knowledge base
-*AIStudioKnowledgeBasesAPI* | [**DestroyAKnowledgeBase**](docs/AIStudioKnowledgeBasesAPI.md#destroyaknowledgebase) | **Delete** /workspace/ai/kbs/{kb_id} | Destroy a knowledge base
-*AIStudioKnowledgeBasesAPI* | [**ListKnowledgeBases**](docs/AIStudioKnowledgeBasesAPI.md#listknowledgebases) | **Get** /workspace/ai/kbs | List knowledge bases
-*AIStudioKnowledgeBasesAPI* | [**PartialUpdateKnowledgeBase**](docs/AIStudioKnowledgeBasesAPI.md#partialupdateknowledgebase) | **Patch** /workspace/ai/kbs/{kb_id} | Partially update a knowledge base
-*AIStudioKnowledgeBasesAPI* | [**QueryChunkFromKnowledgeBase**](docs/AIStudioKnowledgeBasesAPI.md#querychunkfromknowledgebase) | **Post** /workspace/ai/kbs/{kb_id}/query | Query a chunk from a knowledge base
-*AIStudioKnowledgeBasesAPI* | [**RetriveKnowledgeBase**](docs/AIStudioKnowledgeBasesAPI.md#retriveknowledgebase) | **Get** /workspace/ai/kbs/{kb_id} | Retrieve details from a knowledge base
-*AIStudioKnowledgeBasesAPI* | [**UpdateKnowledgeBase**](docs/AIStudioKnowledgeBasesAPI.md#updateknowledgebase) | **Put** /workspace/ai/kbs/{kb_id} | Update a knowledge base
-*AIStudioMessagesAPI* | [**CreateMessage**](docs/AIStudioMessagesAPI.md#createmessage) | **Post** /workspace/ai/threads/{thread_id}/messages | Create a message
-*AIStudioMessagesAPI* | [**DestroyAMessage**](docs/AIStudioMessagesAPI.md#destroyamessage) | **Delete** /workspace/ai/threads/{thread_id}/messages/{message_id} | Destroy a message
-*AIStudioMessagesAPI* | [**ListMessages**](docs/AIStudioMessagesAPI.md#listmessages) | **Get** /workspace/ai/threads/{thread_id}/messages | List messages
-*AIStudioMessagesAPI* | [**RetriveMessage**](docs/AIStudioMessagesAPI.md#retrivemessage) | **Get** /workspace/ai/threads/{thread_id}/messages/{message_id} | Retrieve details from a message
-*AIStudioMessagesAPI* | [**UpdateMessage**](docs/AIStudioMessagesAPI.md#updatemessage) | **Put** /workspace/ai/threads/{thread_id}/messages/{message_id} | Update a message
-*AIStudioToolsAPI* | [**AddKnowledgeBaseToATool**](docs/AIStudioToolsAPI.md#addknowledgebasetoatool) | **Post** /workspace/ai/tools/{tool_id}/kbs | Add a knowledge base to a tool
-*AIStudioToolsAPI* | [**CreateTool**](docs/AIStudioToolsAPI.md#createtool) | **Post** /workspace/ai/tools | Create a tool
-*AIStudioToolsAPI* | [**DestroyATool**](docs/AIStudioToolsAPI.md#destroyatool) | **Delete** /workspace/ai/tools/{tool_id} | Destroy a tool
-*AIStudioToolsAPI* | [**ListKnowledgeBasesLinkedToATool**](docs/AIStudioToolsAPI.md#listknowledgebaseslinkedtoatool) | **Get** /workspace/ai/tools/{tool_id}/kbs | List knowledge bases linked to a tool
-*AIStudioToolsAPI* | [**ListTools**](docs/AIStudioToolsAPI.md#listtools) | **Get** /workspace/ai/tools | List tools
-*AIStudioToolsAPI* | [**PartialUpdateTool**](docs/AIStudioToolsAPI.md#partialupdatetool) | **Patch** /workspace/ai/tools/{tool_id} | Partially update a tool
-*AIStudioToolsAPI* | [**RemoveKnowledgeBaseFromATool**](docs/AIStudioToolsAPI.md#removeknowledgebasefromatool) | **Delete** /workspace/ai/tools/{tool_id}/kbs/{kb_id} | Remove a knowledge base from a tool
-*AIStudioToolsAPI* | [**RetriveTool**](docs/AIStudioToolsAPI.md#retrivetool) | **Get** /workspace/ai/tools/{tool_id} | Retrieve details from a tool
-*AIStudioToolsAPI* | [**UpdateTool**](docs/AIStudioToolsAPI.md#updatetool) | **Put** /workspace/ai/tools/{tool_id} | Update a tool
 *AccountsDescendantsAPI* | [**CreateDescendantAccount**](docs/AccountsDescendantsAPI.md#createdescendantaccount) | **Post** /account/accounts | Create a new account
 *AccountsDescendantsAPI* | [**ListDescendantsAccounts**](docs/AccountsDescendantsAPI.md#listdescendantsaccounts) | **Get** /account/accounts | List accounts
 *AccountsDescendantsAPI* | [**PartialUpdateDescendantAccount**](docs/AccountsDescendantsAPI.md#partialupdatedescendantaccount) | **Patch** /account/accounts/{account_id} | Partially update account details
@@ -167,14 +129,6 @@ Class | Method | HTTP request | Description
 *AuthMFATOTPDeviceAPI* | [**ListTotpDevices**](docs/AuthMFATOTPDeviceAPI.md#listtotpdevices) | **Get** /account/auth/mfa/totp | List of TOTP devices
 *AuthRefreshAccessTokenAPI* | [**AuthUserRefreshToken**](docs/AuthRefreshAccessTokenAPI.md#authuserrefreshtoken) | **Post** /account/auth/token | Refresh user JWT access token
 *AuthRevokeAPI* | [**AuthUserRevoke**](docs/AuthRevokeAPI.md#authuserrevoke) | **Post** /account/auth/revoke | Revoke user JWT refresh token
-*BillingInvoicesAPI* | [**RetrieveInvoice**](docs/BillingInvoicesAPI.md#retrieveinvoice) | **Get** /billing/invoices/{period} | Retrieve details of an invoice
-*BillingPaymentsAPI* | [**AddCredits**](docs/BillingPaymentsAPI.md#addcredits) | **Post** /payments/credits | Add credits using the default credit card
-*BillingPaymentsAPI* | [**CreateCreditCard**](docs/BillingPaymentsAPI.md#createcreditcard) | **Post** /payments/credit_cards | Create a new credit card
-*BillingPaymentsAPI* | [**DestroyCreditCard**](docs/BillingPaymentsAPI.md#destroycreditcard) | **Delete** /payments/credit_cards/{id} | Destroy a credit card
-*BillingPaymentsAPI* | [**ListCreditCards**](docs/BillingPaymentsAPI.md#listcreditcards) | **Get** /payments/credit_cards | List of the credit cards
-*BillingPaymentsAPI* | [**ListPaymentHistory**](docs/BillingPaymentsAPI.md#listpaymenthistory) | **Get** /payments/history | List of the payment history
-*BillingPaymentsAPI* | [**PartialUpdateCreditCard**](docs/BillingPaymentsAPI.md#partialupdatecreditcard) | **Patch** /payments/credit_cards/{id} | Partially update a credit card
-*BillingPaymentsAPI* | [**RetrieveCreditCard**](docs/BillingPaymentsAPI.md#retrievecreditcard) | **Get** /payments/credit_cards/{id} | Retrieve details from a credit card
 *ConnectorsAPI* | [**CreateConnector**](docs/ConnectorsAPI.md#createconnector) | **Post** /workspace/connectors | Create a Connector
 *ConnectorsAPI* | [**DeleteConnector**](docs/ConnectorsAPI.md#deleteconnector) | **Delete** /workspace/connectors/{connector_id} | Delete a Connector
 *ConnectorsAPI* | [**ListConnectors**](docs/ConnectorsAPI.md#listconnectors) | **Get** /workspace/connectors | List Connectors
@@ -187,6 +141,21 @@ Class | Method | HTTP request | Description
 *CustomPagesAPI* | [**PartialUpdateCustomPage**](docs/CustomPagesAPI.md#partialupdatecustompage) | **Patch** /workspace/custom_pages/{custom_page_id} | Partially update a Custom Page
 *CustomPagesAPI* | [**RetrieveCustomPage**](docs/CustomPagesAPI.md#retrievecustompage) | **Get** /workspace/custom_pages/{custom_page_id} | Retrieve details of a Custom Page
 *CustomPagesAPI* | [**UpdateCustomPage**](docs/CustomPagesAPI.md#updatecustompage) | **Put** /workspace/custom_pages/{custom_page_id} | Update a Custom Page
+*DNSDNSSECAPI* | [**PartialUpdateDnssec**](docs/DNSDNSSECAPI.md#partialupdatednssec) | **Patch** /workspace/dns/zones/{zone_id}/dnssec | Partially update a DNSSEC
+*DNSDNSSECAPI* | [**RetrieveDnssec**](docs/DNSDNSSECAPI.md#retrievednssec) | **Get** /workspace/dns/zones/{zone_id}/dnssec | Retrieve details of a DNSSEC
+*DNSDNSSECAPI* | [**UpdateDnssec**](docs/DNSDNSSECAPI.md#updatednssec) | **Put** /workspace/dns/zones/{zone_id}/dnssec | Update a DNSSEC
+*DNSRecordsAPI* | [**CreateDnsRecord**](docs/DNSRecordsAPI.md#creatednsrecord) | **Post** /workspace/dns/zones/{zone_id}/records | Create a DNS Record
+*DNSRecordsAPI* | [**DeleteDnsRecord**](docs/DNSRecordsAPI.md#deletednsrecord) | **Delete** /workspace/dns/zones/{zone_id}/records/{record_id} | Delete a DNS Record
+*DNSRecordsAPI* | [**ListDnsRecords**](docs/DNSRecordsAPI.md#listdnsrecords) | **Get** /workspace/dns/zones/{zone_id}/records | List DNS Records
+*DNSRecordsAPI* | [**PartialUpdateDnsRecord**](docs/DNSRecordsAPI.md#partialupdatednsrecord) | **Patch** /workspace/dns/zones/{zone_id}/records/{record_id} | Partially update a DNS Record
+*DNSRecordsAPI* | [**RetrieveDnsRecord**](docs/DNSRecordsAPI.md#retrievednsrecord) | **Get** /workspace/dns/zones/{zone_id}/records/{record_id} | Retrieve details of a DNS Record
+*DNSRecordsAPI* | [**UpdateDnsRecord**](docs/DNSRecordsAPI.md#updatednsrecord) | **Put** /workspace/dns/zones/{zone_id}/records/{record_id} | Update a DNS Record
+*DNSZonesAPI* | [**CreateDnsZone**](docs/DNSZonesAPI.md#creatednszone) | **Post** /workspace/dns/zones | Create a DNS Zone
+*DNSZonesAPI* | [**DeleteDnsZone**](docs/DNSZonesAPI.md#deletednszone) | **Delete** /workspace/dns/zones/{zone_id} | Delete a DNS Zone
+*DNSZonesAPI* | [**ListDnsZones**](docs/DNSZonesAPI.md#listdnszones) | **Get** /workspace/dns/zones | List DNS Zones
+*DNSZonesAPI* | [**PartialUpdateDnsZone**](docs/DNSZonesAPI.md#partialupdatednszone) | **Patch** /workspace/dns/zones/{zone_id} | Partially update a DNS Zone
+*DNSZonesAPI* | [**RetrieveDnsZone**](docs/DNSZonesAPI.md#retrievednszone) | **Get** /workspace/dns/zones/{zone_id} | Retrieve details of a DNS Zone
+*DNSZonesAPI* | [**UpdateDnsZone**](docs/DNSZonesAPI.md#updatednszone) | **Put** /workspace/dns/zones/{zone_id} | Update a DNS Zone
 *DataStreamDataSourcesAPI* | [**ListDataSources**](docs/DataStreamDataSourcesAPI.md#listdatasources) | **Get** /workspace/stream/data_sources | List of Data Sources
 *DataStreamStreamsAPI* | [**CreateDataStream**](docs/DataStreamStreamsAPI.md#createdatastream) | **Post** /workspace/stream/streams | Create a Data Stream
 *DataStreamStreamsAPI* | [**DeleteDataStream**](docs/DataStreamStreamsAPI.md#deletedatastream) | **Delete** /workspace/stream/streams/{stream_id} | Delete a Data Stream
@@ -214,24 +183,6 @@ Class | Method | HTTP request | Description
 *DigitalCertificatesCertificatesAPI* | [**RetrieveCertificate**](docs/DigitalCertificatesCertificatesAPI.md#retrievecertificate) | **Get** /workspace/tls/certificates/{certificate_id} | Retrieve details from a certificate
 *DigitalCertificatesCertificatesAPI* | [**UpdateCertificate**](docs/DigitalCertificatesCertificatesAPI.md#updatecertificate) | **Put** /workspace/tls/certificates/{certificate_id} | Update a certificate
 *DigitalCertificatesRequestACertificateAPI* | [**RequestCertificate**](docs/DigitalCertificatesRequestACertificateAPI.md#requestcertificate) | **Post** /workspace/tls/certificates/request | Request a certificate
-*EdgeDNSDNSSECAPI* | [**PartialUpdateDnssec**](docs/EdgeDNSDNSSECAPI.md#partialupdatednssec) | **Patch** /workspace/dns/zones/{zone_id}/dnssec | Partially update a DNSSEC
-*EdgeDNSDNSSECAPI* | [**RetrieveDnssec**](docs/EdgeDNSDNSSECAPI.md#retrievednssec) | **Get** /workspace/dns/zones/{zone_id}/dnssec | Retrieve details of a DNSSEC
-*EdgeDNSDNSSECAPI* | [**UpdateDnssec**](docs/EdgeDNSDNSSECAPI.md#updatednssec) | **Put** /workspace/dns/zones/{zone_id}/dnssec | Update a DNSSEC
-*EdgeDNSRecordsAPI* | [**CreateDnsRecord**](docs/EdgeDNSRecordsAPI.md#creatednsrecord) | **Post** /workspace/dns/zones/{zone_id}/records | Create a DNS Record
-*EdgeDNSRecordsAPI* | [**DeleteDnsRecord**](docs/EdgeDNSRecordsAPI.md#deletednsrecord) | **Delete** /workspace/dns/zones/{zone_id}/records/{record_id} | Delete a DNS Record
-*EdgeDNSRecordsAPI* | [**ListDnsRecords**](docs/EdgeDNSRecordsAPI.md#listdnsrecords) | **Get** /workspace/dns/zones/{zone_id}/records | List DNS Records
-*EdgeDNSRecordsAPI* | [**PartialUpdateDnsRecord**](docs/EdgeDNSRecordsAPI.md#partialupdatednsrecord) | **Patch** /workspace/dns/zones/{zone_id}/records/{record_id} | Partially update a DNS Record
-*EdgeDNSRecordsAPI* | [**RetrieveDnsRecord**](docs/EdgeDNSRecordsAPI.md#retrievednsrecord) | **Get** /workspace/dns/zones/{zone_id}/records/{record_id} | Retrieve details of a DNS Record
-*EdgeDNSRecordsAPI* | [**UpdateDnsRecord**](docs/EdgeDNSRecordsAPI.md#updatednsrecord) | **Put** /workspace/dns/zones/{zone_id}/records/{record_id} | Update a DNS Record
-*EdgeDNSZonesAPI* | [**CreateDnsZone**](docs/EdgeDNSZonesAPI.md#creatednszone) | **Post** /workspace/dns/zones | Create a DNS Zone
-*EdgeDNSZonesAPI* | [**DeleteDnsZone**](docs/EdgeDNSZonesAPI.md#deletednszone) | **Delete** /workspace/dns/zones/{zone_id} | Delete a DNS Zone
-*EdgeDNSZonesAPI* | [**ListDnsZones**](docs/EdgeDNSZonesAPI.md#listdnszones) | **Get** /workspace/dns/zones | List DNS Zones
-*EdgeDNSZonesAPI* | [**PartialUpdateDnsZone**](docs/EdgeDNSZonesAPI.md#partialupdatednszone) | **Patch** /workspace/dns/zones/{zone_id} | Partially update a DNS Zone
-*EdgeDNSZonesAPI* | [**RetrieveDnsZone**](docs/EdgeDNSZonesAPI.md#retrievednszone) | **Get** /workspace/dns/zones/{zone_id} | Retrieve details of a DNS Zone
-*EdgeDNSZonesAPI* | [**UpdateDnsZone**](docs/EdgeDNSZonesAPI.md#updatednszone) | **Put** /workspace/dns/zones/{zone_id} | Update a DNS Zone
-*FavoritesAPI* | [**CreateFavorite**](docs/FavoritesAPI.md#createfavorite) | **Post** /identity/user/favorites | Create a new favorite
-*FavoritesAPI* | [**DeleteFavorite**](docs/FavoritesAPI.md#deletefavorite) | **Delete** /identity/user/favorites/{favorite_id} | Delete a favorite
-*FavoritesAPI* | [**ListFavorites**](docs/FavoritesAPI.md#listfavorites) | **Get** /identity/user/favorites | List of the favorites
 *FirewallsAPI* | [**CloneFirewall**](docs/FirewallsAPI.md#clonefirewall) | **Post** /workspace/firewalls/{firewall_id}/clone | Clone a Firewall
 *FirewallsAPI* | [**CreateFirewall**](docs/FirewallsAPI.md#createfirewall) | **Post** /workspace/firewalls | Create a Firewall
 *FirewallsAPI* | [**DeleteFirewall**](docs/FirewallsAPI.md#deletefirewall) | **Delete** /workspace/firewalls/{firewall_id} | Delete a Firewall
@@ -258,38 +209,6 @@ Class | Method | HTTP request | Description
 *FunctionsAPI* | [**PartialUpdateFunction**](docs/FunctionsAPI.md#partialupdatefunction) | **Patch** /workspace/functions/{function_id} | Partially update an Function
 *FunctionsAPI* | [**RetrieveFunction**](docs/FunctionsAPI.md#retrievefunction) | **Get** /workspace/functions/{function_id} | Retrieve details of an Function
 *FunctionsAPI* | [**UpdateFunction**](docs/FunctionsAPI.md#updatefunction) | **Put** /workspace/functions/{function_id} | Update an Function
-*IdentityGrantsAPI* | [**CreateGrant**](docs/IdentityGrantsAPI.md#creategrant) | **Post** /identity/grants | Create a new grant
-*IdentityGrantsAPI* | [**DeleteGrant**](docs/IdentityGrantsAPI.md#deletegrant) | **Delete** /identity/grants/{grant_id} | Delete a grant
-*IdentityGrantsAPI* | [**ListGrants**](docs/IdentityGrantsAPI.md#listgrants) | **Get** /identity/grants | List grants for the account
-*IdentityGrantsAPI* | [**PartialUpdateGrant**](docs/IdentityGrantsAPI.md#partialupdategrant) | **Patch** /identity/grants/{grant_id} | Partially update a grant
-*IdentityGrantsAPI* | [**RetrieveGrant**](docs/IdentityGrantsAPI.md#retrievegrant) | **Get** /identity/grants/{grant_id} | Retrieve grant details
-*IdentityGrantsAPI* | [**UpdateGrant**](docs/IdentityGrantsAPI.md#updategrant) | **Put** /identity/grants/{grant_id} | Update a grant
-*IdentityGroupMembersAPI* | [**RetrieveMembersGroup**](docs/IdentityGroupMembersAPI.md#retrievemembersgroup) | **Get** /identity/groups/{id}/members | Retrieve members from a group
-*IdentityGroupMembersAPI* | [**UpdateMembersGroup**](docs/IdentityGroupMembersAPI.md#updatemembersgroup) | **Put** /identity/groups/{id}/members | Update members from a group
-*IdentityGroupsAPI* | [**CreateGroup**](docs/IdentityGroupsAPI.md#creategroup) | **Post** /identity/groups | Create a new group
-*IdentityGroupsAPI* | [**DeleteGroup**](docs/IdentityGroupsAPI.md#deletegroup) | **Delete** /identity/groups/{group_id} | Delete a group
-*IdentityGroupsAPI* | [**ListGroup**](docs/IdentityGroupsAPI.md#listgroup) | **Get** /identity/groups | List of the account groups
-*IdentityGroupsAPI* | [**PartialUpdateGroup**](docs/IdentityGroupsAPI.md#partialupdategroup) | **Patch** /identity/groups/{group_id} | Partially update a group
-*IdentityGroupsAPI* | [**RetrieveGroup**](docs/IdentityGroupsAPI.md#retrievegroup) | **Get** /identity/groups/{group_id} | Retrieve details from a group
-*IdentityGroupsAPI* | [**UpdateGroup**](docs/IdentityGroupsAPI.md#updategroup) | **Put** /identity/groups/{group_id} | Update a group
-*IdentityLoggedInUserAPI* | [**ListLoggedUser**](docs/IdentityLoggedInUserAPI.md#listloggeduser) | **Get** /identity/user | Retrieve details from the currently logged-in user
-*IdentityLoggedInUserAPI* | [**PartialUpdateLoggedUser**](docs/IdentityLoggedInUserAPI.md#partialupdateloggeduser) | **Patch** /identity/user | Partially update the currently logged-in user
-*IdentityLoggedInUserAPI* | [**UpdateLoggedUser**](docs/IdentityLoggedInUserAPI.md#updateloggeduser) | **Put** /identity/user | Update the currently logged-in user
-*IdentityServiceTokenRenewAPI* | [**RenewServiceToken**](docs/IdentityServiceTokenRenewAPI.md#renewservicetoken) | **Post** /identity/service-tokens/{id}/renew | Renews a service token
-*IdentityServiceTokensAPI* | [**CreateServiceToken**](docs/IdentityServiceTokensAPI.md#createservicetoken) | **Post** /identity/service-tokens | Create a new service token
-*IdentityServiceTokensAPI* | [**DeleteServiceToken**](docs/IdentityServiceTokensAPI.md#deleteservicetoken) | **Delete** /identity/service-tokens/{token_id} | Delete a service token
-*IdentityServiceTokensAPI* | [**ListServiceToken**](docs/IdentityServiceTokensAPI.md#listservicetoken) | **Get** /identity/service-tokens | List of the account service tokens
-*IdentityServiceTokensAPI* | [**PartialUpdateServiceToken**](docs/IdentityServiceTokensAPI.md#partialupdateservicetoken) | **Patch** /identity/service-tokens/{token_id} | Partially update a service token
-*IdentityServiceTokensAPI* | [**RetrieveServiceToken**](docs/IdentityServiceTokensAPI.md#retrieveservicetoken) | **Get** /identity/service-tokens/{token_id} | Retrieve details from a service token
-*IdentityServiceTokensAPI* | [**UpdateServiceToken**](docs/IdentityServiceTokensAPI.md#updateservicetoken) | **Put** /identity/service-tokens/{token_id} | Update a service token
-*IdentityUserInfoAPI* | [**RetrieveUserInfo**](docs/IdentityUserInfoAPI.md#retrieveuserinfo) | **Get** /identity/users/{id}/info | Retrieve user info
-*IdentityUserInfoAPI* | [**UpdateUserInfo**](docs/IdentityUserInfoAPI.md#updateuserinfo) | **Put** /identity/users/{id}/info | Update an user info
-*IdentityUsersAPI* | [**CreateUser**](docs/IdentityUsersAPI.md#createuser) | **Post** /identity/users | Create a new user
-*IdentityUsersAPI* | [**DeleteUser**](docs/IdentityUsersAPI.md#deleteuser) | **Delete** /identity/users/{user_id} | Delete an user
-*IdentityUsersAPI* | [**ListUsers**](docs/IdentityUsersAPI.md#listusers) | **Get** /identity/users | List of the account users
-*IdentityUsersAPI* | [**PartialUpdateUser**](docs/IdentityUsersAPI.md#partialupdateuser) | **Patch** /identity/users/{user_id} | Partially update an user
-*IdentityUsersAPI* | [**RetrieveUser**](docs/IdentityUsersAPI.md#retrieveuser) | **Get** /identity/users/{user_id} | Retrieve details from an user
-*IdentityUsersAPI* | [**UpdateUser**](docs/IdentityUsersAPI.md#updateuser) | **Put** /identity/users/{user_id} | Update an user
 *KVNamespacesAPI* | [**CreateNamespace**](docs/KVNamespacesAPI.md#createnamespace) | **Post** /workspace/kv/namespaces | Create namespace
 *KVNamespacesAPI* | [**ListNamespaces**](docs/KVNamespacesAPI.md#listnamespaces) | **Get** /workspace/kv/namespaces | List namespaces
 *KVNamespacesAPI* | [**RetrieveNamespace**](docs/KVNamespacesAPI.md#retrievenamespace) | **Get** /workspace/kv/namespaces/{namespace} | Retrieve namespace
@@ -332,36 +251,6 @@ Class | Method | HTTP request | Description
 *NetworkListsAPI* | [**PartialUpdateNetworkList**](docs/NetworkListsAPI.md#partialupdatenetworklist) | **Patch** /workspace/network_lists/{network_list_id} | Partially update a Network List
 *NetworkListsAPI* | [**RetrieveNetworkList**](docs/NetworkListsAPI.md#retrievenetworklist) | **Get** /workspace/network_lists/{network_list_id} | Retrieve details of a Network List
 *NetworkListsAPI* | [**UpdateNetworkList**](docs/NetworkListsAPI.md#updatenetworklist) | **Put** /workspace/network_lists/{network_list_id} | Update a Network List
-*OrchestratorNodeGroupsAPI* | [**BindNodeGroup**](docs/OrchestratorNodeGroupsAPI.md#bindnodegroup) | **Post** /orchestrator/nodes/{node_id}/groups | Bind Node Group
-*OrchestratorNodeGroupsAPI* | [**CreateNodeGroup**](docs/OrchestratorNodeGroupsAPI.md#createnodegroup) | **Post** /orchestrator/nodes/groups | Create Node Group
-*OrchestratorNodeGroupsAPI* | [**ListNodeGroups**](docs/OrchestratorNodeGroupsAPI.md#listnodegroups) | **Get** /orchestrator/nodes/groups | List Node Groups
-*OrchestratorNodeGroupsAPI* | [**ListNodeGroupsByID**](docs/OrchestratorNodeGroupsAPI.md#listnodegroupsbyid) | **Get** /orchestrator/nodes/{node_id}/groups | List Node Groups by id
-*OrchestratorNodeGroupsAPI* | [**RemoveNodeGroup**](docs/OrchestratorNodeGroupsAPI.md#removenodegroup) | **Delete** /orchestrator/nodes/groups/{group_id} | Remove Node Group
-*OrchestratorNodeServicesAPI* | [**BindNodeServices**](docs/OrchestratorNodeServicesAPI.md#bindnodeservices) | **Post** /orchestrator/nodes/{node_id}/services | Bind Node Service
-*OrchestratorNodeServicesAPI* | [**ListNodeServices**](docs/OrchestratorNodeServicesAPI.md#listnodeservices) | **Get** /orchestrator/nodes/{node_id}/services | List Node Services
-*OrchestratorNodeServicesAPI* | [**RetrieveNodeServiceBind**](docs/OrchestratorNodeServicesAPI.md#retrievenodeservicebind) | **Get** /orchestrator/nodes/{node_id}/services/{bind_id} | Retrieve details of an Node Service Bind
-*OrchestratorNodeServicesAPI* | [**UnbindNodeService**](docs/OrchestratorNodeServicesAPI.md#unbindnodeservice) | **Delete** /orchestrator/nodes/{node_id}/services/{bind_id} | Unbind Node Service
-*OrchestratorNodesAPI* | [**DeleteNode**](docs/OrchestratorNodesAPI.md#deletenode) | **Delete** /orchestrator/nodes/{node_id} | Delete an Node
-*OrchestratorNodesAPI* | [**ListNodes**](docs/OrchestratorNodesAPI.md#listnodes) | **Get** /orchestrator/nodes | List Nodes
-*OrchestratorNodesAPI* | [**PartialUpdateNode**](docs/OrchestratorNodesAPI.md#partialupdatenode) | **Patch** /orchestrator/nodes/{node_id} | Partially update an Node
-*OrchestratorNodesAPI* | [**PartialUpdateNode2**](docs/OrchestratorNodesAPI.md#partialupdatenode2) | **Patch** /orchestrator/nodes/{node_id}/ | Partially update an Node
-*OrchestratorNodesAPI* | [**RetrieveNode**](docs/OrchestratorNodesAPI.md#retrievenode) | **Get** /orchestrator/nodes/{node_id} | Retrieve details of an Node
-*OrchestratorNodesAPI* | [**RetrieveNode2**](docs/OrchestratorNodesAPI.md#retrievenode2) | **Get** /orchestrator/nodes/{node_id}/ | Retrieve details of an Node
-*OrchestratorNodesAPI* | [**UpdateNode**](docs/OrchestratorNodesAPI.md#updatenode) | **Put** /orchestrator/nodes/{node_id} | Update an Node
-*OrchestratorNodesAPI* | [**UpdateNode2**](docs/OrchestratorNodesAPI.md#updatenode2) | **Put** /orchestrator/nodes/{node_id}/ | Update an Node
-*OrchestratorServiceResourcesAPI* | [**CreateResource**](docs/OrchestratorServiceResourcesAPI.md#createresource) | **Post** /orchestrator/services/{service_id}/resources | Create Service Resource
-*OrchestratorServiceResourcesAPI* | [**DeleteResource**](docs/OrchestratorServiceResourcesAPI.md#deleteresource) | **Delete** /orchestrator/services/{service_id}/resources/{resource_id} | Delete Resource
-*OrchestratorServiceResourcesAPI* | [**ListResourcesOfAService**](docs/OrchestratorServiceResourcesAPI.md#listresourcesofaservice) | **Get** /orchestrator/services/{service_id}/resources | List Service Resources
-*OrchestratorServiceResourcesAPI* | [**RetrieveResource**](docs/OrchestratorServiceResourcesAPI.md#retrieveresource) | **Get** /orchestrator/services/{service_id}/resources/{resource_id} | Retrieve details of a Resource
-*OrchestratorServiceResourcesAPI* | [**RetrieveResourceContent**](docs/OrchestratorServiceResourcesAPI.md#retrieveresourcecontent) | **Get** /orchestrator/services/{service_id}/resources/{resource_id}/content | Retrieve content of a Resource
-*OrchestratorServiceResourcesAPI* | [**UpdateResource**](docs/OrchestratorServiceResourcesAPI.md#updateresource) | **Put** /orchestrator/services/{service_id}/resources/{resource_id} | Update Resource
-*OrchestratorServiceResourcesAPI* | [**UploadResourceContent**](docs/OrchestratorServiceResourcesAPI.md#uploadresourcecontent) | **Put** /orchestrator/services/{service_id}/resources/{resource_id}/content | Upload content of a Resource
-*OrchestratorServicesAPI* | [**CreateService**](docs/OrchestratorServicesAPI.md#createservice) | **Post** /orchestrator/services | Create Service
-*OrchestratorServicesAPI* | [**DestroyService**](docs/OrchestratorServicesAPI.md#destroyservice) | **Delete** /orchestrator/services/{service_id} | Destroy an Service
-*OrchestratorServicesAPI* | [**ListServices**](docs/OrchestratorServicesAPI.md#listservices) | **Get** /orchestrator/services | List Services
-*OrchestratorServicesAPI* | [**PartialUpdateService**](docs/OrchestratorServicesAPI.md#partialupdateservice) | **Patch** /orchestrator/services/{service_id} | Partially update an Service
-*OrchestratorServicesAPI* | [**RetrieveService**](docs/OrchestratorServicesAPI.md#retrieveservice) | **Get** /orchestrator/services/{service_id} | Retrieve details of an Service
-*OrchestratorServicesAPI* | [**UpdateService**](docs/OrchestratorServicesAPI.md#updateservice) | **Put** /orchestrator/services/{service_id} | Update an Service
 *PolicyLockoutPolicyAPI* | [**RetrieveLockoutPolicy**](docs/PolicyLockoutPolicyAPI.md#retrievelockoutpolicy) | **Get** /auth/policies/lockout | Get Lockout Policy
 *PolicyLockoutPolicyAPI* | [**UpdateLockoutPolicy**](docs/PolicyLockoutPolicyAPI.md#updatelockoutpolicy) | **Put** /auth/policies/lockout | Put Lockout Policy
 *PolicyPoliciesAPI* | [**CreatePolicy**](docs/PolicyPoliciesAPI.md#createpolicy) | **Post** /auth/policies | Create a new policy
@@ -372,8 +261,6 @@ Class | Method | HTTP request | Description
 *PolicyPoliciesAPI* | [**UpdatePolicy**](docs/PolicyPoliciesAPI.md#updatepolicy) | **Put** /auth/policies/{policy_id} | Update a policy
 *PolicySessionTimeoutPolicyAPI* | [**RetrieveSessionTimeoutPolicy**](docs/PolicySessionTimeoutPolicyAPI.md#retrievesessiontimeoutpolicy) | **Get** /auth/policies/session | Get Session Timeout Policy
 *PolicySessionTimeoutPolicyAPI* | [**UpdateSessionTimeoutPolicy**](docs/PolicySessionTimeoutPolicyAPI.md#updatesessiontimeoutpolicy) | **Put** /auth/policies/session | Put Session Timeout Policy
-*PublisherManagementAPI* | [**GetPublisherDetails**](docs/PublisherManagementAPI.md#getpublisherdetails) | **Get** /marketplace/publisher | Get publisher details
-*PublisherManagementAPI* | [**UpdatePublisherDetails**](docs/PublisherManagementAPI.md#updatepublisherdetails) | **Put** /marketplace/publisher | Update publisher details
 *PurgeAPI* | [**CreatePurgeRequest**](docs/PurgeAPI.md#createpurgerequest) | **Post** /workspace/purge/{purge_type} | Create a Purge Request
 *SQLDatabaseAPI* | [**CreateDatabase**](docs/SQLDatabaseAPI.md#createdatabase) | **Post** /workspace/sql/databases | Create a database
 *SQLDatabaseAPI* | [**DeleteDatabase**](docs/SQLDatabaseAPI.md#deletedatabase) | **Delete** /workspace/sql/databases/{database_id} | Delete a database
@@ -491,7 +378,6 @@ Class | Method | HTTP request | Description
  - [ApplicationRequestPhaseRuleEngineOrder](docs/ApplicationRequestPhaseRuleEngineOrder.md)
  - [ApplicationResponse](docs/ApplicationResponse.md)
  - [ApplicationResponsePhaseRuleEngineOrderRequest](docs/ApplicationResponsePhaseRuleEngineOrderRequest.md)
- - [Azion](docs/Azion.md)
  - [AzureBlobStorageEndpoint](docs/AzureBlobStorageEndpoint.md)
  - [AzureBlobStorageEndpointRequest](docs/AzureBlobStorageEndpointRequest.md)
  - [AzureMonitorEndpoint](docs/AzureMonitorEndpoint.md)
@@ -542,14 +428,6 @@ Class | Method | HTTP request | Description
  - [CertificateRevocationList](docs/CertificateRevocationList.md)
  - [CertificateRevocationListResponse](docs/CertificateRevocationListResponse.md)
  - [CertificateSigningRequest](docs/CertificateSigningRequest.md)
- - [ChatCompletion](docs/ChatCompletion.md)
- - [ChatCompletionChoicesInner](docs/ChatCompletionChoicesInner.md)
- - [ChatCompletionMessage](docs/ChatCompletionMessage.md)
- - [ChatCompletionRequest](docs/ChatCompletionRequest.md)
- - [ChatCompletionUsage](docs/ChatCompletionUsage.md)
- - [ChatThread](docs/ChatThread.md)
- - [ChatThreadRequest](docs/ChatThreadRequest.md)
- - [Chunk](docs/Chunk.md)
  - [CloneApplicationRequest](docs/CloneApplicationRequest.md)
  - [CloneFirewallRequest](docs/CloneFirewallRequest.md)
  - [CloneWAFRequest](docs/CloneWAFRequest.md)
@@ -574,8 +452,6 @@ Class | Method | HTTP request | Description
  - [ConnectorStorageBase](docs/ConnectorStorageBase.md)
  - [ConnectorStorageBaseRequest](docs/ConnectorStorageBaseRequest.md)
  - [ConnectorStorageRequest](docs/ConnectorStorageRequest.md)
- - [Content](docs/Content.md)
- - [ContentRequest](docs/ContentRequest.md)
  - [ContinuousDeployment](docs/ContinuousDeployment.md)
  - [ContinuousDeploymentListResponse](docs/ContinuousDeploymentListResponse.md)
  - [ContinuousDeploymentRequest](docs/ContinuousDeploymentRequest.md)
@@ -588,9 +464,6 @@ Class | Method | HTTP request | Description
  - [Credential](docs/Credential.md)
  - [CredentialCreateRequest](docs/CredentialCreateRequest.md)
  - [CredentialResponse](docs/CredentialResponse.md)
- - [Credit](docs/Credit.md)
- - [CreditRequest](docs/CreditRequest.md)
- - [CreditResponse](docs/CreditResponse.md)
  - [CustomPage](docs/CustomPage.md)
  - [CustomPageRequest](docs/CustomPageRequest.md)
  - [CustomPageResponse](docs/CustomPageResponse.md)
@@ -623,12 +496,6 @@ Class | Method | HTTP request | Description
  - [DeviceGroup](docs/DeviceGroup.md)
  - [DeviceGroupRequest](docs/DeviceGroupRequest.md)
  - [DeviceGroupResponse](docs/DeviceGroupResponse.md)
- - [DocsOptions](docs/DocsOptions.md)
- - [DocsOptionsFilter](docs/DocsOptionsFilter.md)
- - [DocsRequest](docs/DocsRequest.md)
- - [DocsResponseItem](docs/DocsResponseItem.md)
- - [Document](docs/Document.md)
- - [DocumentRequest](docs/DocumentRequest.md)
  - [ElasticsearchEndpoint](docs/ElasticsearchEndpoint.md)
  - [ElasticsearchEndpointRequest](docs/ElasticsearchEndpointRequest.md)
  - [ErrorResponse](docs/ErrorResponse.md)
@@ -640,9 +507,6 @@ Class | Method | HTTP request | Description
  - [ExecutionScriptResponse](docs/ExecutionScriptResponse.md)
  - [Executor](docs/Executor.md)
  - [ExecutorResponse](docs/ExecutorResponse.md)
- - [Favorite](docs/Favorite.md)
- - [FavoriteRequest](docs/FavoriteRequest.md)
- - [FeedbackRequest](docs/FeedbackRequest.md)
  - [Firewall](docs/Firewall.md)
  - [FirewallBehavior](docs/FirewallBehavior.md)
  - [FirewallBehaviorArgs](docs/FirewallBehaviorArgs.md)
@@ -693,12 +557,6 @@ Class | Method | HTTP request | Description
  - [FunctionResponse](docs/FunctionResponse.md)
  - [Functions](docs/Functions.md)
  - [FunctionsRequest](docs/FunctionsRequest.md)
- - [Grant](docs/Grant.md)
- - [GrantRequest](docs/GrantRequest.md)
- - [Group](docs/Group.md)
- - [GroupMembers](docs/GroupMembers.md)
- - [GroupMembersRequest](docs/GroupMembersRequest.md)
- - [GroupRequest](docs/GroupRequest.md)
  - [HMAC](docs/HMAC.md)
  - [HMACRequest](docs/HMACRequest.md)
  - [HTTPConnectionOptions](docs/HTTPConnectionOptions.md)
@@ -723,15 +581,8 @@ Class | Method | HTTP request | Description
  - [IntegrationResponse](docs/IntegrationResponse.md)
  - [JSONAPIErrorObject](docs/JSONAPIErrorObject.md)
  - [JSONAPIErrorSource](docs/JSONAPIErrorSource.md)
- - [KBAskRequest](docs/KBAskRequest.md)
- - [KBAskResponse](docs/KBAskResponse.md)
- - [KBQueryRequest](docs/KBQueryRequest.md)
- - [KBQueryResponse](docs/KBQueryResponse.md)
- - [KBQueryResult](docs/KBQueryResult.md)
  - [KafkaEndpoint](docs/KafkaEndpoint.md)
  - [KafkaEndpointRequest](docs/KafkaEndpointRequest.md)
- - [KnowledgeBase](docs/KnowledgeBase.md)
- - [KnowledgeBaseRequest](docs/KnowledgeBaseRequest.md)
  - [LargeFileCacheModule](docs/LargeFileCacheModule.md)
  - [LargeFileCacheModuleRequest](docs/LargeFileCacheModuleRequest.md)
  - [LibraryReportRequest](docs/LibraryReportRequest.md)
@@ -749,8 +600,6 @@ Class | Method | HTTP request | Description
  - [MTLSConfig](docs/MTLSConfig.md)
  - [MTLSConfigRequest](docs/MTLSConfigRequest.md)
  - [MTLSRequest](docs/MTLSRequest.md)
- - [Message](docs/Message.md)
- - [MessageRequest](docs/MessageRequest.md)
  - [Namespace](docs/Namespace.md)
  - [NamespaceCreateRequest](docs/NamespaceCreateRequest.md)
  - [NamespaceList](docs/NamespaceList.md)
@@ -760,15 +609,6 @@ Class | Method | HTTP request | Description
  - [NetworkListRequest](docs/NetworkListRequest.md)
  - [NetworkListResponse](docs/NetworkListResponse.md)
  - [NetworkListSummary](docs/NetworkListSummary.md)
- - [NodeGroups](docs/NodeGroups.md)
- - [NodeGroupsById](docs/NodeGroupsById.md)
- - [NodeGroupsByIdRequest](docs/NodeGroupsByIdRequest.md)
- - [NodeGroupsRequest](docs/NodeGroupsRequest.md)
- - [NodeServiceBind](docs/NodeServiceBind.md)
- - [NodeServices](docs/NodeServices.md)
- - [NodeServicesRequest](docs/NodeServicesRequest.md)
- - [Nodes](docs/Nodes.md)
- - [NodesRequest](docs/NodesRequest.md)
  - [ObjectResponseAsyncData](docs/ObjectResponseAsyncData.md)
  - [ObjectResponseData](docs/ObjectResponseData.md)
  - [Order](docs/Order.md)
@@ -820,8 +660,6 @@ Class | Method | HTTP request | Description
  - [PaginatedCacheSettingList](docs/PaginatedCacheSettingList.md)
  - [PaginatedCertificateList](docs/PaginatedCertificateList.md)
  - [PaginatedCertificateRevocationList](docs/PaginatedCertificateRevocationList.md)
- - [PaginatedChatThreadList](docs/PaginatedChatThreadList.md)
- - [PaginatedChunkList](docs/PaginatedChunkList.md)
  - [PaginatedConnectorList](docs/PaginatedConnectorList.md)
  - [PaginatedContinuousDeploymentListResponseList](docs/PaginatedContinuousDeploymentListResponseList.md)
  - [PaginatedCredentialList](docs/PaginatedCredentialList.md)
@@ -831,28 +669,16 @@ Class | Method | HTTP request | Description
  - [PaginatedDataStreamList](docs/PaginatedDataStreamList.md)
  - [PaginatedDatabaseDetailList](docs/PaginatedDatabaseDetailList.md)
  - [PaginatedDeviceGroupList](docs/PaginatedDeviceGroupList.md)
- - [PaginatedDocumentList](docs/PaginatedDocumentList.md)
  - [PaginatedEdgeFunctionList](docs/PaginatedEdgeFunctionList.md)
  - [PaginatedExecutionListResponseList](docs/PaginatedExecutionListResponseList.md)
  - [PaginatedExecutionScriptListResponseList](docs/PaginatedExecutionScriptListResponseList.md)
- - [PaginatedFavoriteList](docs/PaginatedFavoriteList.md)
  - [PaginatedFirewallFunctionInstanceList](docs/PaginatedFirewallFunctionInstanceList.md)
  - [PaginatedFirewallList](docs/PaginatedFirewallList.md)
  - [PaginatedFirewallRuleList](docs/PaginatedFirewallRuleList.md)
  - [PaginatedFolderListResponseList](docs/PaginatedFolderListResponseList.md)
  - [PaginatedFunctionInstanceList](docs/PaginatedFunctionInstanceList.md)
- - [PaginatedGrantList](docs/PaginatedGrantList.md)
- - [PaginatedGroupList](docs/PaginatedGroupList.md)
  - [PaginatedIntegrationListResponseList](docs/PaginatedIntegrationListResponseList.md)
- - [PaginatedKnowledgeBaseList](docs/PaginatedKnowledgeBaseList.md)
- - [PaginatedMessageList](docs/PaginatedMessageList.md)
  - [PaginatedNetworkListSummaryList](docs/PaginatedNetworkListSummaryList.md)
- - [PaginatedNodeGroupsByIdList](docs/PaginatedNodeGroupsByIdList.md)
- - [PaginatedNodeGroupsList](docs/PaginatedNodeGroupsList.md)
- - [PaginatedNodeServicesList](docs/PaginatedNodeServicesList.md)
- - [PaginatedNodesList](docs/PaginatedNodesList.md)
- - [PaginatedPaymentHistoryList](docs/PaginatedPaymentHistoryList.md)
- - [PaginatedPaymentMethodResponseList](docs/PaginatedPaymentMethodResponseList.md)
  - [PaginatedPlatformListResponseList](docs/PaginatedPlatformListResponseList.md)
  - [PaginatedPolicyList](docs/PaginatedPolicyList.md)
  - [PaginatedRecordList](docs/PaginatedRecordList.md)
@@ -861,13 +687,8 @@ Class | Method | HTTP request | Description
  - [PaginatedRequestPhaseRuleList](docs/PaginatedRequestPhaseRuleList.md)
  - [PaginatedResponsePhaseRuleList](docs/PaginatedResponsePhaseRuleList.md)
  - [PaginatedRowListResponseList](docs/PaginatedRowListResponseList.md)
- - [PaginatedServiceResourceList](docs/PaginatedServiceResourceList.md)
- - [PaginatedServiceTokenList](docs/PaginatedServiceTokenList.md)
- - [PaginatedServicesList](docs/PaginatedServicesList.md)
  - [PaginatedTOTPDeviceList](docs/PaginatedTOTPDeviceList.md)
  - [PaginatedTemplateList](docs/PaginatedTemplateList.md)
- - [PaginatedToolList](docs/PaginatedToolList.md)
- - [PaginatedUserList](docs/PaginatedUserList.md)
  - [PaginatedVariableGetList](docs/PaginatedVariableGetList.md)
  - [PaginatedWAFList](docs/PaginatedWAFList.md)
  - [PaginatedWAFRuleList](docs/PaginatedWAFRuleList.md)
@@ -883,7 +704,6 @@ Class | Method | HTTP request | Description
  - [PatchedCacheSettingRequest](docs/PatchedCacheSettingRequest.md)
  - [PatchedCertificate](docs/PatchedCertificate.md)
  - [PatchedCertificateRevocationList](docs/PatchedCertificateRevocationList.md)
- - [PatchedChatThreadRequest](docs/PatchedChatThreadRequest.md)
  - [PatchedConnectorHTTPBaseRequest](docs/PatchedConnectorHTTPBaseRequest.md)
  - [PatchedConnectorHTTPRequest](docs/PatchedConnectorHTTPRequest.md)
  - [PatchedConnectorLiveIngestBaseRequest](docs/PatchedConnectorLiveIngestBaseRequest.md)
@@ -903,24 +723,15 @@ Class | Method | HTTP request | Description
  - [PatchedFolderRequest](docs/PatchedFolderRequest.md)
  - [PatchedFunctionInstanceRequest](docs/PatchedFunctionInstanceRequest.md)
  - [PatchedFunctionsRequest](docs/PatchedFunctionsRequest.md)
- - [PatchedGrantRequest](docs/PatchedGrantRequest.md)
- - [PatchedGroupRequest](docs/PatchedGroupRequest.md)
- - [PatchedKnowledgeBaseRequest](docs/PatchedKnowledgeBaseRequest.md)
  - [PatchedNetworkListRequest](docs/PatchedNetworkListRequest.md)
- - [PatchedNodesRequest](docs/PatchedNodesRequest.md)
  - [PatchedOrganizationRequest](docs/PatchedOrganizationRequest.md)
- - [PatchedPartialUpdateRequest](docs/PatchedPartialUpdateRequest.md)
  - [PatchedPolicyRequest](docs/PatchedPolicyRequest.md)
  - [PatchedRecordRequest](docs/PatchedRecordRequest.md)
  - [PatchedRequestPhaseRule](docs/PatchedRequestPhaseRule.md)
  - [PatchedResellerRequest](docs/PatchedResellerRequest.md)
  - [PatchedResponsePhaseRuleRequest](docs/PatchedResponsePhaseRuleRequest.md)
- - [PatchedServiceTokenUpdateRequest](docs/PatchedServiceTokenUpdateRequest.md)
- - [PatchedServicesRequest](docs/PatchedServicesRequest.md)
  - [PatchedTemplateRequest](docs/PatchedTemplateRequest.md)
- - [PatchedToolRequest](docs/PatchedToolRequest.md)
  - [PatchedUpdateZoneRequest](docs/PatchedUpdateZoneRequest.md)
- - [PatchedUserRequest](docs/PatchedUserRequest.md)
  - [PatchedVariableBatchUpdateRequest](docs/PatchedVariableBatchUpdateRequest.md)
  - [PatchedVariableCreateRequest](docs/PatchedVariableCreateRequest.md)
  - [PatchedWAFRequest](docs/PatchedWAFRequest.md)
@@ -928,10 +739,6 @@ Class | Method | HTTP request | Description
  - [PatchedWorkloadDeploymentRequest](docs/PatchedWorkloadDeploymentRequest.md)
  - [PatchedWorkloadRequest](docs/PatchedWorkloadRequest.md)
  - [PatchedWorkspaceRequest](docs/PatchedWorkspaceRequest.md)
- - [PaymentHistory](docs/PaymentHistory.md)
- - [PaymentMethod](docs/PaymentMethod.md)
- - [PaymentMethodRequest](docs/PaymentMethodRequest.md)
- - [PaymentMethodResponse](docs/PaymentMethodResponse.md)
  - [Platform](docs/Platform.md)
  - [PlatformListResponse](docs/PlatformListResponse.md)
  - [Policy](docs/Policy.md)
@@ -943,8 +750,6 @@ Class | Method | HTTP request | Description
  - [PolicyRuleRequest](docs/PolicyRuleRequest.md)
  - [Protocols](docs/Protocols.md)
  - [ProtocolsRequest](docs/ProtocolsRequest.md)
- - [Publisher](docs/Publisher.md)
- - [PublisherRequest](docs/PublisherRequest.md)
  - [Purge](docs/Purge.md)
  - [PurgeRequest](docs/PurgeRequest.md)
  - [PurgeResponse](docs/PurgeResponse.md)
@@ -966,79 +771,13 @@ Class | Method | HTTP request | Description
  - [RequestPhaseRuleResponse](docs/RequestPhaseRuleResponse.md)
  - [Reseller](docs/Reseller.md)
  - [ResellerRequest](docs/ResellerRequest.md)
- - [ResponseAsyncChatThread](docs/ResponseAsyncChatThread.md)
- - [ResponseAsyncDeleteChatThread](docs/ResponseAsyncDeleteChatThread.md)
- - [ResponseAsyncDeleteDocument](docs/ResponseAsyncDeleteDocument.md)
- - [ResponseAsyncDeleteKnowledgeBase](docs/ResponseAsyncDeleteKnowledgeBase.md)
- - [ResponseAsyncDeleteMessage](docs/ResponseAsyncDeleteMessage.md)
- - [ResponseAsyncDeleteNodeServiceBind](docs/ResponseAsyncDeleteNodeServiceBind.md)
- - [ResponseAsyncDeleteNodes](docs/ResponseAsyncDeleteNodes.md)
- - [ResponseAsyncDeleteServices](docs/ResponseAsyncDeleteServices.md)
- - [ResponseAsyncDeleteTool](docs/ResponseAsyncDeleteTool.md)
- - [ResponseAsyncDocument](docs/ResponseAsyncDocument.md)
- - [ResponseAsyncKnowledgeBase](docs/ResponseAsyncKnowledgeBase.md)
- - [ResponseAsyncMessage](docs/ResponseAsyncMessage.md)
- - [ResponseAsyncNodeGroupsById](docs/ResponseAsyncNodeGroupsById.md)
- - [ResponseAsyncNodeServices](docs/ResponseAsyncNodeServices.md)
- - [ResponseAsyncNodes](docs/ResponseAsyncNodes.md)
- - [ResponseAsyncServices](docs/ResponseAsyncServices.md)
- - [ResponseAsyncTool](docs/ResponseAsyncTool.md)
  - [ResponseBucketObject](docs/ResponseBucketObject.md)
- - [ResponseChatThread](docs/ResponseChatThread.md)
- - [ResponseDeleteChatThread](docs/ResponseDeleteChatThread.md)
- - [ResponseDeleteDocument](docs/ResponseDeleteDocument.md)
- - [ResponseDeleteFavorite](docs/ResponseDeleteFavorite.md)
- - [ResponseDeleteGrant](docs/ResponseDeleteGrant.md)
- - [ResponseDeleteGroup](docs/ResponseDeleteGroup.md)
- - [ResponseDeleteKnowledgeBase](docs/ResponseDeleteKnowledgeBase.md)
- - [ResponseDeleteMessage](docs/ResponseDeleteMessage.md)
- - [ResponseDeleteServiceToken](docs/ResponseDeleteServiceToken.md)
- - [ResponseDeleteTool](docs/ResponseDeleteTool.md)
- - [ResponseDeleteUser](docs/ResponseDeleteUser.md)
- - [ResponseDocument](docs/ResponseDocument.md)
- - [ResponseFavorite](docs/ResponseFavorite.md)
- - [ResponseGrant](docs/ResponseGrant.md)
- - [ResponseGroup](docs/ResponseGroup.md)
- - [ResponseGroupMembers](docs/ResponseGroupMembers.md)
- - [ResponseKnowledgeBase](docs/ResponseKnowledgeBase.md)
- - [ResponseListFavorite](docs/ResponseListFavorite.md)
- - [ResponseListGrant](docs/ResponseListGrant.md)
- - [ResponseListGroup](docs/ResponseListGroup.md)
- - [ResponseListNodeGroupsById](docs/ResponseListNodeGroupsById.md)
- - [ResponseListNodeServices](docs/ResponseListNodeServices.md)
- - [ResponseListNodes](docs/ResponseListNodes.md)
- - [ResponseListServiceToken](docs/ResponseListServiceToken.md)
- - [ResponseListServices](docs/ResponseListServices.md)
- - [ResponseListUser](docs/ResponseListUser.md)
  - [ResponseLogin](docs/ResponseLogin.md)
- - [ResponseMessage](docs/ResponseMessage.md)
  - [ResponsePhaseBehavior](docs/ResponsePhaseBehavior.md)
  - [ResponsePhaseBehaviorRequest](docs/ResponsePhaseBehaviorRequest.md)
  - [ResponsePhaseRule](docs/ResponsePhaseRule.md)
  - [ResponsePhaseRuleRequest](docs/ResponsePhaseRuleRequest.md)
  - [ResponsePhaseRuleResponse](docs/ResponsePhaseRuleResponse.md)
- - [ResponsePublisher](docs/ResponsePublisher.md)
- - [ResponseRetrieveChatThread](docs/ResponseRetrieveChatThread.md)
- - [ResponseRetrieveDocument](docs/ResponseRetrieveDocument.md)
- - [ResponseRetrieveGrant](docs/ResponseRetrieveGrant.md)
- - [ResponseRetrieveGroup](docs/ResponseRetrieveGroup.md)
- - [ResponseRetrieveGroupMembers](docs/ResponseRetrieveGroupMembers.md)
- - [ResponseRetrieveKnowledgeBase](docs/ResponseRetrieveKnowledgeBase.md)
- - [ResponseRetrieveMessage](docs/ResponseRetrieveMessage.md)
- - [ResponseRetrieveNodeServiceBind](docs/ResponseRetrieveNodeServiceBind.md)
- - [ResponseRetrieveNodes](docs/ResponseRetrieveNodes.md)
- - [ResponseRetrievePublisher](docs/ResponseRetrievePublisher.md)
- - [ResponseRetrieveServiceToken](docs/ResponseRetrieveServiceToken.md)
- - [ResponseRetrieveServices](docs/ResponseRetrieveServices.md)
- - [ResponseRetrieveTool](docs/ResponseRetrieveTool.md)
- - [ResponseRetrieveUser](docs/ResponseRetrieveUser.md)
- - [ResponseRetrieveUserInfo](docs/ResponseRetrieveUserInfo.md)
- - [ResponseServiceToken](docs/ResponseServiceToken.md)
- - [ResponseServiceTokenCreate](docs/ResponseServiceTokenCreate.md)
- - [ResponseServiceTokenRenew](docs/ResponseServiceTokenRenew.md)
- - [ResponseTool](docs/ResponseTool.md)
- - [ResponseUser](docs/ResponseUser.md)
- - [ResponseUserInfo](docs/ResponseUserInfo.md)
  - [Row](docs/Row.md)
  - [RowListResponse](docs/RowListResponse.md)
  - [RowRequest](docs/RowRequest.md)
@@ -1050,18 +789,6 @@ Class | Method | HTTP request | Description
  - [SQLStatementsRequest](docs/SQLStatementsRequest.md)
  - [Scope](docs/Scope.md)
  - [ScopeRequest](docs/ScopeRequest.md)
- - [ServiceResource](docs/ServiceResource.md)
- - [ServiceResourceId](docs/ServiceResourceId.md)
- - [ServiceResourceIdRequest](docs/ServiceResourceIdRequest.md)
- - [ServiceResourceRequest](docs/ServiceResourceRequest.md)
- - [ServiceToken](docs/ServiceToken.md)
- - [ServiceTokenCreate](docs/ServiceTokenCreate.md)
- - [ServiceTokenCreateRequest](docs/ServiceTokenCreateRequest.md)
- - [ServiceTokenRenew](docs/ServiceTokenRenew.md)
- - [ServiceTokenRenewRequest](docs/ServiceTokenRenewRequest.md)
- - [ServiceTokenUpdateRequest](docs/ServiceTokenUpdateRequest.md)
- - [Services](docs/Services.md)
- - [ServicesRequest](docs/ServicesRequest.md)
  - [SessionTimeoutPolicy](docs/SessionTimeoutPolicy.md)
  - [SessionTimeoutPolicyRequest](docs/SessionTimeoutPolicyRequest.md)
  - [SessionTimeoutPolicyResponse](docs/SessionTimeoutPolicyResponse.md)
@@ -1072,7 +799,6 @@ Class | Method | HTTP request | Description
  - [StateExecutedResponse](docs/StateExecutedResponse.md)
  - [SuccessObjectOperation](docs/SuccessObjectOperation.md)
  - [SuccessObjectOperationAsync](docs/SuccessObjectOperationAsync.md)
- - [SupportWebhookRequest](docs/SupportWebhookRequest.md)
  - [TLSWorkload](docs/TLSWorkload.md)
  - [TLSWorkloadRequest](docs/TLSWorkloadRequest.md)
  - [TOTPDevice](docs/TOTPDevice.md)
@@ -1089,9 +815,6 @@ Class | Method | HTTP request | Description
  - [TokenPairResponse](docs/TokenPairResponse.md)
  - [TokenRequest](docs/TokenRequest.md)
  - [TokenResponse](docs/TokenResponse.md)
- - [Tool](docs/Tool.md)
- - [ToolKBLink](docs/ToolKBLink.md)
- - [ToolRequest](docs/ToolRequest.md)
  - [Transform](docs/Transform.md)
  - [TransformFilterWorkloads](docs/TransformFilterWorkloads.md)
  - [TransformFilterWorkloadsAttributes](docs/TransformFilterWorkloadsAttributes.md)
@@ -1114,13 +837,8 @@ Class | Method | HTTP request | Description
  - [TransformTransformSamplingAttributes](docs/TransformTransformSamplingAttributes.md)
  - [TransformTransformSamplingAttributesRequest](docs/TransformTransformSamplingAttributesRequest.md)
  - [UpdateAccountInfoDetailsRequest](docs/UpdateAccountInfoDetailsRequest.md)
- - [UpdateUserInfoRequest](docs/UpdateUserInfoRequest.md)
  - [UpdateZoneRequest](docs/UpdateZoneRequest.md)
- - [User](docs/User.md)
- - [UserInfo](docs/UserInfo.md)
- - [UserInfoRequest](docs/UserInfoRequest.md)
  - [UserLoginMethodResponse](docs/UserLoginMethodResponse.md)
- - [UserRequest](docs/UserRequest.md)
  - [VariableCreateRequest](docs/VariableCreateRequest.md)
  - [VariableGet](docs/VariableGet.md)
  - [WAF](docs/WAF.md)
@@ -1214,27 +932,6 @@ Example
 
 ```go
 auth := context.WithValue(context.Background(), azionapi.ContextAccessToken, "BEARER_TOKEN_STRING")
-r, err := client.Service.Operation(auth, args)
-```
-
-### tokenAuth
-
-- **Type**: API key
-- **API key parameter name**: Authorization
-- **Location**: HTTP header
-
-Note, each API key must be added to a map of `map[string]APIKey` where the key is: tokenAuth and passed in as the auth context for each request.
-
-Example
-
-```go
-auth := context.WithValue(
-		context.Background(),
-		azionapi.ContextAPIKeys,
-		map[string]azionapi.APIKey{
-			"tokenAuth": {Key: "API_KEY_STRING"},
-		},
-	)
 r, err := client.Service.Operation(auth, args)
 ```
 
