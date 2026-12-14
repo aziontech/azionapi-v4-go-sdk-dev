@@ -141,21 +141,6 @@ Class | Method | HTTP request | Description
 *CustomPagesAPI* | [**PartialUpdateCustomPage**](docs/CustomPagesAPI.md#partialupdatecustompage) | **Patch** /workspace/custom_pages/{custom_page_id} | Partially update a Custom Page
 *CustomPagesAPI* | [**RetrieveCustomPage**](docs/CustomPagesAPI.md#retrievecustompage) | **Get** /workspace/custom_pages/{custom_page_id} | Retrieve details of a Custom Page
 *CustomPagesAPI* | [**UpdateCustomPage**](docs/CustomPagesAPI.md#updatecustompage) | **Put** /workspace/custom_pages/{custom_page_id} | Update a Custom Page
-*DNSDNSSECAPI* | [**PartialUpdateDnssec**](docs/DNSDNSSECAPI.md#partialupdatednssec) | **Patch** /workspace/dns/zones/{zone_id}/dnssec | Partially update a DNSSEC
-*DNSDNSSECAPI* | [**RetrieveDnssec**](docs/DNSDNSSECAPI.md#retrievednssec) | **Get** /workspace/dns/zones/{zone_id}/dnssec | Retrieve details of a DNSSEC
-*DNSDNSSECAPI* | [**UpdateDnssec**](docs/DNSDNSSECAPI.md#updatednssec) | **Put** /workspace/dns/zones/{zone_id}/dnssec | Update a DNSSEC
-*DNSRecordsAPI* | [**CreateDnsRecord**](docs/DNSRecordsAPI.md#creatednsrecord) | **Post** /workspace/dns/zones/{zone_id}/records | Create a DNS Record
-*DNSRecordsAPI* | [**DeleteDnsRecord**](docs/DNSRecordsAPI.md#deletednsrecord) | **Delete** /workspace/dns/zones/{zone_id}/records/{record_id} | Delete a DNS Record
-*DNSRecordsAPI* | [**ListDnsRecords**](docs/DNSRecordsAPI.md#listdnsrecords) | **Get** /workspace/dns/zones/{zone_id}/records | List DNS Records
-*DNSRecordsAPI* | [**PartialUpdateDnsRecord**](docs/DNSRecordsAPI.md#partialupdatednsrecord) | **Patch** /workspace/dns/zones/{zone_id}/records/{record_id} | Partially update a DNS Record
-*DNSRecordsAPI* | [**RetrieveDnsRecord**](docs/DNSRecordsAPI.md#retrievednsrecord) | **Get** /workspace/dns/zones/{zone_id}/records/{record_id} | Retrieve details of a DNS Record
-*DNSRecordsAPI* | [**UpdateDnsRecord**](docs/DNSRecordsAPI.md#updatednsrecord) | **Put** /workspace/dns/zones/{zone_id}/records/{record_id} | Update a DNS Record
-*DNSZonesAPI* | [**CreateDnsZone**](docs/DNSZonesAPI.md#creatednszone) | **Post** /workspace/dns/zones | Create a DNS Zone
-*DNSZonesAPI* | [**DeleteDnsZone**](docs/DNSZonesAPI.md#deletednszone) | **Delete** /workspace/dns/zones/{zone_id} | Delete a DNS Zone
-*DNSZonesAPI* | [**ListDnsZones**](docs/DNSZonesAPI.md#listdnszones) | **Get** /workspace/dns/zones | List DNS Zones
-*DNSZonesAPI* | [**PartialUpdateDnsZone**](docs/DNSZonesAPI.md#partialupdatednszone) | **Patch** /workspace/dns/zones/{zone_id} | Partially update a DNS Zone
-*DNSZonesAPI* | [**RetrieveDnsZone**](docs/DNSZonesAPI.md#retrievednszone) | **Get** /workspace/dns/zones/{zone_id} | Retrieve details of a DNS Zone
-*DNSZonesAPI* | [**UpdateDnsZone**](docs/DNSZonesAPI.md#updatednszone) | **Put** /workspace/dns/zones/{zone_id} | Update a DNS Zone
 *DataStreamDataSourcesAPI* | [**ListDataSources**](docs/DataStreamDataSourcesAPI.md#listdatasources) | **Get** /workspace/stream/data_sources | List of Data Sources
 *DataStreamStreamsAPI* | [**CreateDataStream**](docs/DataStreamStreamsAPI.md#createdatastream) | **Post** /workspace/stream/streams | Create a Data Stream
 *DataStreamStreamsAPI* | [**DeleteDataStream**](docs/DataStreamStreamsAPI.md#deletedatastream) | **Delete** /workspace/stream/streams/{stream_id} | Delete a Data Stream
@@ -183,6 +168,21 @@ Class | Method | HTTP request | Description
 *DigitalCertificatesCertificatesAPI* | [**RetrieveCertificate**](docs/DigitalCertificatesCertificatesAPI.md#retrievecertificate) | **Get** /workspace/tls/certificates/{certificate_id} | Retrieve details from a certificate
 *DigitalCertificatesCertificatesAPI* | [**UpdateCertificate**](docs/DigitalCertificatesCertificatesAPI.md#updatecertificate) | **Put** /workspace/tls/certificates/{certificate_id} | Update a certificate
 *DigitalCertificatesRequestACertificateAPI* | [**RequestCertificate**](docs/DigitalCertificatesRequestACertificateAPI.md#requestcertificate) | **Post** /workspace/tls/certificates/request | Request a certificate
+*EdgeDNSDNSSECAPI* | [**PartialUpdateDnssec**](docs/EdgeDNSDNSSECAPI.md#partialupdatednssec) | **Patch** /workspace/dns/zones/{zone_id}/dnssec | Partially update a DNSSEC
+*EdgeDNSDNSSECAPI* | [**RetrieveDnssec**](docs/EdgeDNSDNSSECAPI.md#retrievednssec) | **Get** /workspace/dns/zones/{zone_id}/dnssec | Retrieve details of a DNSSEC
+*EdgeDNSDNSSECAPI* | [**UpdateDnssec**](docs/EdgeDNSDNSSECAPI.md#updatednssec) | **Put** /workspace/dns/zones/{zone_id}/dnssec | Update a DNSSEC
+*EdgeDNSRecordsAPI* | [**CreateDnsRecord**](docs/EdgeDNSRecordsAPI.md#creatednsrecord) | **Post** /workspace/dns/zones/{zone_id}/records | Create a DNS Record
+*EdgeDNSRecordsAPI* | [**DeleteDnsRecord**](docs/EdgeDNSRecordsAPI.md#deletednsrecord) | **Delete** /workspace/dns/zones/{zone_id}/records/{record_id} | Delete a DNS Record
+*EdgeDNSRecordsAPI* | [**ListDnsRecords**](docs/EdgeDNSRecordsAPI.md#listdnsrecords) | **Get** /workspace/dns/zones/{zone_id}/records | List DNS Records
+*EdgeDNSRecordsAPI* | [**PartialUpdateDnsRecord**](docs/EdgeDNSRecordsAPI.md#partialupdatednsrecord) | **Patch** /workspace/dns/zones/{zone_id}/records/{record_id} | Partially update a DNS Record
+*EdgeDNSRecordsAPI* | [**RetrieveDnsRecord**](docs/EdgeDNSRecordsAPI.md#retrievednsrecord) | **Get** /workspace/dns/zones/{zone_id}/records/{record_id} | Retrieve details of a DNS Record
+*EdgeDNSRecordsAPI* | [**UpdateDnsRecord**](docs/EdgeDNSRecordsAPI.md#updatednsrecord) | **Put** /workspace/dns/zones/{zone_id}/records/{record_id} | Update a DNS Record
+*EdgeDNSZonesAPI* | [**CreateDnsZone**](docs/EdgeDNSZonesAPI.md#creatednszone) | **Post** /workspace/dns/zones | Create a DNS Zone
+*EdgeDNSZonesAPI* | [**DeleteDnsZone**](docs/EdgeDNSZonesAPI.md#deletednszone) | **Delete** /workspace/dns/zones/{zone_id} | Delete a DNS Zone
+*EdgeDNSZonesAPI* | [**ListDnsZones**](docs/EdgeDNSZonesAPI.md#listdnszones) | **Get** /workspace/dns/zones | List DNS Zones
+*EdgeDNSZonesAPI* | [**PartialUpdateDnsZone**](docs/EdgeDNSZonesAPI.md#partialupdatednszone) | **Patch** /workspace/dns/zones/{zone_id} | Partially update a DNS Zone
+*EdgeDNSZonesAPI* | [**RetrieveDnsZone**](docs/EdgeDNSZonesAPI.md#retrievednszone) | **Get** /workspace/dns/zones/{zone_id} | Retrieve details of a DNS Zone
+*EdgeDNSZonesAPI* | [**UpdateDnsZone**](docs/EdgeDNSZonesAPI.md#updatednszone) | **Put** /workspace/dns/zones/{zone_id} | Update a DNS Zone
 *FirewallsAPI* | [**CloneFirewall**](docs/FirewallsAPI.md#clonefirewall) | **Post** /workspace/firewalls/{firewall_id}/clone | Clone a Firewall
 *FirewallsAPI* | [**CreateFirewall**](docs/FirewallsAPI.md#createfirewall) | **Post** /workspace/firewalls | Create a Firewall
 *FirewallsAPI* | [**DeleteFirewall**](docs/FirewallsAPI.md#deletefirewall) | **Delete** /workspace/firewalls/{firewall_id} | Delete a Firewall
@@ -786,6 +786,7 @@ Class | Method | HTTP request | Description
  - [S3EndpointRequest](docs/S3EndpointRequest.md)
  - [SQLResult](docs/SQLResult.md)
  - [SQLResultResponse](docs/SQLResultResponse.md)
+ - [SQLStatementResult](docs/SQLStatementResult.md)
  - [SQLStatementsRequest](docs/SQLStatementsRequest.md)
  - [Scope](docs/Scope.md)
  - [ScopeRequest](docs/ScopeRequest.md)

@@ -80,12 +80,6 @@ type APIClient struct {
 
 	CustomPagesAPI *CustomPagesAPIService
 
-	DNSDNSSECAPI *DNSDNSSECAPIService
-
-	DNSRecordsAPI *DNSRecordsAPIService
-
-	DNSZonesAPI *DNSZonesAPIService
-
 	DataStreamDataSourcesAPI *DataStreamDataSourcesAPIService
 
 	DataStreamStreamsAPI *DataStreamStreamsAPIService
@@ -99,6 +93,12 @@ type APIClient struct {
 	DigitalCertificatesCertificatesAPI *DigitalCertificatesCertificatesAPIService
 
 	DigitalCertificatesRequestACertificateAPI *DigitalCertificatesRequestACertificateAPIService
+
+	EdgeDNSDNSSECAPI *EdgeDNSDNSSECAPIService
+
+	EdgeDNSRecordsAPI *EdgeDNSRecordsAPIService
+
+	EdgeDNSZonesAPI *EdgeDNSZonesAPIService
 
 	FirewallsAPI *FirewallsAPIService
 
@@ -212,9 +212,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.AuthRevokeAPI = (*AuthRevokeAPIService)(&c.common)
 	c.ConnectorsAPI = (*ConnectorsAPIService)(&c.common)
 	c.CustomPagesAPI = (*CustomPagesAPIService)(&c.common)
-	c.DNSDNSSECAPI = (*DNSDNSSECAPIService)(&c.common)
-	c.DNSRecordsAPI = (*DNSRecordsAPIService)(&c.common)
-	c.DNSZonesAPI = (*DNSZonesAPIService)(&c.common)
 	c.DataStreamDataSourcesAPI = (*DataStreamDataSourcesAPIService)(&c.common)
 	c.DataStreamStreamsAPI = (*DataStreamStreamsAPIService)(&c.common)
 	c.DataStreamTemplatesAPI = (*DataStreamTemplatesAPIService)(&c.common)
@@ -222,6 +219,9 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.DigitalCertificatesCertificateSigningRequestsAPI = (*DigitalCertificatesCertificateSigningRequestsAPIService)(&c.common)
 	c.DigitalCertificatesCertificatesAPI = (*DigitalCertificatesCertificatesAPIService)(&c.common)
 	c.DigitalCertificatesRequestACertificateAPI = (*DigitalCertificatesRequestACertificateAPIService)(&c.common)
+	c.EdgeDNSDNSSECAPI = (*EdgeDNSDNSSECAPIService)(&c.common)
+	c.EdgeDNSRecordsAPI = (*EdgeDNSRecordsAPIService)(&c.common)
+	c.EdgeDNSZonesAPI = (*EdgeDNSZonesAPIService)(&c.common)
 	c.FirewallsAPI = (*FirewallsAPIService)(&c.common)
 	c.FirewallsFunctionAPI = (*FirewallsFunctionAPIService)(&c.common)
 	c.FirewallsRulesEngineAPI = (*FirewallsRulesEngineAPIService)(&c.common)

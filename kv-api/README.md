@@ -81,9 +81,12 @@ Class | Method | HTTP request | Description
  - [ErrorDetail](docs/ErrorDetail.md)
  - [ErrorResponse](docs/ErrorResponse.md)
  - [Namespace](docs/Namespace.md)
+ - [NamespaceCreateBadRequest](docs/NamespaceCreateBadRequest.md)
  - [NamespaceCreateRequest](docs/NamespaceCreateRequest.md)
  - [NamespaceList](docs/NamespaceList.md)
  - [Pagination](docs/Pagination.md)
+ - [PlatformError](docs/PlatformError.md)
+ - [PlatformErrorResponse](docs/PlatformErrorResponse.md)
 
 
 ## Documentation For Authorization

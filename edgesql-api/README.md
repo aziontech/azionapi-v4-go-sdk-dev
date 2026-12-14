@@ -90,6 +90,7 @@ Class | Method | HTTP request | Description
  - [PaginatedDatabaseDetailList](docs/PaginatedDatabaseDetailList.md)
  - [SQLResult](docs/SQLResult.md)
  - [SQLResultResponse](docs/SQLResultResponse.md)
+ - [SQLStatementResult](docs/SQLStatementResult.md)
  - [SQLStatementsRequest](docs/SQLStatementsRequest.md)
 
 

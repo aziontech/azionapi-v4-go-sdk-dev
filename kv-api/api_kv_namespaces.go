@@ -133,7 +133,7 @@ func (a *KVNamespacesAPIService) CreateNamespaceExecute(r ApiCreateNamespaceRequ
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponse
+			var v NamespaceCreateBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

@@ -16,6 +16,7 @@ docs/PaginatedDatabaseDetailList.md
 docs/SQLDatabaseAPI.md
 docs/SQLResult.md
 docs/SQLResultResponse.md
+docs/SQLStatementResult.md
 docs/SQLStatementsRequest.md
 git_push.sh
 go.mod
@@ -30,6 +31,7 @@ model_jsonapi_error_source.go
 model_paginated_database_detail_list.go
 model_sql_result.go
 model_sql_result_response.go
+model_sql_statement_result.go
 model_sql_statements_request.go
 response.go
 utils.go

@@ -24,9 +24,9 @@ api_digital_certificates_certificate_revocation_lists.go
 api_digital_certificates_certificate_signing_requests.go
 api_digital_certificates_certificates.go
 api_digital_certificates_request_a_certificate.go
-api_dns_records.go
-api_dns_zones.go
-api_dnsdnssec.go
+api_edge_dns_records.go
+api_edge_dns_zones.go
+api_edge_dnsdnssec.go
 api_firewalls.go
 api_firewalls_function.go
 api_firewalls_rules_engine.go
@@ -202,12 +202,9 @@ docs/CustomPage.md
 docs/CustomPageRequest.md
 docs/CustomPageResponse.md
 docs/CustomPagesAPI.md
-docs/DNSDNSSECAPI.md
-docs/DNSRecordsAPI.md
 docs/DNSSEC.md
 docs/DNSSECRequest.md
 docs/DNSSECResponse.md
-docs/DNSZonesAPI.md
 docs/Dashboard.md
 docs/DashboardListResponse.md
 docs/DashboardRequest.md
@@ -241,6 +238,9 @@ docs/DigitalCertificatesCertificateRevocationListsAPI.md
 docs/DigitalCertificatesCertificateSigningRequestsAPI.md
 docs/DigitalCertificatesCertificatesAPI.md
 docs/DigitalCertificatesRequestACertificateAPI.md
+docs/EdgeDNSDNSSECAPI.md
+docs/EdgeDNSRecordsAPI.md
+docs/EdgeDNSZonesAPI.md
 docs/ElasticsearchEndpoint.md
 docs/ElasticsearchEndpointRequest.md
 docs/ErrorResponse.md
@@ -548,6 +548,7 @@ docs/S3EndpointRequest.md
 docs/SQLDatabaseAPI.md
 docs/SQLResult.md
 docs/SQLResultResponse.md
+docs/SQLStatementResult.md
 docs/SQLStatementsRequest.md
 docs/Scope.md
 docs/ScopeRequest.md
@@ -1107,6 +1108,7 @@ model_splunk_endpoint.go
 model_splunk_endpoint_request.go
 model_sql_result.go
 model_sql_result_response.go
+model_sql_statement_result.go
 model_sql_statements_request.go
 model_state_cache_module.go
 model_state_cache_module_request.go
@@ -1190,7 +1192,4 @@ model_zone.go
 model_zone_request.go
 model_zone_response.go
 response.go
-test/api_dns_records_test.go
-test/api_dns_zones_test.go
-test/api_dnsdnssec_test.go
 utils.go
