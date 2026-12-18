@@ -14,6 +14,8 @@ docs/BucketCreateResponse.md
 docs/BucketObject.md
 docs/Credential.md
 docs/CredentialCreateRequest.md
+docs/CredentialRead.md
+docs/CredentialReadResponse.md
 docs/CredentialResponse.md
 docs/DeleteResponse.md
 docs/ErrorResponse.md
@@ -22,7 +24,7 @@ docs/JSONAPIErrorSource.md
 docs/ObjectResponseAsyncData.md
 docs/ObjectResponseData.md
 docs/PaginatedBucketList.md
-docs/PaginatedCredentialList.md
+docs/PaginatedCredentialReadList.md
 docs/PartialUpdateObjectRequest.md
 docs/PatchedBucketRequest.md
 docs/ResponseBucketObject.md
@@ -41,6 +43,8 @@ model_bucket_create_response.go
 model_bucket_object.go
 model_credential.go
 model_credential_create_request.go
+model_credential_read.go
+model_credential_read_response.go
 model_credential_response.go
 model_delete_response.go
 model_error_response.go
@@ -49,7 +53,7 @@ model_jsonapi_error_source.go
 model_object_response_async_data.go
 model_object_response_data.go
 model_paginated_bucket_list.go
-model_paginated_credential_list.go
+model_paginated_credential_read_list.go
 model_partial_update_object_request.go
 model_patched_bucket_request.go
 model_response_bucket_object.go
